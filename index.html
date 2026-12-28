@@ -4,81 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>العيلة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-body{font-family:sans-serif;text-align:center;margin:0;background:#fff7e6}
-.page{display:none;padding:20px}
-input,button{width:90%;padding:14px;margin:8px 0;font-size:17px;border-radius:12px;border:1px solid #ccc;box-sizing:border-box}
-button{background:#f59e0b;color:#fff;border:0;font-weight:bold}
-#splash{display:flex;height:100vh;align-items:center;justify-content:center;background:linear-gradient(135deg,#f59e0b,#b45309)}
-.logo{font-size:52px;font-weight:900;color:#fff;text-shadow:3px 3px 0 #92400e,6px 6px 12px #0008}
-.note{background:#fef3c7;padding:12px;border-radius:12px}
+*{box-sizing:border-box;font-family:Cairo,sans-serif}
+body{margin:0;background:#f6f6f6;color:#111}
+.page{display:none;padding:20px 18px 90px;max-width:520px;margin:auto}
+input,button{width:100%;padding:15px;margin:8px 0;font-size:17px;border-radius:14px;border:1px solid #ddd}
+button{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111;border:0;font-weight:900;box-shadow:0 6px 16px #f59e0b55}
+.ghost{background:#fff;box-shadow:none;border:1px solid #ddd}
+#splash{display:flex;height:100vh;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#fbbf24,#b45309)}
+.logo{font-size:58px;font-weight:900;color:#fff;text-shadow:3px 3px 0 #92400e,7px 7px 16px #0007}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 30px #0001;text-align:center}
+.header{background:#111;color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.header b{color:#fbbf24;font-size:24px}
+.banner{background:linear-gradient(135deg,#111,#3f3f46);color:#fff;border-radius:22px;padding:24px;margin:18px 0}
+.banner h2{margin:0;color:#fbbf24}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.service{background:#fff;border-radius:20px;padding:24px 10px;text-align:center;box-shadow:0 8px 24px #0001;font-weight:900;font-size:18px}
+.service span{display:block;font-size:44px;margin-bottom:8px}
+.service:active{transform:scale(.97)}
+.wide{grid-column:1/-1}
+.nav{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;font-weight:700}
+.nav div{text-align:center;color:#666}
+.nav .on{color:#d97706}
 </style>
 </head>
 <body>
 <div id="splash"><div class="logo">العيلة</div></div>
-<div id="home" class="page">
-<div class="note">أهلًا بيك في تطبيق العيلة</div>
+
+<div id="home" class="page"><div class="card">
+<div style="font-size:44px">🛵</div>
+<h1>أهلًا بيك في تطبيق العيلة</h1>
+<p>اطلب مشوارك أو طلباتك، واحنا نوصلّك.</p>
 <button onclick="show('register')">تسجيل أول مرة</button>
-<button onclick="show('login')">عندي حساب</button>
-</div>
-<div id="register" class="page">
-<div class="note">أهلًا بيك في تطبيق العيلة</div>
+<button class="ghost" onclick="show('login')">عندي حساب</button>
+</div></div>
+
+<div id="register" class="page"><div class="card">
+<h2>تسجيل أول مرة</h2>
 <input id="rName" placeholder="اسمك">
 <input id="rPhone" type="tel" placeholder="رقم تليفونك">
 <input id="rAddress" placeholder="عنوانك">
 <input id="rPin" type="password" inputmode="numeric" placeholder="اعمل رقم سري">
 <button onclick="register()">تسجيل</button>
-<button onclick="show('home')">رجوع</button>
-</div>
-<div id="login" class="page">
+<button class="ghost" onclick="show('home')">رجوع</button>
+</div></div>
+
+<div id="login" class="page"><div class="card">
+<h2>عندي حساب</h2>
 <input id="lPhone" type="tel" placeholder="رقم تليفونك">
 <input id="lPin" type="password" inputmode="numeric" placeholder="الرقم السري">
 <button onclick="login()">دخول</button>
-<button onclick="show('home')">رجوع</button>
+<button class="ghost" onclick="show('home')">رجوع</button>
+</div></div>
+
+<div id="app" style="display:none">
+<div class="header"><b>العيلة</b><span id="hello"></span></div>
+<div class="page" style="display:block">
+<div id="services">
+<div class="banner"><h2>محتاج ايه النهاردة؟</h2><p>اختار الخدمة وسيب الباقي علينا.</p></div>
+<div class="grid">
+<div class="service" onclick="choices('إسكوتر',['توصيلة','طلبات'])"><span>🛵</span>إسكوتر</div>
+<div class="service" onclick="choices('سيارة',['مشوار داخل المحافظة','مشوار خارج المحافظة'])"><span>🚗</span>سيارة</div>
+<div class="service" onclick="soon('احجز للزفاف والأفراح')"><span>🎉</span>احجز للزفاف والأفراح</div>
+<div class="service" onclick="soon('نقل بضاعة أو عفش')"><span>🚚</span>نقل بضاعة أو عفش</div>
+<div class="service wide" onclick="soon('احجز ميكروباص')"><span>🚐</span>احجز ميكروباص</div>
 </div>
-<div id="app" class="page">
-<h2 id="welcome"></h2>
-<p>دي صفحة التطبيق، الخدمات هنحطها في الخطوة اللي جاية.</p>
-<button onclick="logout()">تسجيل خروج</button>
 </div>
+<div id="choiceBox" style="display:none">
+<div class="banner"><h2 id="choiceTitle"></h2><p>اختار اللي محتاجه</p></div>
+<div id="choiceBtns"></div>
+<button class="ghost" onclick="backServices()">رجوع للخدمات</button>
+</div>
+<button class="ghost" style="margin-top:20px" onclick="logout()">تسجيل خروج</button>
+</div>
+<div class="nav"><div class="on">🏠<br>الرئيسية</div><div>📦<br>طلباتي</div><div>👤<br>حسابي</div></div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({
-apiKey:"AIzaSyBA4Z1FEmmJ1aU8NS1bgfau9QPPCvKPs5g",
-authDomain:"el-ela-app.firebaseapp.com",
-projectId:"el-ela-app",
-storageBucket:"el-ela-app.firebasestorage.app",
-messagingSenderId:"910963975713",
-appId:"1:910963975713:web:1995ef6e6b48ae5d57e560"
-});
+firebase.initializeApp({apiKey:"AIzaSyBA4Z1FEmmJ1aU8NS1bgfau9QPPCvKPs5g",authDomain:"el-ela-app.firebaseapp.com",projectId:"el-ela-app",storageBucket:"el-ela-app.firebasestorage.app",messagingSenderId:"910963975713",appId:"1:910963975713:web:1995ef6e6b48ae5d57e560"});
 const auth=firebase.auth(),db=firebase.firestore();
-function show(id){
-document.querySelectorAll('.page').forEach(p=>p.style.display='none');
-document.getElementById('splash').style.display='none';
-document.getElementById(id).style.display='block';
-}
-function email(phone){return phone.trim()+'@el-ela.app';}
-function pass(pin){return pin.trim()+'-el-ela';}
-async function register(){
-const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();
-if(!name||!phone||!address||!pin)return alert('املى كل الخانات');
-try{
-const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));
-await db.collection('users').doc(c.user.uid).set({role:'client',name:name,phone:phone,address:address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-alert('أهلًا بيك في تطبيق العيلة');
-enter(name);
-}catch(e){alert('حصلت مشكلة: '+e.message);}
-}
-async function login(){
-try{
-const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));
-const d=await db.collection('users').doc(c.user.uid).get();
-enter(d.exists?d.data().name:'');
-}catch(e){alert('رقم التليفون أو الرقم السري غلط');}
-}
-function enter(name){welcome.textContent='أهلًا بيك يا '+name;show('app');}
+function show(id){document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});document.getElementById('splash').style.display='none';document.getElementById('app').style.display='none';document.getElementById(id).style.display='block';}
+function email(p){return p.trim()+'@el-ela.app';}
+function pass(p){return p.trim()+'-el-ela';}
+async function register(){const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();if(!name||!phone||!address||!pin)return alert('املى كل الخانات');try{const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));await db.collection('users').doc(c.user.uid).set({role:'client',name,phone,address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});enter(name);}catch(e){alert('حصلت مشكلة: '+e.message);}}
+async function login(){try{const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));const d=await db.collection('users').doc(c.user.uid).get();enter(d.exists?d.data().name:'');}catch(e){alert('رقم التليفون أو الرقم السري غلط');}}
+function enter(name){hello.textContent='أهلًا يا '+name;document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});document.getElementById('splash').style.display='none';document.getElementById('app').style.display='block';}
+function choices(title,opts){services.style.display='none';choiceBox.style.display='block';choiceTitle.textContent=title;choiceBtns.innerHTML=opts.map(o=>'<button onclick="soon(\''+title+' - '+o+'\')">'+o+'</button>').join('');}
+function backServices(){choiceBox.style.display='none';services.style.display='block';}
+function soon(s){alert(s+': دي الخطوة اللي جاية');}
 async function logout(){await auth.signOut();show('home');}
 setTimeout(()=>show('home'),2000);
 </script>
