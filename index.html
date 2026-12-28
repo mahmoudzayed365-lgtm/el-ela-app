@@ -30,18 +30,23 @@ button{background:#f5b301;color:#161616;border:0;font-weight:900;box-shadow:0 8p
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:14px}
 .tag{background:#fff3c4;color:#161616;font-weight:800;font-size:13.5px;border-radius:999px;padding:6px 14px}
 .welcomeBody button{padding:13px;margin:6px 0}
-.header{background:#161616;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.header b{color:#f5b301;font-size:25px;font-weight:900}
-.header span{font-size:14px;font-weight:600;color:#d6d6d0}
-.hero{padding:22px 2px 8px}
-.hero small{display:block;color:#b54708;font-weight:900;font-size:13px;margin-bottom:6px}
-.hero h2{margin:0 0 6px;font-size:29px;font-weight:900;letter-spacing:-.5px}
-.hero p{margin:0;font-size:15px;font-weight:600;color:#6b6b66;line-height:1.8}
-.sectionTitle{font-size:15px;font-weight:900;margin:22px 2px 12px}
+.header{background:#161616;color:#fff;padding:16px 20px;display:flex;justify-content:center;align-items:center;position:sticky;top:0;z-index:5}
+.header b{color:#f5b301;font-size:27px;font-weight:900}
+.hero{background:#161616;border-radius:26px;padding:24px 22px;margin-top:6px}
+.hero small{display:block;color:#f5b301;font-weight:900;font-size:14px;margin-bottom:6px}
+.hero h2{margin:0 0 6px;font-size:28px;font-weight:900;color:#fff;letter-spacing:-.5px}
+.hero p{margin:0;font-size:14.5px;font-weight:600;color:#d6d6d0;line-height:1.8}
+.sectionTitle{font-size:16px;font-weight:900;margin:22px 2px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.orderCard{background:#fff;border:1px solid #ecece7;border-radius:22px;padding:18px 14px;text-align:right;cursor:pointer;box-shadow:0 10px 28px #1616160a;transition:.15s;margin:0;width:auto}
+.orderCard:active{transform:scale(.97);border-color:#f5b301}
+.orderIcon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:12px}
+.bg1{background:#fff3c4}.bg2{background:#ffe9d5}.bg3{background:#ffe4e0}.bg4{background:#e8f0fe}.bg5{background:#e6f4ea}.bg6{background:#f3e8fd}
+.orderCard h3{margin:0 0 4px;font-size:16.5px;font-weight:900;line-height:1.5}
+.orderCard p{margin:0;color:#6b6b66;font-size:12.5px;font-weight:600;line-height:1.7}
 .banner{background:#161616;color:#fff;border-radius:24px;padding:24px;margin:18px 0}
 .banner h2{margin:0 0 4px;color:#f5b301;font-size:24px}
 .banner p{margin:0;color:#d6d6d0;font-weight:600}
-.choiceBtn{background:#fff;color:#161616;border:1px solid #ecece7;box-shadow:0 8px 24px #1616160a;text-align:right;padding:19px 18px;font-size:17px;font-weight:800;border-radius:20px}
 .nav{position:fixed;bottom:0;right:0;left:0;background:#fffffff2;backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:10px 8px 14px;border-top:1px solid #ecece7;font-weight:800;font-size:13px;z-index:5}
 .nav div{text-align:center;color:#8a8a84;cursor:pointer;min-width:76px}
 .nav .on{color:#161616}
@@ -113,21 +118,24 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 <button class="ghost" onclick="show('home')">رجوع</button>
 </div></div>
 <div id="app" style="display:none">
-<div class="header"><b>العيلة</b><span id="hello"></span></div>
+<div class="header"><b>العيلة</b></div>
 <div class="page" style="display:block">
 <div id="secHome">
 <div id="services">
 <div class="hero">
-<small>أهلًا بيك في العيلة</small>
+<small id="hello">أهلًا بيك في العيلة</small>
 <h2>محتاج ايه النهاردة؟</h2>
 <p>اختار طلبك، اكتب اللي محتاجه، واحنا نجيبه ونوصله لحد باب البيت.</p>
 </div>
 <div class="sectionTitle">اطلب دلوقتي</div>
-<button class="choiceBtn" onclick="openService('محتاج دليفري - هاتلي من شبين')">🛍️ هاتلي من شبين</button>
-<button class="choiceBtn" onclick="openService('محتاج دليفري - دوا من الصيدلية')">💊 دوا من الصيدلية</button>
-<button class="choiceBtn" onclick="openService('محتاج دليفري - أكل وطلبات بيت')">🍔 أكل وطلبات بيت</button>
-<button class="choiceBtn" onclick="openService('محتاج دليفري - ورق مهم')">📄 ورق مهم</button>
-<button class="choiceBtn" onclick="openService('محتاج دليفري - حاجة للشغل')">🔧 حاجة للشغل</button>
+<div class="grid">
+<button class="orderCard" onclick="openService('محتاج دليفري - هاتلي من شبين')"><div class="orderIcon bg1">🛍️</div><h3>هاتلي من شبين</h3><p>طلبات من بره البلد</p></button>
+<button class="orderCard" onclick="openService('محتاج دليفري - دوا من الصيدلية')"><div class="orderIcon bg2">💊</div><h3>دوا من الصيدلية</h3><p>روشتة أو علاج</p></button>
+<button class="orderCard" onclick="openService('محتاج دليفري - أكل وطلبات بيت')"><div class="orderIcon bg3">🍔</div><h3>أكل وطلبات بيت</h3><p>أكل وخضار وبقالة</p></button>
+<button class="orderCard" onclick="openService('محتاج دليفري - ورق مهم')"><div class="orderIcon bg4">📄</div><h3>ورق مهم</h3><p>توصيل مستندات</p></button>
+<button class="orderCard" onclick="openService('محتاج دليفري - حاجة للشغل')"><div class="orderIcon bg5">🔧</div><h3>حاجة للشغل</h3><p>عدد وخامات</p></button>
+<button class="orderCard" onclick="openService('محتاج دليفري - طلب تاني')"><div class="orderIcon bg6">✨</div><h3>طلب تاني</h3><p>أي حاجة تانية محتاجها</p></button>
+</div>
 </div>
 <div id="orderBox" style="display:none">
 <div class="banner"><h2 id="orderTitle"></h2><p>املى البيانات ودوس إرسال الطلب</p></div>
@@ -214,7 +222,7 @@ function email(p){return p.trim()+'@el-ela.app';}
 function pass(p){return p.trim()+'-el-ela';}
 async function register(){const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();if(!name||!phone||!address||!pin)return msg('املى كل الخانات الأول','✍️');try{const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));me={uid:c.user.uid,name,phone,address};await db.collection('users').doc(c.user.uid).set({role:'client',name,phone,address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});enter();msg('أهلًا بيك في العيلة يا '+name,'🎉');}catch(e){msg(e.code==='auth/email-already-in-use'?'الرقم ده مسجل قبل كده، سجل دخولك':'حصلت مشكلة، جرب تاني','⚠️');}}
 async function login(){try{const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));const d=await db.collection('users').doc(c.user.uid).get();me=Object.assign({uid:c.user.uid},d.exists?d.data():{});enter();}catch(e){msg('رقم الهاتف أو الرقم السري غلط','🔐');}}
-function enter(){hello.textContent=me.name||'';document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<p><b>الاسم:</b> '+(me.name||'')+'</p><p><b>رقم الهاتف:</b> '+(me.phone||'')+'</p><p><b>العنوان:</b> '+(me.address||'')+'</p>';listenOrders();}
+function enter(){hello.textContent='أهلًا بيك في العيلة يا '+(me.name||'');document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<p><b>الاسم:</b> '+(me.name||'')+'</p><p><b>رقم الهاتف:</b> '+(me.phone||'')+'</p><p><b>العنوان:</b> '+(me.address||'')+'</p>';listenOrders();}
 function section(s){['Home','Orders','Account'].forEach(x=>{document.getElementById('sec'+x).style.display=x===s?'block':'none';document.getElementById('nav'+x).className=x===s?'on':'';});if(s==='Orders')ordersPage('menu');window.scrollTo(0,0);}
 function ordersPage(p){ordersMenu.style.display=p==='menu'?'block':'none';ordersActive.style.display=p==='active'?'block':'none';ordersDone.style.display=p==='done'?'block':'none';window.scrollTo(0,0);}
 function remain(o){if(!o.createdAt||!o.createdAt.seconds)return 180;return 180-(Math.floor(Date.now()/1000)-o.createdAt.seconds);}
