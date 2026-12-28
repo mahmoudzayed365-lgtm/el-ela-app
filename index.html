@@ -4,75 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>العيلة</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:Cairo,sans-serif}
-body{margin:0;background:#fff8ec;color:#111}
-.page{display:none;padding:20px 18px 100px;max-width:520px;margin:auto}
-input,button{width:100%;padding:15px;margin:8px 0;font-size:17px;border-radius:14px;border:1px solid #ddd}
-button{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111;border:0;font-weight:900;box-shadow:0 6px 16px #f59e0b55}
-.ghost{background:#fff;box-shadow:none;border:1px solid #ddd}
-.danger{background:#dc2626;color:#fff;box-shadow:0 6px 16px #dc262655}
-.locBtn{background:#111;color:#fbbf24;box-shadow:none;padding:12px;font-size:16px}
-.hint{color:#92400e;font-size:14px;font-weight:700;margin:-2px 4px 8px}
-.hintOk{color:#15803d}
-#splash{display:flex;height:100vh;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#fbbf24,#b45309)}
-.logo{font-size:58px;font-weight:900;color:#fff;text-shadow:3px 3px 0 #92400e,7px 7px 16px #0007}
-.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 30px #0001;text-align:center;margin-bottom:14px}
-.header{background:linear-gradient(135deg,#111,#3f3f46);color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-radius:0 0 24px 24px}
-.header b{color:#fbbf24;font-size:28px}
-.header span{font-weight:700}
-.hero{background:linear-gradient(135deg,#fbbf24,#f59e0b);border-radius:26px;padding:26px 22px;margin:20px 0 18px;box-shadow:0 14px 30px #f59e0b44;position:relative;overflow:hidden}
-.hero:after{content:'🛵';position:absolute;left:8px;bottom:-18px;font-size:96px;opacity:.18}
-.hero h2{margin:0 0 6px;font-size:27px;font-weight:900}
-.hero p{margin:0;font-size:16px;font-weight:700;color:#451a03;max-width:82%}
-.trust{display:flex;gap:8px;margin-bottom:18px}
-.trust div{flex:1;background:#fff;border-radius:16px;padding:10px 4px;text-align:center;font-size:13px;font-weight:900;box-shadow:0 6px 18px #0001}
-.trust span{display:block;font-size:22px;margin-bottom:2px}
-.serviceCard{background:#fff;border-radius:24px;padding:20px;margin-bottom:14px;display:flex;align-items:center;gap:16px;box-shadow:0 10px 26px #0001;cursor:pointer;border:2px solid transparent}
-.serviceCard:active{transform:scale(.98);border-color:#fbbf24}
-.iconCircle{width:76px;height:76px;flex:0 0 76px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:42px}
-.bgScooter{background:#fef3c7}
-.bgDelivery{background:#ffedd5}
-.bgCar{background:#fee2e2}
+*{box-sizing:border-box;font-family:Cairo,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f7f7f5;color:#161616}
+.page{display:none;padding:18px 18px 104px;max-width:520px;margin:auto}
+input,button{width:100%;padding:15px;margin:8px 0;font-size:16px;border-radius:16px;border:1px solid #e5e5e0;background:#fff}
+button{background:#f5b301;color:#161616;border:0;font-weight:900;box-shadow:0 8px 20px #f5b30133}
+.ghost{background:#fff;box-shadow:none;border:1px solid #e5e5e0}
+.danger{background:#d92d20;color:#fff;box-shadow:none}
+.locBtn{background:#161616;color:#f5b301;box-shadow:none;padding:13px;font-size:15px}
+.hint{color:#b54708;font-size:13px;font-weight:700;margin:-2px 4px 8px}
+.hintOk{color:#067647}
+#splash{display:flex;height:100vh;align-items:center;justify-content:center;background:#161616}
+.logo{font-size:54px;font-weight:900;color:#f5b301;letter-spacing:-1px}
+.card{background:#fff;border:1px solid #ecece7;border-radius:24px;padding:24px;box-shadow:0 12px 32px #1616160d;text-align:center;margin-bottom:14px}
+.header{background:#161616;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.header b{color:#f5b301;font-size:25px;font-weight:900}
+.header span{font-size:14px;font-weight:600;color:#d6d6d0}
+.hero{padding:22px 2px 8px}
+.hero small{display:block;color:#b54708;font-weight:900;font-size:13px;margin-bottom:6px}
+.hero h2{margin:0 0 6px;font-size:29px;font-weight:900;letter-spacing:-.5px}
+.hero p{margin:0;font-size:15px;font-weight:600;color:#6b6b66;line-height:1.8}
+.sectionTitle{font-size:15px;font-weight:900;margin:22px 2px 12px}
+.serviceCard{background:#fff;border:1px solid #ecece7;border-radius:24px;padding:20px;margin-bottom:12px;display:flex;align-items:center;gap:16px;box-shadow:0 10px 28px #1616160a;cursor:pointer;transition:.15s}
+.serviceCard:active{transform:scale(.985);border-color:#f5b301}
+.iconCircle{width:64px;height:64px;flex:0 0 64px;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.iconCircle svg{width:34px;height:34px;stroke:#161616;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bgScooter{background:#fff3c4}
+.bgDelivery{background:#ffe9d5}
+.bgCar{background:#e8f0fe}
 .serviceText{flex:1;text-align:right}
-.serviceText h3{margin:0 0 4px;font-size:22px;font-weight:900}
-.serviceText p{margin:0;color:#666;font-size:14px;font-weight:700;line-height:1.6}
-.serviceArrow{font-size:30px;font-weight:900;color:#d97706}
-.banner{background:linear-gradient(135deg,#111,#3f3f46);color:#fff;border-radius:22px;padding:24px;margin:18px 0}
-.banner h2{margin:0;color:#fbbf24}
-.choiceBtn{background:#fff;color:#111;border:1px solid #ddd;box-shadow:0 8px 24px #0001;text-align:right;padding:20px 18px;font-size:19px}
-.nav{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;font-weight:700;z-index:5}
-.nav div{text-align:center;color:#666;cursor:pointer}
-.nav .on{color:#d97706}
-#modal{display:none;position:fixed;inset:0;background:#0008;z-index:1000;align-items:center;justify-content:center;padding:24px}
-#modalBox{background:#fff;border-radius:24px;padding:28px 22px;text-align:center;max-width:360px;width:100%}
-#modalIcon{font-size:52px}
-#modalText{font-size:19px;font-weight:700;margin:12px 0 18px;line-height:1.7;white-space:pre-line}
-label{display:block;text-align:right;font-weight:900;margin-top:10px}
+.serviceText h3{margin:0 0 4px;font-size:20px;font-weight:900}
+.serviceText p{margin:0;color:#6b6b66;font-size:13.5px;font-weight:600;line-height:1.75}
+.serviceArrow{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#f7f7f5;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#161616}
+.banner{background:#161616;color:#fff;border-radius:24px;padding:24px;margin:18px 0}
+.banner h2{margin:0 0 4px;color:#f5b301;font-size:24px}
+.banner p{margin:0;color:#d6d6d0;font-weight:600}
+.choiceBtn{background:#fff;color:#161616;border:1px solid #ecece7;box-shadow:0 8px 24px #1616160a;text-align:right;padding:19px 18px;font-size:17px;font-weight:800;border-radius:20px}
+.nav{position:fixed;bottom:0;right:0;left:0;background:#fffffff2;backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:10px 8px 14px;border-top:1px solid #ecece7;font-weight:800;font-size:13px;z-index:5}
+.nav div{text-align:center;color:#8a8a84;cursor:pointer;min-width:76px}
+.nav .on{color:#161616}
+.nav .on i{background:#fff3c4}
+.nav i{display:flex;width:52px;height:32px;margin:0 auto 3px;border-radius:999px;align-items:center;justify-content:center;font-style:normal;font-size:18px}
+#modal{display:none;position:fixed;inset:0;background:#16161699;z-index:1000;align-items:center;justify-content:center;padding:24px}
+#modalBox{background:#fff;border-radius:26px;padding:28px 22px;text-align:center;max-width:360px;width:100%}
+#modalIcon{font-size:46px}
+#modalText{font-size:18px;font-weight:700;margin:12px 0 18px;line-height:1.7;white-space:pre-line}
+label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:14px}
 .order{text-align:right}
 .order h3{margin:0 0 6px}
-.status{display:inline-block;background:#fef3c7;color:#92400e;font-weight:900;border-radius:999px;padding:4px 14px}
-.order p{margin:6px 0;color:#333}
-.bigBox{position:relative;border-radius:24px;padding:28px 24px 28px 44px;text-align:right;font-weight:900;font-size:24px;margin-bottom:16px;cursor:pointer;box-shadow:0 10px 24px #0003}
-.bigBox:active{transform:scale(.96)}
-.bigBox .arrow{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:34px;font-weight:900}
-.bigBox small{display:block;font-size:15px;font-weight:700;margin-top:4px;opacity:.85}
-.boxActive{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111}
-.boxDone{background:linear-gradient(135deg,#27272a,#111);color:#fff}
-.countdown{text-align:center;font-weight:900;color:#dc2626;margin-top:10px}
-.autoInfo{background:#fef3c7;border-radius:14px;padding:12px 16px;text-align:right;font-weight:700;margin-bottom:6px}
-#f_price{background:#111;color:#fbbf24;font-weight:900;font-size:20px;text-align:center}
+.status{display:inline-block;background:#fff3c4;color:#b54708;font-weight:900;border-radius:999px;padding:4px 14px;font-size:13px}
+.order p{margin:6px 0;color:#444}
+.bigBox{position:relative;border-radius:24px;padding:26px 24px 26px 44px;text-align:right;font-weight:900;font-size:23px;margin-bottom:14px;cursor:pointer}
+.bigBox:active{transform:scale(.98)}
+.bigBox .arrow{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:32px}
+.bigBox small{display:block;font-size:14px;font-weight:600;margin-top:4px;opacity:.8}
+.boxActive{background:#f5b301;color:#161616}
+.boxDone{background:#161616;color:#fff}
+.countdown{text-align:center;font-weight:900;color:#d92d20;margin-top:10px}
+.autoInfo{background:#f7f7f5;border:1px solid #ecece7;border-radius:16px;padding:12px 16px;text-align:right;font-weight:700;margin-bottom:6px}
+#f_price{background:#161616;color:#f5b301;font-weight:900;font-size:20px;text-align:center;border-color:#161616}
 #mapModal{display:none;position:fixed;inset:0;background:#fff;z-index:900;flex-direction:column}
-#mapHead{padding:16px;background:#111;color:#fff;font-weight:900;font-size:18px;text-align:center}
+#mapHead{padding:16px;background:#161616;color:#fff;font-weight:900;font-size:17px;text-align:center}
 #mapSearch{padding:10px 14px 0;background:#fff;z-index:2}
 #searchRow{display:flex;gap:8px}
 #searchRow input{flex:1;margin:0}
-#searchRow button{width:110px;margin:0}
+#searchRow button{width:104px;margin:0}
 #searchResults{max-height:220px;overflow:auto}
 .result{padding:12px 8px;border-bottom:1px solid #eee;font-weight:700;cursor:pointer;text-align:right}
-.result:active{background:#fef3c7}
+.result:active{background:#fff3c4}
 #map{flex:1}
 #mapFoot{padding:14px}
 </style>
@@ -80,24 +82,23 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 <body>
 <div id="splash"><div class="logo">العيلة</div></div>
 <div id="home" class="page"><div class="card">
-<div style="font-size:38px">🛵 🚗 📦</div>
-<h1>أهلًا بيك في تطبيق العيلة</h1>
-<p>اطلب مشوارك أو طلباتك، واحنا نوصلّك.</p>
-<button onclick="show('register')">تسجيل أول مرة</button>
-<button class="ghost" onclick="show('login')">عندي حساب</button>
+<h1>العيلة</h1>
+<p>مشاويرك وطلباتك، في مكان واحد.</p>
+<button onclick="show('register')">إنشاء حساب</button>
+<button class="ghost" onclick="show('login')">تسجيل الدخول</button>
 </div></div>
 <div id="register" class="page"><div class="card">
-<h2>تسجيل أول مرة</h2>
-<input id="rName" placeholder="اسمك">
-<input id="rPhone" type="tel" placeholder="رقم تليفونك">
-<input id="rAddress" placeholder="عنوانك">
-<input id="rPin" type="password" inputmode="numeric" placeholder="اعمل رقم سري">
-<button onclick="register()">تسجيل</button>
+<h2>إنشاء حساب</h2>
+<input id="rName" placeholder="الاسم">
+<input id="rPhone" type="tel" placeholder="رقم الهاتف">
+<input id="rAddress" placeholder="العنوان">
+<input id="rPin" type="password" inputmode="numeric" placeholder="رقم سري">
+<button onclick="register()">إنشاء الحساب</button>
 <button class="ghost" onclick="show('home')">رجوع</button>
 </div></div>
 <div id="login" class="page"><div class="card">
-<h2>عندي حساب</h2>
-<input id="lPhone" type="tel" placeholder="رقم تليفونك">
+<h2>تسجيل الدخول</h2>
+<input id="lPhone" type="tel" placeholder="رقم الهاتف">
 <input id="lPin" type="password" inputmode="numeric" placeholder="الرقم السري">
 <button onclick="login()">دخول</button>
 <button class="ghost" onclick="show('home')">رجوع</button>
@@ -108,27 +109,24 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 <div id="secHome">
 <div id="services">
 <div class="hero">
-<h2>محتاج ايه النهاردة؟ 👋</h2>
-<p>مشوار، طلبات، دوا، ورق مهم... اختار اللي محتاجه وسيب الباقي علينا.</p>
+<small>أهلًا بيك في العيلة</small>
+<h2>محتاج ايه النهاردة؟</h2>
+<p>اختار الخدمة، اكتب طلبك، وتابع حالته من هنا لحد ما يخلص.</p>
 </div>
-<div class="trust">
-<div><span>⚡</span>رد سريع</div>
-<div><span>🤝</span>ناس تعرفهم</div>
-<div><span>📱</span>تابع طلبك</div>
-</div>
+<div class="sectionTitle">الخدمات</div>
 <div class="serviceCard" onclick="openService('وصلني إسكوتر')">
-<div class="iconCircle bgScooter">🛵</div>
-<div class="serviceText"><h3>وصلني إسكوتر</h3><p>مشوار سريع جوه البلد والمناطق اللي حواليك</p></div>
+<div class="iconCircle bgScooter"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M5.5 17h4l2-6h3M14.5 11l2 6M8 7h4l1.5 4M17 6h2l-.5 5"/></svg></div>
+<div class="serviceText"><h3>وصلني إسكوتر</h3><p>توصيلة سريعة من مكانك للمكان اللي رايحه، جوه البلد والمناطق القريبة.</p></div>
 <div class="serviceArrow">‹</div>
 </div>
 <div class="serviceCard" onclick="choices('محتاج دليفري',['🛍️ هاتلي من شبين','💊 دوا من الصيدلية','🍔 أكل وطلبات بيت','📄 ورق مهم','🔧 حاجة للشغل'])">
-<div class="iconCircle bgDelivery">📦</div>
-<div class="serviceText"><h3>محتاج دليفري</h3><p>هاتلي من شبين، دوا، أكل، ورق مهم، حاجة للشغل</p></div>
+<div class="iconCircle bgDelivery"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></div>
+<div class="serviceText"><h3>محتاج دليفري</h3><p>اكتب اللي محتاجه ومنين، واحنا نجيبه ونوصله لحد عندك.</p></div>
 <div class="serviceArrow">‹</div>
 </div>
 <div class="serviceCard" onclick="choices('مشوار ملاكي',['🎓 رايح الجامعة','🏥 المستشفى أو الدكتور','🚆 المحطة أو الموقف','🛣️ مشوار محافظة تانية','🎉 فرح أو مناسبة'])">
-<div class="iconCircle bgCar">🚗</div>
-<div class="serviceText"><h3>مشوار ملاكي</h3><p>داخل وخارج المحافظة: جامعة، مستشفى، محطة، فرح</p></div>
+<div class="iconCircle bgCar"><svg viewBox="0 0 24 24"><path d="M4 16l1.5-6A2 2 0 0 1 7.4 8.5h9.2a2 2 0 0 1 1.9 1.5L20 16"/><path d="M3 16h18v3h-2.5M3 19h2.5M8.5 19h7"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></div>
+<div class="serviceText"><h3>مشوار ملاكي</h3><p>عربية لمشوارك داخل أو خارج المحافظة، وتقدر تحجزها بموعد.</p></div>
 <div class="serviceArrow">‹</div>
 </div>
 </div>
@@ -171,17 +169,17 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 </div>
 </div>
 <div class="nav">
-<div id="navHome" class="on" onclick="section('Home')">🏠<br>الرئيسية</div>
-<div id="navOrders" onclick="section('Orders')">📦<br>طلباتي</div>
-<div id="navAccount" onclick="section('Account')">👤<br>حسابي</div>
+<div id="navHome" class="on" onclick="section('Home')"><i>⌂</i>الرئيسية</div>
+<div id="navOrders" onclick="section('Orders')"><i>▦</i>طلباتي</div>
+<div id="navAccount" onclick="section('Account')"><i>◉</i>حسابي</div>
 </div>
 </div>
 <div id="mapModal">
-<div id="mapHead">ابحث عن المكان أو دوس عليه في الخريطة 📍</div>
+<div id="mapHead">ابحث عن المكان أو دوس عليه في الخريطة</div>
 <div id="mapSearch">
 <div id="searchRow">
 <input id="searchInput" placeholder="اكتب اسم المكان" oninput="typingSearch()">
-<button onclick="searchPlace()">بحث 🔍</button>
+<button onclick="searchPlace()">بحث</button>
 </div>
 <div id="searchResults"></div>
 </div>
@@ -224,9 +222,9 @@ function closeMsg(){modal.style.display='none';}
 function show(id){document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='none';document.getElementById(id).style.display='block';}
 function email(p){return p.trim()+'@el-ela.app';}
 function pass(p){return p.trim()+'-el-ela';}
-async function register(){const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();if(!name||!phone||!address||!pin)return msg('املى كل الخانات الأول','✍️');try{const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));me={uid:c.user.uid,name,phone,address};await db.collection('users').doc(c.user.uid).set({role:'client',name,phone,address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});enter();msg('أهلًا بيك في تطبيق العيلة يا '+name,'🎉');}catch(e){msg(e.code==='auth/email-already-in-use'?'الرقم ده مسجل قبل كده، ادخل من عندي حساب':'حصلت مشكلة، جرب تاني','⚠️');}}
-async function login(){try{const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));const d=await db.collection('users').doc(c.user.uid).get();me=Object.assign({uid:c.user.uid},d.exists?d.data():{});enter();}catch(e){msg('رقم التليفون أو الرقم السري غلط','🔐');}}
-function enter(){hello.textContent='أهلًا يا '+(me.name||'')+' 👋';document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<p><b>الاسم:</b> '+(me.name||'')+'</p><p><b>رقم التليفون:</b> '+(me.phone||'')+'</p><p><b>العنوان:</b> '+(me.address||'')+'</p>';listenOrders();}
+async function register(){const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();if(!name||!phone||!address||!pin)return msg('املى كل الخانات الأول','✍️');try{const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));me={uid:c.user.uid,name,phone,address};await db.collection('users').doc(c.user.uid).set({role:'client',name,phone,address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});enter();msg('أهلًا بيك في العيلة يا '+name,'🎉');}catch(e){msg(e.code==='auth/email-already-in-use'?'الرقم ده مسجل قبل كده، سجل دخولك':'حصلت مشكلة، جرب تاني','⚠️');}}
+async function login(){try{const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));const d=await db.collection('users').doc(c.user.uid).get();me=Object.assign({uid:c.user.uid},d.exists?d.data():{});enter();}catch(e){msg('رقم الهاتف أو الرقم السري غلط','🔐');}}
+function enter(){hello.textContent=me.name||'';document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<p><b>الاسم:</b> '+(me.name||'')+'</p><p><b>رقم الهاتف:</b> '+(me.phone||'')+'</p><p><b>العنوان:</b> '+(me.address||'')+'</p>';listenOrders();}
 function section(s){['Home','Orders','Account'].forEach(x=>{document.getElementById('sec'+x).style.display=x===s?'block':'none';document.getElementById('nav'+x).className=x===s?'on':'';});if(s==='Orders')ordersPage('menu');window.scrollTo(0,0);}
 function ordersPage(p){ordersMenu.style.display=p==='menu'?'block':'none';ordersActive.style.display=p==='active'?'block':'none';ordersDone.style.display=p==='done'?'block':'none';window.scrollTo(0,0);}
 function remain(o){if(!o.createdAt||!o.createdAt.seconds)return 180;return 180-(Math.floor(Date.now()/1000)-o.createdAt.seconds);}
@@ -237,22 +235,22 @@ function cancelOrder(id){confirmMsg('متأكد إنك عايز تلغي الط�
 setInterval(()=>{document.querySelectorAll('.cancelBox').forEach(b=>{const r=+b.dataset.end-Math.floor(Date.now()/1000);if(r<=0)b.remove();else b.querySelector('.cd').textContent=fmt(r);});},1000);
 function listenOrders(){db.collection('orders').where('clientUid','==',me.uid).onSnapshot(snap=>{const list=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));const active=list.filter(o=>o.status!=='تم التنفيذ'&&o.status!=='ملغي');const done=list.filter(o=>o.status==='تم التنفيذ'||o.status==='ملغي');activeOrders.innerHTML=active.length?active.map(o=>orderCard(o,true)).join(''):'<div class="card">مفيش طلب شغال دلوقتي</div>';doneOrders.innerHTML=done.length?done.map(o=>orderCard(o,false)).join(''):'<div class="card">لسه مفيش طلبات خلصت</div>';});}
 function choices(title,opts){services.style.display='none';orderBox.style.display='none';choiceBox.style.display='block';choiceTitle.textContent=title;choiceBtns.innerHTML=opts.map(o=>'<button class="choiceBtn" onclick="openService(\''+title+' - '+o.replace(/^[^ ]+ /,'')+'\')">'+o+'</button>').join('');window.scrollTo(0,0);}
-function openService(s){currentService=s;currentFields=fieldsOf(s);fromLoc=null;toLoc=null;price=0;distanceKm=0;picked=null;pickedName='';choiceBox.style.display='none';services.style.display='none';orderBox.style.display='block';orderTitle.textContent=s;autoInfo.innerHTML='👤 '+(me.name||'')+'<br>📱 '+(me.phone||'');orderFields.innerHTML=currentFields.map(f=>{let extra='',attrs='';if(pricingOf(s)&&f[0]==='from')extra='<button class="locBtn" onclick="myLocation()">📍 حدد موقعي تلقائي</button><button class="locBtn" onclick="openMap(\'from\')">🗺️ أو حدد مكانك على الخريطة</button><div class="hint" id="fromHint">حدد موقعك واعرف السعر</div>';if(pricingOf(s)&&f[0]==='to')extra='<button class="locBtn" onclick="openMap(\'to\')">🗺️ حدد مكان الوصول على الخريطة</button><div class="hint" id="toHint">حدد مكان الوصول واعرف السعر</div>';if(f[0]==='price')attrs='readonly';return '<label>'+f[1]+'</label><input id="f_'+f[0]+'" placeholder="'+f[2]+'" '+attrs+'>'+extra;}).join('');window.scrollTo(0,0);}
-function myLocation(){const h=document.getElementById('fromHint');h.textContent='جاري تحديد موقعك... 📍';h.className='hint';if(!navigator.geolocation)return msg('تليفونك مش داعم تحديد الموقع','📍');navigator.geolocation.getCurrentPosition(p=>{fromLoc={lat:p.coords.latitude,lng:p.coords.longitude};h.textContent='✅ تم تحديد موقعك';h.className='hint hintOk';calcPrice();},()=>{h.textContent='حدد موقعك واعرف السعر';msg('فعّل الموقع من تليفونك واسمح للتطبيق، أو حدد مكانك على الخريطة','📍');},{enableHighAccuracy:true,timeout:15000});}
+function openService(s){currentService=s;currentFields=fieldsOf(s);fromLoc=null;toLoc=null;price=0;distanceKm=0;picked=null;pickedName='';choiceBox.style.display='none';services.style.display='none';orderBox.style.display='block';orderTitle.textContent=s;autoInfo.innerHTML='👤 '+(me.name||'')+'<br>📱 '+(me.phone||'');orderFields.innerHTML=currentFields.map(f=>{let extra='',attrs='';if(pricingOf(s)&&f[0]==='from')extra='<button class="locBtn" onclick="myLocation()">حدد موقعي تلقائي</button><button class="locBtn" onclick="openMap(\'from\')">أو حدد مكانك على الخريطة</button><div class="hint" id="fromHint">حدد موقعك واعرف السعر</div>';if(pricingOf(s)&&f[0]==='to')extra='<button class="locBtn" onclick="openMap(\'to\')">حدد مكان الوصول على الخريطة</button><div class="hint" id="toHint">حدد مكان الوصول واعرف السعر</div>';if(f[0]==='price')attrs='readonly';return '<label>'+f[1]+'</label><input id="f_'+f[0]+'" placeholder="'+f[2]+'" '+attrs+'>'+extra;}).join('');window.scrollTo(0,0);}
+function myLocation(){const h=document.getElementById('fromHint');h.textContent='جاري تحديد موقعك...';h.className='hint';if(!navigator.geolocation)return msg('تليفونك مش داعم تحديد الموقع','📍');navigator.geolocation.getCurrentPosition(p=>{fromLoc={lat:p.coords.latitude,lng:p.coords.longitude};h.textContent='تم تحديد موقعك';h.className='hint hintOk';calcPrice();},()=>{h.textContent='حدد موقعك واعرف السعر';msg('فعّل الموقع من تليفونك واسمح للتطبيق، أو حدد مكانك على الخريطة','📍');},{enableHighAccuracy:true,timeout:15000});}
 function openMap(target){mapTarget=target||'to';picked=null;pickedName='';searchInput.value='';searchInput.placeholder=mapTarget==='from'?'اكتب اسم المكان اللي هتركب منه':'اكتب اسم المكان اللي رايحه';searchResults.innerHTML='';mapModal.style.display='flex';setTimeout(()=>{const c=mapTarget==='from'?(fromLoc||toLoc):(toLoc||fromLoc);if(!map){map=new mapboxgl.Map({container:'map',style:'mapbox://styles/mapbox/streets-v12',center:c?[c.lng,c.lat]:[31.2357,30.0444],zoom:14});map.addControl(new mapboxgl.NavigationControl());map.on('click',e=>setPicked({lat:e.lngLat.lat,lng:e.lngLat.lng},''));}else if(c)map.flyTo({center:[c.lng,c.lat],zoom:14});map.resize();},100);}
-function setPicked(latlng,name){picked=latlng;pickedName=name||'';if(marker)marker.setLngLat([picked.lng,picked.lat]);else marker=new mapboxgl.Marker({color:'#d97706'}).setLngLat([picked.lng,picked.lat]).addTo(map);map.flyTo({center:[picked.lng,picked.lat],zoom:16});}
+function setPicked(latlng,name){picked=latlng;pickedName=name||'';if(marker)marker.setLngLat([picked.lng,picked.lat]);else marker=new mapboxgl.Marker({color:'#161616'}).setLngLat([picked.lng,picked.lat]).addTo(map);map.flyTo({center:[picked.lng,picked.lat],zoom:16});}
 function typingSearch(){clearTimeout(searchTimer);const q=searchInput.value.trim();if(q.length<3){searchResults.innerHTML='';return;}searchTimer=setTimeout(searchPlace,600);}
-async function searchPlace(){const q=searchInput.value.trim();if(!q){searchResults.innerHTML='';return;}searchResults.innerHTML='<div class="result">جاري البحث...</div>';let results=[];try{const prox=fromLoc?'&proximity='+fromLoc.lng+','+fromLoc.lat:'';const r=await fetch('https://api.mapbox.com/search/geocode/v6/forward?country=eg&language=ar&limit=8'+prox+'&access_token='+mapboxgl.accessToken+'&q='+encodeURIComponent(q));const j=await r.json();results=(j.features||[]).map(x=>({lat:x.geometry.coordinates[1],lng:x.geometry.coordinates[0],name:x.properties.full_address||x.properties.name}));}catch(e){}if(searchInput.value.trim()!==q)return;if(!results.length){searchResults.innerHTML='<div class="result">مش لاقيين المكان ده، جرب تكتب اسم أوضح أو دوس عليه في الخريطة</div>';return;}window._results=results;searchResults.innerHTML=results.map((x,i)=>'<div class="result" onclick="pickResult('+i+')">📍 '+x.name+'</div>').join('');}
+async function searchPlace(){const q=searchInput.value.trim();if(!q){searchResults.innerHTML='';return;}searchResults.innerHTML='<div class="result">جاري البحث...</div>';let results=[];try{const prox=fromLoc?'&proximity='+fromLoc.lng+','+fromLoc.lat:'';const r=await fetch('https://api.mapbox.com/search/geocode/v6/forward?country=eg&language=ar&limit=8'+prox+'&access_token='+mapboxgl.accessToken+'&q='+encodeURIComponent(q));const j=await r.json();results=(j.features||[]).map(x=>({lat:x.geometry.coordinates[1],lng:x.geometry.coordinates[0],name:x.properties.full_address||x.properties.name}));}catch(e){}if(searchInput.value.trim()!==q)return;if(!results.length){searchResults.innerHTML='<div class="result">مش لاقيين المكان ده، جرب تكتب اسم أوضح أو دوس عليه في الخريطة</div>';return;}window._results=results;searchResults.innerHTML=results.map((x,i)=>'<div class="result" onclick="pickResult('+i+')">'+x.name+'</div>').join('');}
 function pickResult(i){const x=window._results[i];searchResults.innerHTML='';searchInput.value=x.name;setPicked({lat:x.lat,lng:x.lng},x.name);}
 function closeMap(){mapModal.style.display='none';}
-function confirmMap(){if(!picked)return msg('ابحث عن المكان أو دوس عليه في الخريطة الأول','🗺️');const inp=document.getElementById('f_'+mapTarget);if(mapTarget==='from')fromLoc={lat:picked.lat,lng:picked.lng};else toLoc={lat:picked.lat,lng:picked.lng};if(pickedName&&!inp.value.trim())inp.value=pickedName;if(!inp.value.trim())inp.value='مكان محدد على الخريطة 📍';const h=document.getElementById(mapTarget+'Hint');if(h){h.textContent=mapTarget==='from'?'✅ تم تحديد مكان الركوب':'✅ تم تحديد مكان الوصول';h.className='hint hintOk';}closeMap();calcPrice();}
+function confirmMap(){if(!picked)return msg('ابحث عن المكان أو دوس عليه في الخريطة الأول','🗺️');const inp=document.getElementById('f_'+mapTarget);if(mapTarget==='from')fromLoc={lat:picked.lat,lng:picked.lng};else toLoc={lat:picked.lat,lng:picked.lng};if(pickedName&&!inp.value.trim())inp.value=pickedName;if(!inp.value.trim())inp.value='مكان محدد على الخريطة';const h=document.getElementById(mapTarget+'Hint');if(h){h.textContent=mapTarget==='from'?'تم تحديد مكان الركوب':'تم تحديد مكان الوصول';h.className='hint hintOk';}closeMap();calcPrice();}
 async function calcPrice(){if(!fromLoc||!toLoc||!pricingOf(currentService))return;const inp=document.getElementById('f_price');inp.value='جاري حساب السعر...';try{const r=await fetch('https://api.mapbox.com/directions/v5/mapbox/driving/'+fromLoc.lng+','+fromLoc.lat+';'+toLoc.lng+','+toLoc.lat+'?overview=false&access_token='+mapboxgl.accessToken);const j=await r.json();distanceKm=j.routes[0].distance/1000;}catch(e){const R=6371,dLat=(toLoc.lat-fromLoc.lat)*Math.PI/180,dLng=(toLoc.lng-fromLoc.lng)*Math.PI/180;const a=Math.sin(dLat/2)**2+Math.cos(fromLoc.lat*Math.PI/180)*Math.cos(toLoc.lat*Math.PI/180)*Math.sin(dLng/2)**2;distanceKm=2*R*Math.asin(Math.sqrt(a));}const p=pricingOf(currentService);price=Math.round(p[0]+distanceKm*p[1]);inp.value=price+' جنيه';}
 function collect(){const data={};for(const f of currentFields){if(f[0]==='price')continue;const v=document.getElementById('f_'+f[0]).value.trim();if(!v&&['from','to','item'].includes(f[0])){msg('املى خانة: '+f[1],'✍️');return null;}data[f[0]]=v;}if(pricingOf(currentService)){if(!fromLoc){msg('حدد مكان الركوب الأول عشان تعرف السعر','📍');return null;}if(!toLoc){msg('حدد مكان الوصول على الخريطة عشان تعرف السعر','🗺️');return null;}if(!price){msg('استنى السعر يتحسب الأول','⏳');return null;}data.distance=distanceKm.toFixed(1)+' كم';data.price=price+' جنيه';}return data;}
-function confirmSend(){const data=collect();if(!data)return;let t='تأكد من طلبك:\n'+currentService+'\nمنين: '+data.from+'\nلفين: '+data.to;if(data.price)t+='\nالسعر: '+data.price;confirmMsg(t,'🛵','تأكيد الطلب',()=>sendOrder(data));}
+function confirmSend(){const data=collect();if(!data)return;let t='تأكد من طلبك:\n'+currentService+'\nمنين: '+data.from+'\nلفين: '+data.to;if(data.price)t+='\nالسعر: '+data.price;confirmMsg(t,'✅','تأكيد الطلب',()=>sendOrder(data));}
 async function sendOrder(data){try{await db.collection('orders').add({service:currentService,serviceType:baseOf(currentService),details:data,fromLoc:fromLoc,toLoc:toLoc,price:price,distanceKm:distanceKm,clientUid:me.uid,clientName:me.name||'',clientPhone:me.phone||'',clientAddress:me.address||'',status:'جديد',createdAt:firebase.firestore.FieldValue.serverTimestamp()});backServices();section('Orders');ordersPage('active');msg('طلبك وصلنا، تابع حالته من هنا','✅');}catch(e){msg('الطلب ما اتبعتش، جرب تاني','⚠️');}}
 function backServices(){choiceBox.style.display='none';orderBox.style.display='none';services.style.display='block';}
 async function logout(){await auth.signOut();me=null;show('home');}
-setTimeout(()=>show('home'),2000);
+setTimeout(()=>show('home'),1600);
 </script>
 </body>
 </html>
