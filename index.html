@@ -66,9 +66,9 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 <div class="grid">
 <div class="service" onclick="choices('إسكوتر',['توصيلة','طلبات'])"><span>🛵</span>إسكوتر</div>
 <div class="service" onclick="choices('سيارة',['مشوار داخل المحافظة','مشوار خارج المحافظة'])"><span>🚗</span>سيارة</div>
-<div class="service" onclick="soon('احجز للزفاف والأفراح')"><span>🎉</span>احجز للزفاف والأفراح</div>
-<div class="service" onclick="soon('نقل بضاعة أو عفش')"><span>🚚</span>نقل بضاعة أو عفش</div>
-<div class="service wide" onclick="soon('احجز ميكروباص')"><span>🚐</span>احجز ميكروباص</div>
+<div class="service" onclick="openService('زفاف وأفراح')"><span>🎉</span>احجز للزفاف والأفراح</div>
+<div class="service" onclick="openService('نقل بضاعة أو عفش')"><span>🚚</span>نقل بضاعة أو عفش</div>
+<div class="service wide" onclick="openService('ميكروباص')"><span>🚐</span>احجز ميكروباص</div>
 </div>
 </div>
 <div id="choiceBox" style="display:none">
@@ -103,7 +103,10 @@ const forms={
 'إسكوتر - توصيلة':[['from','هتركب منين','اكتب مكانك بالتفصيل'],['to','هتروح فين','اكتب هتروح فين'],['notes','ملاحظات','أي حاجة عايز تقولها للسواق']],
 'إسكوتر - طلبات':[['item','هنجيب ايه','اكتب الطلبات اللي محتاجها'],['from','منين','من محل ايه أو مكان ايه'],['to','نوصل لفين','اكتب عنوان التوصيل'],['notes','ملاحظات','أي تفاصيل تانية']],
 'سيارة - مشوار داخل المحافظة':[['from','هتركب منين','اكتب مكانك بالتفصيل'],['to','هتروح فين','اكتب هتروح فين'],['people','كام فرد','عدد اللي هيركبوا'],['notes','ملاحظات','أي حاجة عايز تقولها للسواق']],
-'سيارة - مشوار خارج المحافظة':[['from','هتركب منين','اكتب مكانك بالتفصيل'],['to','هتروح فين','المحافظة والمكان بالتفصيل'],['when','امتى','اليوم والساعة'],['people','كام فرد','عدد اللي هيركبوا'],['notes','ملاحظات','رايح بس ولا رايح جاي، وأي تفاصيل تانية']]
+'سيارة - مشوار خارج المحافظة':[['from','هتركب منين','اكتب مكانك بالتفصيل'],['to','هتروح فين','المحافظة والمكان بالتفصيل'],['when','امتى','اليوم والساعة'],['people','كام فرد','عدد اللي هيركبوا'],['notes','ملاحظات','رايح بس ولا رايح جاي، وأي تفاصيل تانية']],
+'زفاف وأفراح':[['when','اليوم','يوم الفرح'],['time','الساعة','هنتحرك الساعة كام'],['from','هنتحرك منين','اكتب المكان بالتفصيل'],['to','هتروح فين','القاعة أو المكان'],['notes','ملاحظات','أي تفاصيل تانية']],
+'نقل بضاعة أو عفش':[['item','هتنقل ايه','عفش شقة، بضاعة، اكتب بالتفصيل'],['from','منين','اكتب العنوان بالتفصيل'],['to','لفين','اكتب العنوان بالتفصيل'],['when','امتى','اليوم والساعة'],['workers','محتاج عمال تحميل','اكتب أيوه أو لأ وكام واحد'],['notes','ملاحظات','في أسانسير، الدور الكام، أي تفاصيل']],
+'ميكروباص':[['from','هتتحركوا منين','اكتب المكان بالتفصيل'],['to','هتروحوا فين','اكتب هتروحوا فين'],['when','امتى','اليوم والساعة'],['people','كام فرد','عدد اللي هيركبوا'],['notes','ملاحظات','رايح بس ولا رايح جاي، وأي تفاصيل']]
 };
 function msg(t,i){modalIcon.textContent=i||'💬';modalText.textContent=t;modal.style.display='flex';}
 function closeMsg(){modal.style.display='none';}
@@ -112,14 +115,4 @@ function email(p){return p.trim()+'@el-ela.app';}
 function pass(p){return p.trim()+'-el-ela';}
 async function register(){const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();if(!name||!phone||!address||!pin)return msg('املى كل الخانات الأول','✍️');try{const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));me={uid:c.user.uid,name,phone,address};await db.collection('users').doc(c.user.uid).set({role:'client',name,phone,address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});enter();msg('أهلًا بيك في تطبيق العيلة يا '+name,'🎉');}catch(e){msg(e.code==='auth/email-already-in-use'?'الرقم ده مسجل قبل كده، ادخل من عندي حساب':'حصلت مشكلة، جرب تاني','⚠️');}}
 async function login(){try{const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));const d=await db.collection('users').doc(c.user.uid).get();me=Object.assign({uid:c.user.uid},d.exists?d.data():{});enter();}catch(e){msg('رقم التليفون أو الرقم السري غلط','🔐');}}
-function enter(){hello.textContent='أهلًا يا '+(me.name||'');document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';}
-function choices(title,opts){services.style.display='none';orderBox.style.display='none';choiceBox.style.display='block';choiceTitle.textContent=title;choiceBtns.innerHTML=opts.map(o=>'<button onclick="openService(\''+title+' - '+o+'\')">'+o+'</button>').join('');}
-function openService(s){if(!forms[s])return soon(s);currentService=s;choiceBox.style.display='none';services.style.display='none';orderBox.style.display='block';orderTitle.textContent=s;orderFields.innerHTML=forms[s].map(f=>'<label>'+f[1]+'</label><input id="f_'+f[0]+'" placeholder="'+f[2]+'">').join('');}
-async function sendOrder(){const data={};for(const f of forms[currentService]){const v=document.getElementById('f_'+f[0]).value.trim();if(!v&&f[0]!=='notes')return msg('املى خانة: '+f[1],'✍️');data[f[0]]=v;}try{await db.collection('orders').add({service:currentService,details:data,clientUid:me.uid,clientName:me.name||'',clientPhone:me.phone||'',clientAddress:me.address||'',status:'جديد',createdAt:firebase.firestore.FieldValue.serverTimestamp()});backServices();msg('طلبك وصلنا، هنكلمك على طول','✅');}catch(e){msg('الطلب ما اتبعتش، جرب تاني','⚠️');}}
-function backServices(){choiceBox.style.display='none';orderBox.style.display='none';services.style.display='block';}
-function soon(s){msg(s+'، دي الخطوة اللي جاية','🛵');}
-async function logout(){await auth.signOut();me=null;show('home');}
-setTimeout(()=>show('home'),2000);
-</script>
-</body>
-</html>
+function enter(){hello.textContent='أهلًا يا '+(me.name||'');document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';
