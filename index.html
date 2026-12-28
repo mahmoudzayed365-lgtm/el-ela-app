@@ -8,8 +8,8 @@
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:Cairo,sans-serif}
-body{margin:0;background:#f6f6f6;color:#111}
-.page{display:none;padding:20px 18px 90px;max-width:520px;margin:auto}
+body{margin:0;background:#fff8ec;color:#111}
+.page{display:none;padding:20px 18px 100px;max-width:520px;margin:auto}
 input,button{width:100%;padding:15px;margin:8px 0;font-size:17px;border-radius:14px;border:1px solid #ddd}
 button{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111;border:0;font-weight:900;box-shadow:0 6px 16px #f59e0b55}
 .ghost{background:#fff;box-shadow:none;border:1px solid #ddd}
@@ -20,16 +20,28 @@ button{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111;border:0;fo
 #splash{display:flex;height:100vh;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#fbbf24,#b45309)}
 .logo{font-size:58px;font-weight:900;color:#fff;text-shadow:3px 3px 0 #92400e,7px 7px 16px #0007}
 .card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 30px #0001;text-align:center;margin-bottom:14px}
-.header{background:#111;color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.header b{color:#fbbf24;font-size:24px}
+.header{background:linear-gradient(135deg,#111,#3f3f46);color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-radius:0 0 24px 24px}
+.header b{color:#fbbf24;font-size:28px}
+.header span{font-weight:700}
+.hero{background:linear-gradient(135deg,#fbbf24,#f59e0b);border-radius:26px;padding:26px 22px;margin:20px 0 18px;box-shadow:0 14px 30px #f59e0b44;position:relative;overflow:hidden}
+.hero:after{content:'🛵';position:absolute;left:8px;bottom:-18px;font-size:96px;opacity:.18}
+.hero h2{margin:0 0 6px;font-size:27px;font-weight:900}
+.hero p{margin:0;font-size:16px;font-weight:700;color:#451a03;max-width:82%}
+.trust{display:flex;gap:8px;margin-bottom:18px}
+.trust div{flex:1;background:#fff;border-radius:16px;padding:10px 4px;text-align:center;font-size:13px;font-weight:900;box-shadow:0 6px 18px #0001}
+.trust span{display:block;font-size:22px;margin-bottom:2px}
+.serviceCard{background:#fff;border-radius:24px;padding:20px;margin-bottom:14px;display:flex;align-items:center;gap:16px;box-shadow:0 10px 26px #0001;cursor:pointer;border:2px solid transparent}
+.serviceCard:active{transform:scale(.98);border-color:#fbbf24}
+.iconCircle{width:76px;height:76px;flex:0 0 76px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:42px}
+.bgScooter{background:#fef3c7}
+.bgDelivery{background:#ffedd5}
+.bgCar{background:#fee2e2}
+.serviceText{flex:1;text-align:right}
+.serviceText h3{margin:0 0 4px;font-size:22px;font-weight:900}
+.serviceText p{margin:0;color:#666;font-size:14px;font-weight:700;line-height:1.6}
+.serviceArrow{font-size:30px;font-weight:900;color:#d97706}
 .banner{background:linear-gradient(135deg,#111,#3f3f46);color:#fff;border-radius:22px;padding:24px;margin:18px 0}
 .banner h2{margin:0;color:#fbbf24}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.service{background:#fff;border-radius:20px;padding:24px 10px;text-align:center;box-shadow:0 8px 24px #0001;font-weight:900;font-size:18px;cursor:pointer}
-.service:active{transform:scale(.96)}
-.service span{display:block;font-size:44px;margin-bottom:8px}
-.service small{display:block;font-size:13px;color:#92400e;margin-top:6px}
-.wide{grid-column:1/-1}
 .choiceBtn{background:#fff;color:#111;border:1px solid #ddd;box-shadow:0 8px 24px #0001;text-align:right;padding:20px 18px;font-size:19px}
 .nav{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;font-weight:700;z-index:5}
 .nav div{text-align:center;color:#666;cursor:pointer}
@@ -95,11 +107,29 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 <div class="page" style="display:block">
 <div id="secHome">
 <div id="services">
-<div class="banner"><h2>محتاج ايه النهاردة؟</h2><p>اختار اللي محتاجه وسيب الباقي علينا.</p></div>
-<div class="grid">
-<div class="service" onclick="openService('وصلني إسكوتر')"><span>🛵</span>وصلني إسكوتر</div>
-<div class="service" onclick="choices('محتاج دليفري',['🛍️ هاتلي من شبين','💊 دوا من الصيدلية','🍔 أكل وطلبات بيت','📄 ورق مهم','🔧 حاجة للشغل'])"><span>📦</span>محتاج دليفري</div>
-<div class="service wide" onclick="choices('مشوار ملاكي',['🎓 رايح الجامعة','🏥 المستشفى أو الدكتور','🚆 المحطة أو الموقف','🛣️ مشوار محافظة تانية','🎉 فرح أو مناسبة'])"><span>🚗</span>مشوار ملاكي<small>داخل وخارج المحافظة</small></div>
+<div class="hero">
+<h2>محتاج ايه النهاردة؟ 👋</h2>
+<p>مشوار، طلبات، دوا، ورق مهم... اختار اللي محتاجه وسيب الباقي علينا.</p>
+</div>
+<div class="trust">
+<div><span>⚡</span>رد سريع</div>
+<div><span>🤝</span>ناس تعرفهم</div>
+<div><span>📱</span>تابع طلبك</div>
+</div>
+<div class="serviceCard" onclick="openService('وصلني إسكوتر')">
+<div class="iconCircle bgScooter">🛵</div>
+<div class="serviceText"><h3>وصلني إسكوتر</h3><p>مشوار سريع جوه البلد والمناطق اللي حواليك</p></div>
+<div class="serviceArrow">‹</div>
+</div>
+<div class="serviceCard" onclick="choices('محتاج دليفري',['🛍️ هاتلي من شبين','💊 دوا من الصيدلية','🍔 أكل وطلبات بيت','📄 ورق مهم','🔧 حاجة للشغل'])">
+<div class="iconCircle bgDelivery">📦</div>
+<div class="serviceText"><h3>محتاج دليفري</h3><p>هاتلي من شبين، دوا، أكل، ورق مهم، حاجة للشغل</p></div>
+<div class="serviceArrow">‹</div>
+</div>
+<div class="serviceCard" onclick="choices('مشوار ملاكي',['🎓 رايح الجامعة','🏥 المستشفى أو الدكتور','🚆 المحطة أو الموقف','🛣️ مشوار محافظة تانية','🎉 فرح أو مناسبة'])">
+<div class="iconCircle bgCar">🚗</div>
+<div class="serviceText"><h3>مشوار ملاكي</h3><p>داخل وخارج المحافظة: جامعة، مستشفى، محطة، فرح</p></div>
+<div class="serviceArrow">‹</div>
 </div>
 </div>
 <div id="choiceBox" style="display:none">
@@ -196,7 +226,7 @@ function email(p){return p.trim()+'@el-ela.app';}
 function pass(p){return p.trim()+'-el-ela';}
 async function register(){const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();if(!name||!phone||!address||!pin)return msg('املى كل الخانات الأول','✍️');try{const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));me={uid:c.user.uid,name,phone,address};await db.collection('users').doc(c.user.uid).set({role:'client',name,phone,address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});enter();msg('أهلًا بيك في تطبيق العيلة يا '+name,'🎉');}catch(e){msg(e.code==='auth/email-already-in-use'?'الرقم ده مسجل قبل كده، ادخل من عندي حساب':'حصلت مشكلة، جرب تاني','⚠️');}}
 async function login(){try{const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));const d=await db.collection('users').doc(c.user.uid).get();me=Object.assign({uid:c.user.uid},d.exists?d.data():{});enter();}catch(e){msg('رقم التليفون أو الرقم السري غلط','🔐');}}
-function enter(){hello.textContent='أهلًا يا '+(me.name||'');document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<p><b>الاسم:</b> '+(me.name||'')+'</p><p><b>رقم التليفون:</b> '+(me.phone||'')+'</p><p><b>العنوان:</b> '+(me.address||'')+'</p>';listenOrders();}
+function enter(){hello.textContent='أهلًا يا '+(me.name||'')+' 👋';document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<p><b>الاسم:</b> '+(me.name||'')+'</p><p><b>رقم التليفون:</b> '+(me.phone||'')+'</p><p><b>العنوان:</b> '+(me.address||'')+'</p>';listenOrders();}
 function section(s){['Home','Orders','Account'].forEach(x=>{document.getElementById('sec'+x).style.display=x===s?'block':'none';document.getElementById('nav'+x).className=x===s?'on':'';});if(s==='Orders')ordersPage('menu');window.scrollTo(0,0);}
 function ordersPage(p){ordersMenu.style.display=p==='menu'?'block':'none';ordersActive.style.display=p==='active'?'block':'none';ordersDone.style.display=p==='done'?'block':'none';window.scrollTo(0,0);}
 function remain(o){if(!o.createdAt||!o.createdAt.seconds)return 180;return 180-(Math.floor(Date.now()/1000)-o.createdAt.seconds);}
