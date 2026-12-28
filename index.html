@@ -130,7 +130,9 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 </div>
 <div id="modal"><div id="modalBox">
 <div id="modalIcon">💬</div><div id="modalText"></div>
-<button onclick="closeMsg()">تمام</button>
+<button id="modalOk" onclick="closeMsg()">تمام</button>
+<button id="modalYes" class="danger" style="display:none" onclick="yesMsg()">أيوه الغي</button>
+<button id="modalNo" class="ghost" style="display:none" onclick="closeMsg()">لأ، خليه</button>
 </div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -138,7 +140,7 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 <script>
 firebase.initializeApp({apiKey:"AIzaSyBA4Z1FEmmJ1aU8NS1bgfau9QPPCvKPs5g",authDomain:"el-ela-app.firebaseapp.com",projectId:"el-ela-app",storageBucket:"el-ela-app.firebasestorage.app",messagingSenderId:"910963975713",appId:"1:910963975713:web:1995ef6e6b48ae5d57e560"});
 const auth=firebase.auth(),db=firebase.firestore();
-let me=null,currentService='';
+let me=null,currentService='',yesAction=null;
 const labels={from:'منين',to:'لفين',item:'المطلوب',people:'كام فرد',when:'امتى',time:'الساعة',workers:'عمال تحميل',notes:'ملاحظات'};
 const forms={
 'إسكوتر - توصيلة':[['from','هتركب منين','اكتب مكانك بالتفصيل'],['to','هتروح فين','اكتب هتروح فين'],['notes','ملاحظات','أي حاجة عايز تقولها للسواق']],
@@ -149,7 +151,9 @@ const forms={
 'نقل بضاعة أو عفش':[['item','هتنقل ايه','عفش شقة، بضاعة، اكتب بالتفصيل'],['from','منين','اكتب العنوان بالتفصيل'],['to','لفين','اكتب العنوان بالتفصيل'],['when','امتى','اليوم والساعة'],['workers','محتاج عمال تحميل','اكتب أيوه أو لأ وكام واحد'],['notes','ملاحظات','في أسانسير، الدور الكام، أي تفاصيل']],
 'ميكروباص':[['from','هتتحركوا منين','اكتب المكان بالتفصيل'],['to','هتروحوا فين','اكتب هتروحوا فين'],['when','امتى','اليوم والساعة'],['people','كام فرد','عدد اللي هيركبوا'],['notes','ملاحظات','رايح بس ولا رايح جاي، وأي تفاصيل']]
 };
-function msg(t,i){modalIcon.textContent=i||'💬';modalText.textContent=t;modal.style.display='flex';}
+function msg(t,i){modalIcon.textContent=i||'💬';modalText.textContent=t;modalOk.style.display='block';modalYes.style.display='none';modalNo.style.display='none';modal.style.display='flex';}
+function confirmMsg(t,i,action){modalIcon.textContent=i||'❓';modalText.textContent=t;modalOk.style.display='none';modalYes.style.display='block';modalNo.style.display='block';yesAction=action;modal.style.display='flex';}
+function yesMsg(){modal.style.display='none';if(yesAction)yesAction();}
 function closeMsg(){modal.style.display='none';}
 function show(id){document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='none';document.getElementById(id).style.display='block';}
 function email(p){return p.trim()+'@el-ela.app';}
@@ -162,7 +166,7 @@ function ordersPage(p){ordersMenu.style.display=p==='menu'?'block':'none';orders
 function remain(o){if(!o.createdAt||!o.createdAt.seconds)return 180;return 180-(Math.floor(Date.now()/1000)-o.createdAt.seconds);}
 function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function orderCard(o,active){let cancel='';const r=remain(o);if(active&&r>0)cancel='<div class="cancelBox" data-end="'+(Math.floor(Date.now()/1000)+r)+'"><div class="countdown">تقدر تلغي الطلب خلال <span class="cd">'+fmt(r)+'</span></div><button class="danger" onclick="cancelOrder(\''+o.id+'\')">إلغاء الطلب</button></div>';return '<div class="card order"><h3>'+o.service+'</h3><span class="status">'+o.status+'</span>'+Object.keys(o.details||{}).filter(k=>o.details[k]).map(k=>'<p><b>'+(labels[k]||k)+':</b> '+o.details[k]+'</p>').join('')+cancel+'</div>';}
-async function cancelOrder(id){if(!confirm('متأكد إنك عايز تلغي الطلب؟'))return;try{await db.collection('orders').doc(id).update({status:'ملغي'});msg('الطلب اتلغى','✅');}catch(e){msg('الإلغاء ما تمش، جرب تاني','⚠️');}}
+function cancelOrder(id){confirmMsg('متأكد إنك عايز تلغي الطلب؟','🛑',async()=>{try{await db.collection('orders').doc(id).update({status:'ملغي'});msg('الطلب اتلغى','✅');}catch(e){msg('الإلغاء ما تمش، جرب تاني','⚠️');}});}
 setInterval(()=>{document.querySelectorAll('.cancelBox').forEach(b=>{const r=+b.dataset.end-Math.floor(Date.now()/1000);if(r<=0)b.remove();else b.querySelector('.cd').textContent=fmt(r);});},1000);
 function listenOrders(){db.collection('orders').where('clientUid','==',me.uid).onSnapshot(snap=>{const list=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));const active=list.filter(o=>o.status!=='تم التنفيذ'&&o.status!=='ملغي');const done=list.filter(o=>o.status==='تم التنفيذ'||o.status==='ملغي');activeOrders.innerHTML=active.length?active.map(o=>orderCard(o,true)).join(''):'<div class="card">مفيش طلب شغال دلوقتي</div>';doneOrders.innerHTML=done.length?done.map(o=>orderCard(o,false)).join(''):'<div class="card">لسه مفيش طلبات خلصت</div>';});}
 function choices(title,opts){services.style.display='none';orderBox.style.display='none';choiceBox.style.display='block';choiceTitle.textContent=title;choiceBtns.innerHTML=opts.map(o=>'<button onclick="openService(\''+title+' - '+o+'\')">'+o+'</button>').join('');}
