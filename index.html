@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العيلة</title>
+<style>
+body{font-family:sans-serif;text-align:center;margin:0;background:#fff7e6}
+.page{display:none;padding:20px}
+input,button{width:90%;padding:14px;margin:8px 0;font-size:17px;border-radius:12px;border:1px solid #ccc;box-sizing:border-box}
+button{background:#f59e0b;color:#fff;border:0;font-weight:bold}
+#splash{display:flex;height:100vh;align-items:center;justify-content:center;background:linear-gradient(135deg,#f59e0b,#b45309)}
+.logo{font-size:52px;font-weight:900;color:#fff;text-shadow:3px 3px 0 #92400e,6px 6px 12px #0008}
+.note{background:#fef3c7;padding:12px;border-radius:12px}
+</style>
+</head>
+<body>
+<div id="splash"><div class="logo">العيلة</div></div>
+<div id="home" class="page">
+<div class="note">أهلًا بيك في تطبيق العيلة</div>
+<button onclick="show('register')">تسجيل أول مرة</button>
+<button onclick="show('login')">عندي حساب</button>
+</div>
+<div id="register" class="page">
+<div class="note">أهلًا بيك في تطبيق العيلة</div>
+<input id="rName" placeholder="اسمك">
+<input id="rPhone" type="tel" placeholder="رقم تليفونك">
+<input id="rAddress" placeholder="عنوانك">
+<input id="rPin" type="password" inputmode="numeric" placeholder="اعمل رقم سري">
+<button onclick="register()">تسجيل</button>
+<button onclick="show('home')">رجوع</button>
+</div>
+<div id="login" class="page">
+<input id="lPhone" type="tel" placeholder="رقم تليفونك">
+<input id="lPin" type="password" inputmode="numeric" placeholder="الرقم السري">
+<button onclick="login()">دخول</button>
+<button onclick="show('home')">رجوع</button>
+</div>
+<div id="app" class="page">
+<h2 id="welcome"></h2>
+<p>دي صفحة التطبيق، الخدمات هنحطها في الخطوة اللي جاية.</p>
+<button onclick="logout()">تسجيل خروج</button>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyBA4Z1FEmmJ1aU8NS1bgfau9QPPCvKPs5g",
+authDomain:"el-ela-app.firebaseapp.com",
+projectId:"el-ela-app",
+storageBucket:"el-ela-app.firebasestorage.app",
+messagingSenderId:"910963975713",
+appId:"1:910963975713:web:1995ef6e6b48ae5d57e560"
+});
+const auth=firebase.auth(),db=firebase.firestore();
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+document.getElementById('splash').style.display='none';
+document.getElementById(id).style.display='block';
+}
+function email(phone){return phone.trim()+'@el-ela.app';}
+function pass(pin){return pin.trim()+'-el-ela';}
+async function register(){
+const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();
+if(!name||!phone||!address||!pin)return alert('املى كل الخانات');
+try{
+const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));
+await db.collection('users').doc(c.user.uid).set({role:'client',name:name,phone:phone,address:address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+alert('أهلًا بيك في تطبيق العيلة');
+enter(name);
+}catch(e){alert('حصلت مشكلة: '+e.message);}
+}
+async function login(){
+try{
+const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));
+const d=await db.collection('users').doc(c.user.uid).get();
+enter(d.exists?d.data().name:'');
+}catch(e){alert('رقم التليفون أو الرقم السري غلط');}
+}
+function enter(name){welcome.textContent='أهلًا بيك يا '+name;show('app');}
+async function logout(){await auth.signOut();show('home');}
+setTimeout(()=>show('home'),2000);
+</script>
+</body>
+</html>
