@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>العيلة</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Rakkas&display=swap" rel="stylesheet">
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:Cairo,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -19,30 +19,31 @@ button{background:#f5b301;color:#161616;border:0;font-weight:900;box-shadow:0 8p
 .hint{color:#b54708;font-size:13px;font-weight:700;margin:-2px 4px 8px}
 .hintOk{color:#067647}
 #splash{display:flex;height:100vh;align-items:center;justify-content:center;background:#161616}
-.logo{font-size:54px;font-weight:900;color:#f5b301;letter-spacing:-1px}
+.logo{font-family:Rakkas,serif;font-size:72px;color:#f5b301;line-height:1.4}
 .card{background:#fff;border:1px solid #ecece7;border-radius:24px;padding:24px;box-shadow:0 12px 32px #1616160d;text-align:center;margin-bottom:14px}
 .welcome{padding:0;overflow:hidden;text-align:center;margin-bottom:0}
 .welcome img{width:100%;height:265px;object-fit:cover;object-position:center;display:block}
-.welcomeBody{padding:16px 18px 16px}
-.welcomeBody small{display:block;color:#b54708;font-weight:900;font-size:13px;margin-bottom:2px}
-.welcomeBody h1{margin:0 0 2px;font-size:30px;font-weight:900;line-height:1.3}
+.welcomeBody{padding:14px 18px 16px}
+.welcomeBody small{display:block;color:#b54708;font-weight:900;font-size:13px}
+.welcomeBody h1{font-family:Rakkas,serif;margin:0;font-size:46px;font-weight:400;line-height:1.35;color:#161616}
 .welcomeBody h2{margin:0 0 12px;font-size:18px;font-weight:900;color:#b54708;line-height:1.6}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:14px}
 .tag{background:#fff3c4;color:#161616;font-weight:800;font-size:13.5px;border-radius:999px;padding:6px 14px}
 .welcomeBody button{padding:13px;margin:6px 0}
-.header{background:#161616;color:#fff;padding:16px 20px;display:flex;justify-content:center;align-items:center;position:sticky;top:0;z-index:5}
-.header b{color:#f5b301;font-size:27px;font-weight:900}
-.hero{background:#161616;border-radius:26px;padding:24px 22px;margin-top:6px}
-.hero small{display:block;color:#f5b301;font-weight:900;font-size:14px;margin-bottom:6px}
-.hero h2{margin:0 0 6px;font-size:28px;font-weight:900;color:#fff;letter-spacing:-.5px}
-.hero p{margin:0;font-size:14.5px;font-weight:600;color:#d6d6d0;line-height:1.8}
-.sectionTitle{font-size:16px;font-weight:900;margin:22px 2px 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.orderCard{background:#fff;border:1px solid #ecece7;border-radius:22px;padding:18px 14px;text-align:right;cursor:pointer;box-shadow:0 10px 28px #1616160a;transition:.15s;margin:0;width:auto}
+.header{background:#161616;padding:8px 20px 4px;display:flex;flex-direction:column;align-items:center;position:sticky;top:0;z-index:5}
+.header b{font-family:Rakkas,serif;color:#f5b301;font-size:40px;font-weight:400;line-height:1.35}
+.header i{display:block;width:44px;height:3px;border-radius:99px;background:#f5b301;margin-top:-4px;margin-bottom:8px}
+.hero{background:linear-gradient(135deg,#1d1d1d,#161616);border-radius:22px;padding:16px 18px;margin-top:4px}
+.hero small{display:block;color:#f5b301;font-weight:900;font-size:13px;margin-bottom:3px}
+.hero h2{margin:0 0 3px;font-size:23px;font-weight:900;color:#fff}
+.hero p{margin:0;font-size:13.5px;font-weight:600;color:#d6d6d0;line-height:1.7}
+.sectionTitle{font-size:16px;font-weight:900;margin:18px 2px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.orderCard{background:#fff;border:1px solid #ecece7;border-radius:20px;padding:15px 14px;text-align:right;cursor:pointer;box-shadow:0 10px 28px #1616160a;transition:.15s;margin:0;width:auto}
 .orderCard:active{transform:scale(.97);border-color:#f5b301}
-.orderIcon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:12px}
+.orderIcon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:10px}
 .bg1{background:#fff3c4}.bg2{background:#ffe9d5}.bg3{background:#ffe4e0}.bg4{background:#e8f0fe}.bg5{background:#e6f4ea}.bg6{background:#f3e8fd}
-.orderCard h3{margin:0 0 4px;font-size:16.5px;font-weight:900;line-height:1.5}
+.orderCard h3{margin:0 0 3px;font-size:16px;font-weight:900;line-height:1.5}
 .orderCard p{margin:0;color:#6b6b66;font-size:12.5px;font-weight:600;line-height:1.7}
 .banner{background:#161616;color:#fff;border-radius:24px;padding:24px;margin:18px 0}
 .banner h2{margin:0 0 4px;color:#f5b301;font-size:24px}
@@ -118,14 +119,14 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 <button class="ghost" onclick="show('home')">رجوع</button>
 </div></div>
 <div id="app" style="display:none">
-<div class="header"><b>العيلة</b></div>
+<div class="header"><b>العيلة</b><i></i></div>
 <div class="page" style="display:block">
 <div id="secHome">
 <div id="services">
 <div class="hero">
 <small id="hello">أهلًا بيك في العيلة</small>
 <h2>محتاج ايه النهاردة؟</h2>
-<p>اختار طلبك، اكتب اللي محتاجه، واحنا نجيبه ونوصله لحد باب البيت.</p>
+<p>اختار طلبك واحنا نوصله لحد باب البيت.</p>
 </div>
 <div class="sectionTitle">اطلب دلوقتي</div>
 <div class="grid">
