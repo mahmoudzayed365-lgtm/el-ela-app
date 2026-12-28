@@ -14,7 +14,7 @@ button{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111;border:0;fo
 .ghost{background:#fff;box-shadow:none;border:1px solid #ddd}
 #splash{display:flex;height:100vh;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#fbbf24,#b45309)}
 .logo{font-size:58px;font-weight:900;color:#fff;text-shadow:3px 3px 0 #92400e,7px 7px 16px #0007}
-.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 30px #0001;text-align:center}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 30px #0001;text-align:center;margin-bottom:14px}
 .header{background:#111;color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
 .header b{color:#fbbf24;font-size:24px}
 .banner{background:linear-gradient(135deg,#111,#3f3f46);color:#fff;border-radius:22px;padding:24px;margin:18px 0}
@@ -23,7 +23,7 @@ button{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111;border:0;fo
 .service{background:#fff;border-radius:20px;padding:24px 10px;text-align:center;box-shadow:0 8px 24px #0001;font-weight:900;font-size:18px}
 .service span{display:block;font-size:44px;margin-bottom:8px}
 .wide{grid-column:1/-1}
-.nav{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;font-weight:700}
+.nav{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;font-weight:700;z-index:5}
 .nav div{text-align:center;color:#666}
 .nav .on{color:#d97706}
 #modal{display:none;position:fixed;inset:0;background:#0008;z-index:50;align-items:center;justify-content:center;padding:24px}
@@ -31,6 +31,11 @@ button{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111;border:0;fo
 #modalIcon{font-size:52px}
 #modalText{font-size:19px;font-weight:700;margin:12px 0 18px;line-height:1.7}
 label{display:block;text-align:right;font-weight:900;margin-top:10px}
+.order{text-align:right}
+.order h3{margin:0 0 6px}
+.status{display:inline-block;background:#fef3c7;color:#92400e;font-weight:900;border-radius:999px;padding:4px 14px}
+.order p{margin:6px 0;color:#333}
+.boxTitle{font-size:22px;font-weight:900;margin:22px 0 12px}
 </style>
 </head>
 <body>
@@ -61,6 +66,7 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 <div id="app" style="display:none">
 <div class="header"><b>العيلة</b><span id="hello"></span></div>
 <div class="page" style="display:block">
+<div id="secHome">
 <div id="services">
 <div class="banner"><h2>محتاج ايه النهاردة؟</h2><p>اختار الخدمة وسيب الباقي علينا.</p></div>
 <div class="grid">
@@ -84,9 +90,25 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 <button class="ghost" onclick="backServices()">رجوع</button>
 </div>
 </div>
-<button class="ghost" style="margin-top:20px" onclick="logout()">تسجيل خروج</button>
 </div>
-<div class="nav"><div class="on">🏠<br>الرئيسية</div><div>📦<br>طلباتي</div><div>👤<br>حسابي</div></div>
+<div id="secOrders" style="display:none">
+<div class="banner"><h2>طلباتي</h2><p>تابع طلبك اللي شغال، وطلباتك اللي خلصت تحت</p></div>
+<div class="boxTitle">📍 تابع طلبك</div>
+<div id="activeOrders"></div>
+<div class="boxTitle">📦 كل طلباتي</div>
+<div id="doneOrders"></div>
+</div>
+<div id="secAccount" style="display:none">
+<div class="banner"><h2>حسابي</h2><p>بياناتك المسجلة عندنا</p></div>
+<div class="card" style="text-align:right" id="accountInfo"></div>
+<button class="ghost" onclick="logout()">تسجيل خروج</button>
+</div>
+</div>
+<div class="nav">
+<div id="navHome" class="on" onclick="section('Home')">🏠<br>الرئيسية</div>
+<div id="navOrders" onclick="section('Orders')">📦<br>طلباتي</div>
+<div id="navAccount" onclick="section('Account')">👤<br>حسابي</div>
+</div>
 </div>
 <div id="modal"><div id="modalBox">
 <div id="modalIcon">💬</div><div id="modalText"></div>
@@ -99,6 +121,7 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 firebase.initializeApp({apiKey:"AIzaSyBA4Z1FEmmJ1aU8NS1bgfau9QPPCvKPs5g",authDomain:"el-ela-app.firebaseapp.com",projectId:"el-ela-app",storageBucket:"el-ela-app.firebasestorage.app",messagingSenderId:"910963975713",appId:"1:910963975713:web:1995ef6e6b48ae5d57e560"});
 const auth=firebase.auth(),db=firebase.firestore();
 let me=null,currentService='';
+const labels={from:'منين',to:'لفين',item:'المطلوب',people:'كام فرد',when:'امتى',time:'الساعة',workers:'عمال تحميل',notes:'ملاحظات'};
 const forms={
 'إسكوتر - توصيلة':[['from','هتركب منين','اكتب مكانك بالتفصيل'],['to','هتروح فين','اكتب هتروح فين'],['notes','ملاحظات','أي حاجة عايز تقولها للسواق']],
 'إسكوتر - طلبات':[['item','هنجيب ايه','اكتب الطلبات اللي محتاجها'],['from','منين','من محل ايه أو مكان ايه'],['to','نوصل لفين','اكتب عنوان التوصيل'],['notes','ملاحظات','أي تفاصيل تانية']],
@@ -115,4 +138,16 @@ function email(p){return p.trim()+'@el-ela.app';}
 function pass(p){return p.trim()+'-el-ela';}
 async function register(){const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();if(!name||!phone||!address||!pin)return msg('املى كل الخانات الأول','✍️');try{const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));me={uid:c.user.uid,name,phone,address};await db.collection('users').doc(c.user.uid).set({role:'client',name,phone,address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});enter();msg('أهلًا بيك في تطبيق العيلة يا '+name,'🎉');}catch(e){msg(e.code==='auth/email-already-in-use'?'الرقم ده مسجل قبل كده، ادخل من عندي حساب':'حصلت مشكلة، جرب تاني','⚠️');}}
 async function login(){try{const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));const d=await db.collection('users').doc(c.user.uid).get();me=Object.assign({uid:c.user.uid},d.exists?d.data():{});enter();}catch(e){msg('رقم التليفون أو الرقم السري غلط','🔐');}}
-function enter(){hello.textContent='أهلًا يا '+(me.name||'');document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';
+function enter(){hello.textContent='أهلًا يا '+(me.name||'');document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<p><b>الاسم:</b> '+(me.name||'')+'</p><p><b>رقم التليفون:</b> '+(me.phone||'')+'</p><p><b>العنوان:</b> '+(me.address||'')+'</p>';listenOrders();}
+function section(s){['Home','Orders','Account'].forEach(x=>{document.getElementById('sec'+x).style.display=x===s?'block':'none';document.getElementById('nav'+x).className=x===s?'on':'';});window.scrollTo(0,0);}
+function orderCard(o){return '<div class="card order"><h3>'+o.service+'</h3><span class="status">'+o.status+'</span>'+Object.keys(o.details||{}).filter(k=>o.details[k]).map(k=>'<p><b>'+(labels[k]||k)+':</b> '+o.details[k]+'</p>').join('')+'</div>';}
+function listenOrders(){db.collection('orders').where('clientUid','==',me.uid).onSnapshot(snap=>{const list=snap.docs.map(d=>d.data()).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));const active=list.filter(o=>o.status!=='تم التنفيذ'&&o.status!=='ملغي');const done=list.filter(o=>o.status==='تم التنفيذ'||o.status==='ملغي');activeOrders.innerHTML=active.length?active.map(orderCard).join(''):'<div class="card">مفيش طلب شغال دلوقتي</div>';doneOrders.innerHTML=done.length?done.map(orderCard).join(''):'<div class="card">لسه مفيش طلبات خلصت</div>';});}
+function choices(title,opts){services.style.display='none';orderBox.style.display='none';choiceBox.style.display='block';choiceTitle.textContent=title;choiceBtns.innerHTML=opts.map(o=>'<button onclick="openService(\''+title+' - '+o+'\')">'+o+'</button>').join('');}
+function openService(s){currentService=s;choiceBox.style.display='none';services.style.display='none';orderBox.style.display='block';orderTitle.textContent=s;orderFields.innerHTML=forms[s].map(f=>'<label>'+f[1]+'</label><input id="f_'+f[0]+'" placeholder="'+f[2]+'">').join('');window.scrollTo(0,0);}
+async function sendOrder(){const data={};for(const f of forms[currentService]){const v=document.getElementById('f_'+f[0]).value.trim();if(!v&&f[0]!=='notes')return msg('املى خانة: '+f[1],'✍️');data[f[0]]=v;}try{await db.collection('orders').add({service:currentService,serviceType:currentService.split(' -')[0],details:data,clientUid:me.uid,clientName:me.name||'',clientPhone:me.phone||'',clientAddress:me.address||'',status:'جديد',createdAt:firebase.firestore.FieldValue.serverTimestamp()});backServices();section('Orders');msg('طلبك وصلنا، تابع حالته من هنا','✅');}catch(e){msg('الطلب ما اتبعتش، جرب تاني','⚠️');}}
+function backServices(){choiceBox.style.display='none';orderBox.style.display='none';services.style.display='block';}
+async function logout(){await auth.signOut();me=null;show('home');}
+setTimeout(()=>show('home'),2000);
+</script>
+</body>
+</html>
