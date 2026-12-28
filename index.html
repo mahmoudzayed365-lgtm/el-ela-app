@@ -36,15 +36,12 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 .order h3{margin:0 0 6px}
 .status{display:inline-block;background:#fef3c7;color:#92400e;font-weight:900;border-radius:999px;padding:4px 14px}
 .order p{margin:6px 0;color:#333}
-.bigBox{position:relative;border-radius:24px;padding:28px 54px 28px 18px;text-align:right;font-weight:900;font-size:24px;margin-bottom:16px;cursor:pointer;box-shadow:0 10px 24px #0003;transition:transform .1s}
+.bigBox{position:relative;border-radius:24px;padding:28px 24px 28px 44px;text-align:right;font-weight:900;font-size:24px;margin-bottom:16px;cursor:pointer;box-shadow:0 10px 24px #0003;transition:transform .1s}
 .bigBox:active{transform:scale(.96)}
-.bigBox .icon{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:42px;background:#ffffff33;border-radius:16px;padding:8px 10px}
 .bigBox .arrow{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:34px;font-weight:900}
 .bigBox small{display:block;font-size:15px;font-weight:700;margin-top:4px;opacity:.85}
-.bigBox .tap{display:inline-block;font-size:13px;font-weight:900;background:#111;color:#fbbf24;border-radius:999px;padding:2px 12px;margin-top:10px}
 .boxActive{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111}
 .boxDone{background:linear-gradient(135deg,#27272a,#111);color:#fff}
-.boxDone .tap{background:#fbbf24;color:#111}
 </style>
 </head>
 <body>
@@ -103,8 +100,8 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 <div id="secOrders" style="display:none">
 <div id="ordersMenu">
 <div class="banner"><h2>طلباتي</h2><p>اختار عايز تشوف ايه</p></div>
-<div class="bigBox boxActive" onclick="ordersPage('active')"><span class="icon">📍</span>تابع طلبك<small>الطلب اللي لسه شغال وحالته</small><span class="tap">دوس هنا</span><span class="arrow">‹</span></div>
-<div class="bigBox boxDone" onclick="ordersPage('done')"><span class="icon">📦</span>كل طلباتي<small>الطلبات اللي خلصت قبل كده</small><span class="tap">دوس هنا</span><span class="arrow">‹</span></div>
+<div class="bigBox boxActive" onclick="ordersPage('active')">تابع طلبك<small>الطلب اللي لسه شغال وحالته</small><span class="arrow">‹</span></div>
+<div class="bigBox boxDone" onclick="ordersPage('done')">كل طلباتي<small>الطلبات اللي خلصت قبل كده</small><span class="arrow">‹</span></div>
 </div>
 <div id="ordersActive" style="display:none">
 <div class="banner"><h2>تابع طلبك</h2><p>حالة طلبك بتتحدث هنا على طول</p></div>
