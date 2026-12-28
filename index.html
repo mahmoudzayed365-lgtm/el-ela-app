@@ -35,7 +35,9 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 .order h3{margin:0 0 6px}
 .status{display:inline-block;background:#fef3c7;color:#92400e;font-weight:900;border-radius:999px;padding:4px 14px}
 .order p{margin:6px 0;color:#333}
-.boxTitle{font-size:22px;font-weight:900;margin:22px 0 12px}
+.bigBox{background:#fff;border-radius:22px;padding:30px 18px;text-align:center;box-shadow:0 8px 24px #0001;font-weight:900;font-size:22px;margin-bottom:16px}
+.bigBox span{display:block;font-size:52px;margin-bottom:10px}
+.bigBox small{display:block;font-size:15px;color:#666;font-weight:700;margin-top:6px}
 </style>
 </head>
 <body>
@@ -92,11 +94,21 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 </div>
 </div>
 <div id="secOrders" style="display:none">
-<div class="banner"><h2>طلباتي</h2><p>تابع طلبك اللي شغال، وطلباتك اللي خلصت تحت</p></div>
-<div class="boxTitle">📍 تابع طلبك</div>
+<div id="ordersMenu">
+<div class="banner"><h2>طلباتي</h2><p>اختار عايز تشوف ايه</p></div>
+<div class="bigBox" onclick="ordersPage('active')"><span>📍</span>تابع طلبك<small>الطلب اللي لسه شغال وحالته</small></div>
+<div class="bigBox" onclick="ordersPage('done')"><span>📦</span>كل طلباتي<small>الطلبات اللي خلصت قبل كده</small></div>
+</div>
+<div id="ordersActive" style="display:none">
+<div class="banner"><h2>تابع طلبك</h2><p>حالة طلبك بتتحدث هنا على طول</p></div>
 <div id="activeOrders"></div>
-<div class="boxTitle">📦 كل طلباتي</div>
+<button class="ghost" onclick="ordersPage('menu')">رجوع لطلباتي</button>
+</div>
+<div id="ordersDone" style="display:none">
+<div class="banner"><h2>كل طلباتي</h2><p>الطلبات اللي خلصت أو اتلغت</p></div>
 <div id="doneOrders"></div>
+<button class="ghost" onclick="ordersPage('menu')">رجوع لطلباتي</button>
+</div>
 </div>
 <div id="secAccount" style="display:none">
 <div class="banner"><h2>حسابي</h2><p>بياناتك المسجلة عندنا</p></div>
@@ -139,12 +151,13 @@ function pass(p){return p.trim()+'-el-ela';}
 async function register(){const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();if(!name||!phone||!address||!pin)return msg('املى كل الخانات الأول','✍️');try{const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));me={uid:c.user.uid,name,phone,address};await db.collection('users').doc(c.user.uid).set({role:'client',name,phone,address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});enter();msg('أهلًا بيك في تطبيق العيلة يا '+name,'🎉');}catch(e){msg(e.code==='auth/email-already-in-use'?'الرقم ده مسجل قبل كده، ادخل من عندي حساب':'حصلت مشكلة، جرب تاني','⚠️');}}
 async function login(){try{const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));const d=await db.collection('users').doc(c.user.uid).get();me=Object.assign({uid:c.user.uid},d.exists?d.data():{});enter();}catch(e){msg('رقم التليفون أو الرقم السري غلط','🔐');}}
 function enter(){hello.textContent='أهلًا يا '+(me.name||'');document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<p><b>الاسم:</b> '+(me.name||'')+'</p><p><b>رقم التليفون:</b> '+(me.phone||'')+'</p><p><b>العنوان:</b> '+(me.address||'')+'</p>';listenOrders();}
-function section(s){['Home','Orders','Account'].forEach(x=>{document.getElementById('sec'+x).style.display=x===s?'block':'none';document.getElementById('nav'+x).className=x===s?'on':'';});window.scrollTo(0,0);}
+function section(s){['Home','Orders','Account'].forEach(x=>{document.getElementById('sec'+x).style.display=x===s?'block':'none';document.getElementById('nav'+x).className=x===s?'on':'';});if(s==='Orders')ordersPage('menu');window.scrollTo(0,0);}
+function ordersPage(p){ordersMenu.style.display=p==='menu'?'block':'none';ordersActive.style.display=p==='active'?'block':'none';ordersDone.style.display=p==='done'?'block':'none';window.scrollTo(0,0);}
 function orderCard(o){return '<div class="card order"><h3>'+o.service+'</h3><span class="status">'+o.status+'</span>'+Object.keys(o.details||{}).filter(k=>o.details[k]).map(k=>'<p><b>'+(labels[k]||k)+':</b> '+o.details[k]+'</p>').join('')+'</div>';}
 function listenOrders(){db.collection('orders').where('clientUid','==',me.uid).onSnapshot(snap=>{const list=snap.docs.map(d=>d.data()).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));const active=list.filter(o=>o.status!=='تم التنفيذ'&&o.status!=='ملغي');const done=list.filter(o=>o.status==='تم التنفيذ'||o.status==='ملغي');activeOrders.innerHTML=active.length?active.map(orderCard).join(''):'<div class="card">مفيش طلب شغال دلوقتي</div>';doneOrders.innerHTML=done.length?done.map(orderCard).join(''):'<div class="card">لسه مفيش طلبات خلصت</div>';});}
 function choices(title,opts){services.style.display='none';orderBox.style.display='none';choiceBox.style.display='block';choiceTitle.textContent=title;choiceBtns.innerHTML=opts.map(o=>'<button onclick="openService(\''+title+' - '+o+'\')">'+o+'</button>').join('');}
 function openService(s){currentService=s;choiceBox.style.display='none';services.style.display='none';orderBox.style.display='block';orderTitle.textContent=s;orderFields.innerHTML=forms[s].map(f=>'<label>'+f[1]+'</label><input id="f_'+f[0]+'" placeholder="'+f[2]+'">').join('');window.scrollTo(0,0);}
-async function sendOrder(){const data={};for(const f of forms[currentService]){const v=document.getElementById('f_'+f[0]).value.trim();if(!v&&f[0]!=='notes')return msg('املى خانة: '+f[1],'✍️');data[f[0]]=v;}try{await db.collection('orders').add({service:currentService,serviceType:currentService.split(' -')[0],details:data,clientUid:me.uid,clientName:me.name||'',clientPhone:me.phone||'',clientAddress:me.address||'',status:'جديد',createdAt:firebase.firestore.FieldValue.serverTimestamp()});backServices();section('Orders');msg('طلبك وصلنا، تابع حالته من هنا','✅');}catch(e){msg('الطلب ما اتبعتش، جرب تاني','⚠️');}}
+async function sendOrder(){const data={};for(const f of forms[currentService]){const v=document.getElementById('f_'+f[0]).value.trim();if(!v&&f[0]!=='notes')return msg('املى خانة: '+f[1],'✍️');data[f[0]]=v;}try{await db.collection('orders').add({service:currentService,serviceType:currentService.split(' -')[0],details:data,clientUid:me.uid,clientName:me.name||'',clientPhone:me.phone||'',clientAddress:me.address||'',status:'جديد',createdAt:firebase.firestore.FieldValue.serverTimestamp()});backServices();section('Orders');ordersPage('active');msg('طلبك وصلنا، تابع حالته من هنا','✅');}catch(e){msg('الطلب ما اتبعتش، جرب تاني','⚠️');}}
 function backServices(){choiceBox.style.display='none';orderBox.style.display='none';services.style.display='block';}
 async function logout(){await auth.signOut();me=null;show('home');}
 setTimeout(()=>show('home'),2000);
