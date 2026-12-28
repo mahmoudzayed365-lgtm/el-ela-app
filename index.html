@@ -95,12 +95,12 @@ label{display:block;text-align:right;font-weight:900;margin-top:10px}
 <div id="services">
 <div class="banner"><h2>محتاج ايه النهاردة؟</h2><p>اختار الخدمة وسيب الباقي علينا.</p></div>
 <div class="grid">
-<div class="service" onclick="openService('سكوتر')"><span>🛵</span>سكوتر<small>فتح عداد 7 والكيلو بـ 4</small></div>
-<div class="service" onclick="openService('ملاكي')"><span>🚗</span>ملاكي<small>فتح عداد 13 والكيلو بـ 8</small></div>
-<div class="service" onclick="openService('توصيل طلبات')"><span>📦</span>توصيل طلبات<small>فتح عداد 5 والكيلو بـ 6</small></div>
-<div class="service" onclick="openService('نقل عفش أو بضاعة')"><span>🚚</span>نقل عفش أو بضاعة<small>فتح عداد 50 والكيلو بـ 20</small></div>
-<div class="service" onclick="openService('ميكروباص')"><span>🚐</span>ميكروباص<small>فتح عداد 60 والكيلو بـ 20</small></div>
-<div class="service" onclick="openService('زفاف وأفراح')"><span>🎉</span>زفاف وأفراح<small>باقات قريبًا، احجز طلبك</small></div>
+<div class="service" onclick="openService('سكوتر')"><span>🛵</span>سكوتر</div>
+<div class="service" onclick="openService('ملاكي')"><span>🚗</span>ملاكي</div>
+<div class="service" onclick="openService('توصيل طلبات')"><span>📦</span>توصيل طلبات</div>
+<div class="service" onclick="openService('نقل عفش أو بضاعة')"><span>🚚</span>نقل عفش أو بضاعة</div>
+<div class="service" onclick="openService('ميكروباص')"><span>🚐</span>ميكروباص</div>
+<div class="service" onclick="openService('زفاف وأفراح')"><span>🎉</span>زفاف وأفراح<small>باقات قريبًا</small></div>
 </div>
 </div>
 <div id="orderBox" style="display:none">
@@ -210,9 +210,9 @@ async function searchPlace(){const q=searchInput.value.trim();if(!q){searchResul
 function pickResult(i){const x=window._results[i];searchResults.innerHTML='';searchInput.value=x.name;setPicked({lat:x.lat,lng:x.lng},x.name);}
 function closeMap(){mapModal.style.display='none';}
 function confirmMap(){if(!picked)return msg('ابحث عن المكان أو دوس عليه في الخريطة الأول','🗺️');const inp=document.getElementById('f_'+mapTarget);if(mapTarget==='from')fromLoc={lat:picked.lat,lng:picked.lng};else toLoc={lat:picked.lat,lng:picked.lng};if(pickedName&&!inp.value.trim())inp.value=pickedName;if(!inp.value.trim())inp.value='مكان محدد على الخريطة 📍';const h=document.getElementById(mapTarget+'Hint');if(h){h.textContent=mapTarget==='from'?'✅ تم تحديد مكان الركوب':'✅ تم تحديد مكان الوصول';h.className='hint hintOk';}closeMap();calcPrice();}
-async function calcPrice(){if(!fromLoc||!toLoc||!PRICING[currentService])return;const inp=document.getElementById('f_price');inp.value='جاري حساب السعر...';try{const r=await fetch('https://api.mapbox.com/directions/v5/mapbox/driving/'+fromLoc.lng+','+fromLoc.lat+';'+toLoc.lng+','+toLoc.lat+'?overview=false&access_token='+mapboxgl.accessToken);const j=await r.json();distanceKm=j.routes[0].distance/1000;}catch(e){const R=6371,dLat=(toLoc.lat-fromLoc.lat)*Math.PI/180,dLng=(toLoc.lng-fromLoc.lng)*Math.PI/180;const a=Math.sin(dLat/2)**2+Math.cos(fromLoc.lat*Math.PI/180)*Math.cos(toLoc.lat*Math.PI/180)*Math.sin(dLng/2)**2;distanceKm=2*R*Math.asin(Math.sqrt(a));}const p=PRICING[currentService];price=Math.round(p[0]+distanceKm*p[1]);inp.value=price+' جنيه (المسافة '+distanceKm.toFixed(1)+' كم)';}
+async function calcPrice(){if(!fromLoc||!toLoc||!PRICING[currentService])return;const inp=document.getElementById('f_price');inp.value='جاري حساب السعر...';try{const r=await fetch('https://api.mapbox.com/directions/v5/mapbox/driving/'+fromLoc.lng+','+fromLoc.lat+';'+toLoc.lng+','+toLoc.lat+'?overview=false&access_token='+mapboxgl.accessToken);const j=await r.json();distanceKm=j.routes[0].distance/1000;}catch(e){const R=6371,dLat=(toLoc.lat-fromLoc.lat)*Math.PI/180,dLng=(toLoc.lng-fromLoc.lng)*Math.PI/180;const a=Math.sin(dLat/2)**2+Math.cos(fromLoc.lat*Math.PI/180)*Math.cos(toLoc.lat*Math.PI/180)*Math.sin(dLng/2)**2;distanceKm=2*R*Math.asin(Math.sqrt(a));}const p=PRICING[currentService];price=Math.round(p[0]+distanceKm*p[1]);inp.value=price+' جنيه';}
 function collect(){const data={};for(const f of forms[currentService]){if(f[0]==='price')continue;const v=document.getElementById('f_'+f[0]).value.trim();if(!v&&['from','to','item'].includes(f[0])){msg('املى خانة: '+f[1],'✍️');return null;}data[f[0]]=v;}if(PRICING[currentService]){if(!fromLoc){msg('حدد مكان الركوب الأول عشان تعرف السعر','📍');return null;}if(!toLoc){msg('حدد مكان الوصول على الخريطة عشان تعرف السعر','🗺️');return null;}if(!price){msg('استنى السعر يتحسب الأول','⏳');return null;}data.distance=distanceKm.toFixed(1)+' كم';data.price=price+' جنيه';}return data;}
-function confirmSend(){const data=collect();if(!data)return;let t='تأكد من طلبك:\n'+currentService+'\nمنين: '+data.from+'\nلفين: '+data.to;if(data.price)t+='\nالمسافة: '+data.distance+'\nالسعر: '+data.price;confirmMsg(t,'🛵','تأكيد الطلب',()=>sendOrder(data));}
+function confirmSend(){const data=collect();if(!data)return;let t='تأكد من طلبك:\n'+currentService+'\nمنين: '+data.from+'\nلفين: '+data.to;if(data.price)t+='\nالسعر: '+data.price;confirmMsg(t,'🛵','تأكيد الطلب',()=>sendOrder(data));}
 async function sendOrder(data){try{await db.collection('orders').add({service:currentService,serviceType:currentService,details:data,fromLoc:fromLoc,toLoc:toLoc,price:price,distanceKm:distanceKm,clientUid:me.uid,clientName:me.name||'',clientPhone:me.phone||'',clientAddress:me.address||'',status:'جديد',createdAt:firebase.firestore.FieldValue.serverTimestamp()});backServices();section('Orders');ordersPage('active');msg('طلبك وصلنا، تابع حالته من هنا','✅');}catch(e){msg('الطلب ما اتبعتش، جرب تاني','⚠️');}}
 function backServices(){orderBox.style.display='none';services.style.display='block';}
 async function logout(){await auth.signOut();me=null;show('home');}
