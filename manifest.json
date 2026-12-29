@@ -1,15 +1,14 @@
 {
   "name": "العيلة",
   "short_name": "العيلة",
-  "start_url": "./index.html",
-  "scope": "./",
+  "id": "/el-ela-app/",
+  "start_url": "/el-ela-app/",
+  "scope": "/el-ela-app/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
-  "dir": "rtl",
-  "lang": "ar",
+  "background_color": "#0f0f12",
+  "theme_color": "#0f0f12",
   "icons": [
-    { "src": "icon-512%20(2).png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512%20(2).png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "ela-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ela-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
