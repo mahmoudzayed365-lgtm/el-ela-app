@@ -50,8 +50,9 @@ button{background:#f5b301;color:#161616;border:0;font-weight:900;box-shadow:0 8p
 .step{display:none}
 .stepTitle{font-size:19px;font-weight:900;margin:0 2px 4px}
 .stepSub{font-size:13px;font-weight:600;color:#6b6b66;margin:0 2px 12px;line-height:1.7}
-.needs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
-.need{width:auto;margin:0;padding:10px 16px;border-radius:999px;background:#fff;border:1.5px solid #e5e5e0;color:#161616;box-shadow:none;font-size:14.5px}
+.needs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+.need{width:100%;margin:0;padding:11px 4px;border-radius:999px;background:#fff;border:1.5px solid #e5e5e0;color:#161616;box-shadow:none;font-size:14px;white-space:nowrap}
+.need:last-child{grid-column:span 2}
 .need.on{background:#161616;color:#f5b301;border-color:#161616}
 .priceNote{font-size:12.5px;font-weight:700;color:#b54708;margin:2px 4px 8px;line-height:1.7}
 .nav{position:fixed;bottom:0;right:0;left:0;background:#fffffff2;backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:10px 8px 14px;border-top:1px solid #ecece7;font-weight:800;font-size:13px;z-index:5}
