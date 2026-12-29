@@ -12,16 +12,27 @@
 <link rel="apple-touch-icon" href="IMG-20261229-WA5321.jpg">
 <link rel="icon" href="IMG-20261229-WA5321.jpg"> 
   <script>
-let deferredPrompt;
+let deferredPrompt = null;
+function showInstallBtn() {
+  if (!deferredPrompt || document.getElementById('installBtn')) return;
+  const btn = document.createElement('button');
+  btn.id = 'installBtn';
+  btn.textContent = '📲 تثبيت التطبيق';
+  btn.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;background:#0a0a0a;color:#f5c542;border:2px solid #f5c542;padding:14px 28px;border-radius:30px;font-size:18px;font-weight:bold;';
+  btn.onclick = async () => {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    btn.remove();
+  };
+  document.body.appendChild(btn);
+}
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
-  const btn = document.createElement('button');
-  btn.textContent = '📲 تثبيت التطبيق';
-  btn.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;background:#0a0a0a;color:#f5c542;border:2px solid #f5c542;padding:14px 28px;border-radius:30px;font-size:18px;font-weight:bold;';
-  btn.onclick = async () => { deferredPrompt.prompt(); await deferredPrompt.userChoice; btn.remove(); };
-  document.body.appendChild(btn);
+  if (document.body) showInstallBtn();
 });
+window.addEventListener('load', showInstallBtn);
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
 }
