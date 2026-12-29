@@ -1,9 +1,12 @@
 <!doctype html><meta charset="utf-8">
-<body style="font-family:sans-serif;padding:20px;font-size:16px">
-<pre id="o" style="white-space:pre-wrap;word-break:break-all">بيفحص...</pre>
+<body style="font-family:sans-serif;padding:20px;font-size:18px">
+<div id="o">بينضف...</div>
 <script>
-fetch('index.html').then(r=>r.text()).then(t=>{
- const lines=t.split('\n').filter(l=>/manifest|serviceWorker|sw\.js/i.test(l));
- document.getElementById('o').textContent=lines.join('\n')||'مفيش أي سطر فيه manifest أو serviceWorker';
-});
+(async()=>{
+ const regs=await navigator.serviceWorker.getRegistrations();
+ for(const r of regs) await r.unregister();
+ const keys=await caches.keys();
+ for(const k of keys) await caches.delete(k);
+ document.getElementById('o').textContent='اتنضف: SW عدد '+regs.length+' وكاش عدد '+keys.length;
+})();
 </script>
