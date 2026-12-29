@@ -480,7 +480,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 </script> 
-  <div id="installBox" style="display:none;position:fixed;z-index:9999;font-family:sans-serif;background:rgba(20,20,20,.88);backdrop-filter:blur(6px);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:6px 14px;box-shadow:0 4px 18px rgba(0,0,0,.45);max-width:calc(100vw - 20px);text-align:center">
+  <div id="installBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);z-index:9999;font-family:sans-serif;background:rgba(20,20,20,.88);backdrop-filter:blur(6px);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:4px 12px;box-shadow:0 4px 18px rgba(0,0,0,.45);max-width:calc(100vw - 20px);text-align:center">
   <span id="installContent"></span>
 </div>
 <script>
@@ -491,29 +491,19 @@ if ('serviceWorker' in navigator) {
   var box = document.getElementById('installBox');
   var content = document.getElementById('installContent');
   if (/iPhone|iPad|iPod/.test(ua)) {
-    content.innerHTML = '<span style="color:#ffd94d;font-size:12px;font-weight:bold;display:block;max-width:250px;line-height:1.7">لاستخدام التطبيق للايفون من زرار مشاركة دوس إضافة إلي الصفحة الرئيسية</span>';
+    content.innerHTML = '<span style="color:#ffd94d;font-size:11px;font-weight:bold;display:block;max-width:250px;line-height:1.7">لاستخدام التطبيق للايفون من زرار مشاركة دوس إضافة إلي الصفحة الرئيسية</span>';
   } else if (/Android/.test(ua)) {
-    content.innerHTML = '<a href="https://www.appcreator24.com/app4280751-2wdpq5" style="color:#ffd94d;font-size:13px;font-weight:bold;text-decoration:none;white-space:nowrap">📱 ثبّت التطبيق</a>';
+    content.innerHTML = '<a href="https://www.appcreator24.com/app4280751-2wdpq5" style="color:#ffd94d;font-size:12px;font-weight:bold;text-decoration:none;white-space:nowrap">📱 ثبّت التطبيق</a>';
   } else {
     return;
   }
   function place(){
-    var imgs = document.querySelectorAll('img'), img = null;
-    for (var i = 0; i < imgs.length; i++) {
-      if (imgs[i].offsetWidth > 250) { img = imgs[i]; break; }
-    }
-    if (!img) return;
     box.style.display = 'block';
-    var r = img.getBoundingClientRect();
-    box.style.left = (r.left + (r.width - box.offsetWidth) / 2) + 'px';
-    box.style.top = (r.bottom - box.offsetHeight - 10) + 'px';
+    box.style.top = (window.innerWidth * 0.74 - window.scrollY) + 'px';
   }
   place();
-  window.addEventListener('load', place);
   window.addEventListener('resize', place);
   window.addEventListener('scroll', place, {passive:true});
-  setTimeout(place, 600);
-  setTimeout(place, 1500);
 })();
 </script>
 </body>
