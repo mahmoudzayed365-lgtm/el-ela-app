@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8">
-<body style="font-family:sans-serif;padding:20px;font-size:14px">
+<body style="font-family:sans-serif;padding:20px;font-size:12px">
 <pre id="o" style="white-space:pre-wrap;word-break:break-all">بيقرأ...</pre>
 <script>
-fetch('manifest.json').then(r=>r.text()).then(t=>document.getElementById('o').textContent=t);
+fetch('index.html').then(r=>r.text()).then(t=>document.getElementById('o').textContent=t.slice(0,3000));
 </script>
