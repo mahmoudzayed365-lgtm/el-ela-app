@@ -33,18 +33,17 @@ button{background:#f5b301;color:#161616;border:0;font-weight:900;box-shadow:0 8p
 .header{background:#161616;padding:8px 20px 10px;display:flex;flex-direction:column;align-items:center;position:sticky;top:0;z-index:5}
 .header img{height:56px;mix-blend-mode:lighten}
 .header i{display:block;width:44px;height:3px;border-radius:99px;background:#f5b301;margin-top:6px}
-.hero{background:linear-gradient(135deg,#1d1d1d,#161616);border-radius:22px;padding:16px 18px;margin-top:4px}
+.hero{background:linear-gradient(135deg,#1d1d1d,#161616);border-radius:22px;padding:18px;margin-top:4px}
 .hero small{display:block;color:#f5b301;font-weight:900;font-size:13px;margin-bottom:3px}
-.hero h2{margin:0 0 3px;font-size:23px;font-weight:900;color:#fff}
-.hero p{margin:0;font-size:13.5px;font-weight:600;color:#d6d6d0;line-height:1.7}
-.sectionTitle{font-size:16px;font-weight:900;margin:18px 2px 10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.orderCard{background:#fff;border:1px solid #ecece7;border-radius:20px;padding:15px 14px;text-align:right;cursor:pointer;box-shadow:0 10px 28px #1616160a;transition:.15s;margin:0;width:auto}
-.orderCard:active{transform:scale(.97);border-color:#f5b301}
-.orderIcon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:10px}
-.bg1{background:#fff3c4}.bg2{background:#ffe9d5}.bg3{background:#ffe4e0}.bg4{background:#e8f0fe}.bg5{background:#e6f4ea}.bg6{background:#f3e8fd}
-.orderCard h3{margin:0 0 3px;font-size:16px;font-weight:900;line-height:1.5}
-.orderCard p{margin:0;color:#6b6b66;font-size:12.5px;font-weight:600;line-height:1.7}
+.hero h2{margin:0 0 4px;font-size:24px;font-weight:900;color:#fff}
+.hero p{margin:0;font-size:15px;font-weight:700;color:#fff;line-height:1.7}
+.hero .heroSub{margin-top:6px;font-size:12px;font-weight:600;color:#bdbdb8;line-height:1.8}
+.bigOrder{background:#f5b301;border-radius:26px;padding:26px 22px;margin-top:16px;display:flex;align-items:center;gap:16px;cursor:pointer;box-shadow:0 14px 32px #f5b30144;transition:.15s;text-align:right;width:100%}
+.bigOrder:active{transform:scale(.98)}
+.bigOrderText{flex:1}
+.bigOrderText h3{margin:0 0 4px;font-size:25px;font-weight:900;color:#161616}
+.bigOrderText p{margin:0;font-size:14px;font-weight:700;color:#5c4a00;line-height:1.7}
+.bigArrow{width:62px;height:62px;flex:0 0 62px;border-radius:50%;background:#161616;color:#f5b301;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900}
 .banner{background:#161616;color:#fff;border-radius:24px;padding:24px;margin:18px 0}
 .banner h2{margin:0 0 4px;color:#f5b301;font-size:24px}
 .banner p{margin:0;color:#d6d6d0;font-weight:600}
@@ -126,17 +125,16 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 <div class="hero">
 <small id="hello">أهلًا بيك في الْعِيلَة</small>
 <h2>محتاج ايه النهاردة؟</h2>
-<p>اختار طلبك واحنا نوصله لحد باب البيت.</p>
+<p>اطلب احتياجاتك واحنا هنجيبهالك</p>
+<p class="heroSub">أكل وخضار وبقالة + دوا من الصيدلية + توصيل مستندات + طلبات أخرى</p>
 </div>
-<div class="sectionTitle">اطلب دلوقتي</div>
-<div class="grid">
-<button class="orderCard" onclick="openService('محتاج دليفري - هاتلي من شبين')"><div class="orderIcon bg1">🛍️</div><h3>هاتلي من شبين</h3><p>طلبات من بره البلد</p></button>
-<button class="orderCard" onclick="openService('محتاج دليفري - دوا من الصيدلية')"><div class="orderIcon bg2">💊</div><h3>دوا من الصيدلية</h3><p>روشتة أو علاج</p></button>
-<button class="orderCard" onclick="openService('محتاج دليفري - أكل وطلبات بيت')"><div class="orderIcon bg3">🍔</div><h3>أكل وطلبات بيت</h3><p>أكل وخضار وبقالة</p></button>
-<button class="orderCard" onclick="openService('محتاج دليفري - ورق مهم')"><div class="orderIcon bg4">📄</div><h3>ورق مهم</h3><p>توصيل مستندات</p></button>
-<button class="orderCard" onclick="openService('محتاج دليفري - حاجة للشغل')"><div class="orderIcon bg5">🔧</div><h3>حاجة للشغل</h3><p>عدد وخامات</p></button>
-<button class="orderCard" onclick="openService('محتاج دليفري - طلب تاني')"><div class="orderIcon bg6">✨</div><h3>طلب تاني</h3><p>أي حاجة تانية محتاجها</p></button>
-</div>
+<button class="bigOrder" onclick="openService('طلب دليفري')">
+<span class="bigOrderText">
+<h3>اطلب دلوقتي</h3>
+<p>دوس واكتب طلبك واحنا نجيبهولك لحد باب البيت</p>
+</span>
+<span class="bigArrow">‹</span>
+</button>
 </div>
 <div id="orderBox" style="display:none">
 <div class="banner"><h2 id="orderTitle"></h2><p>املى البيانات ودوس إرسال الطلب</p></div>
@@ -207,7 +205,7 @@ firebase.initializeApp({apiKey:"AIzaSyBA4Z1FEmmJ1aU8NS1bgfau9QPPCvKPs5g",authDom
 const auth=firebase.auth(),db=firebase.firestore();
 mapboxgl.accessToken='pk.eyJ1IjoibWFobW91ZHpheWVkMzY1IiwiYSI6ImNteTdtb2tlcjBiMGwyeHV0dzR5ZHl5a2UifQ.Lb_4J4y8Vr3HUOZq2q0aiw';
 let me=null,currentService='',currentFields=[],yesAction=null,fromLoc=null,toLoc=null,price=0,distanceKm=0,map=null,marker=null,picked=null,pickedName='',searchTimer=null,mapTarget='to';
-const PRICING={'محتاج دليفري':[5,6]};
+const PRICING={'طلب دليفري':[5,6]};
 const labels={from:'منين',to:'لفين',item:'المطلوب',notes:'تفاصيل',price:'السعر'};
 function baseOf(s){return s.split(' - ')[0];}
 function pricingOf(s){return PRICING[baseOf(s)];}
@@ -233,7 +231,7 @@ function orderCard(o,active){let cancel='';const r=remain(o);if(active&&r>0)canc
 function cancelOrder(id){confirmMsg('متأكد إنك عايز تلغي الطلب؟','🛑','أيوه الغي',async()=>{try{await db.collection('orders').doc(id).update({status:'ملغي'});msg('الطلب اتلغى','✅');}catch(e){msg('الإلغاء ما تمش، جرب تاني','⚠️');}});}
 setInterval(()=>{document.querySelectorAll('.cancelBox').forEach(b=>{const r=+b.dataset.end-Math.floor(Date.now()/1000);if(r<=0)b.remove();else b.querySelector('.cd').textContent=fmt(r);});},1000);
 function listenOrders(){db.collection('orders').where('clientUid','==',me.uid).onSnapshot(snap=>{const list=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));const active=list.filter(o=>o.status!=='تم التنفيذ'&&o.status!=='ملغي');const done=list.filter(o=>o.status==='تم التنفيذ'||o.status==='ملغي');activeOrders.innerHTML=active.length?active.map(o=>orderCard(o,true)).join(''):'<div class="card">مفيش طلب شغال دلوقتي</div>';doneOrders.innerHTML=done.length?done.map(o=>orderCard(o,false)).join(''):'<div class="card">لسه مفيش طلبات خلصت</div>';});}
-function openService(s){currentService=s;currentFields=fieldsOf(s);fromLoc=null;toLoc=null;price=0;distanceKm=0;picked=null;pickedName='';services.style.display='none';orderBox.style.display='block';orderTitle.textContent=s;autoInfo.innerHTML='👤 '+(me.name||'')+'<br>📱 '+(me.phone||'');orderFields.innerHTML=currentFields.map(f=>{let extra='',attrs='';if(f[0]==='from')extra='<button class="locBtn" onclick="openMap(\'from\')">حدد مكان الشراء على الخريطة</button><div class="hint" id="fromHint">حدد مكان الشراء واعرف السعر</div>';if(f[0]==='to')extra='<button class="locBtn" onclick="myLocation()">حدد موقعي تلقائي</button><button class="locBtn" onclick="openMap(\'to\')">أو حدد عنوان التوصيل على الخريطة</button><div class="hint" id="toHint">حدد عنوان التوصيل واعرف السعر</div>';if(f[0]==='price')attrs='readonly';return '<label>'+f[1]+'</label><input id="f_'+f[0]+'" placeholder="'+f[2]+'" '+attrs+'>'+extra;}).join('');window.scrollTo(0,0);}
+function openService(s){currentService=s;currentFields=fieldsOf(s);fromLoc=null;toLoc=null;price=0;distanceKm=0;picked=null;pickedName='';services.style.display='none';orderBox.style.display='block';orderTitle.textContent='اطلب دلوقتي';autoInfo.innerHTML='👤 '+(me.name||'')+'<br>📱 '+(me.phone||'');orderFields.innerHTML=currentFields.map(f=>{let extra='',attrs='';if(f[0]==='from')extra='<button class="locBtn" onclick="openMap(\'from\')">حدد مكان الشراء على الخريطة</button><div class="hint" id="fromHint">حدد مكان الشراء واعرف السعر</div>';if(f[0]==='to')extra='<button class="locBtn" onclick="myLocation()">حدد موقعي تلقائي</button><button class="locBtn" onclick="openMap(\'to\')">أو حدد عنوان التوصيل على الخريطة</button><div class="hint" id="toHint">حدد عنوان التوصيل واعرف السعر</div>';if(f[0]==='price')attrs='readonly';return '<label>'+f[1]+'</label><input id="f_'+f[0]+'" placeholder="'+f[2]+'" '+attrs+'>'+extra;}).join('');window.scrollTo(0,0);}
 function myLocation(){const h=document.getElementById('toHint');h.textContent='جاري تحديد موقعك...';h.className='hint';if(!navigator.geolocation)return msg('تليفونك مش داعم تحديد الموقع','📍');navigator.geolocation.getCurrentPosition(p=>{toLoc={lat:p.coords.latitude,lng:p.coords.longitude};h.textContent='تم تحديد موقعك';h.className='hint hintOk';calcPrice();},()=>{h.textContent='حدد عنوان التوصيل واعرف السعر';msg('فعّل الموقع من تليفونك واسمح للتطبيق، أو حدد عنوانك على الخريطة','📍');},{enableHighAccuracy:true,timeout:15000});}
 function openMap(target){mapTarget=target||'to';picked=null;pickedName='';searchInput.value='';searchInput.placeholder=mapTarget==='from'?'اكتب اسم المحل أو المكان':'اكتب اسم مكان التوصيل';searchResults.innerHTML='';mapModal.style.display='flex';setTimeout(()=>{const c=mapTarget==='from'?(fromLoc||toLoc):(toLoc||fromLoc);if(!map){map=new mapboxgl.Map({container:'map',style:'mapbox://styles/mapbox/streets-v12',center:c?[c.lng,c.lat]:[31.2357,30.0444],zoom:14});map.addControl(new mapboxgl.NavigationControl());map.on('click',e=>setPicked({lat:e.lngLat.lat,lng:e.lngLat.lng},''));}else if(c)map.flyTo({center:[c.lng,c.lat],zoom:14});map.resize();},100);}
 function setPicked(latlng,name){picked=latlng;pickedName=name||'';if(marker)marker.setLngLat([picked.lng,picked.lat]);else marker=new mapboxgl.Marker({color:'#161616'}).setLngLat([picked.lng,picked.lat]).addTo(map);map.flyTo({center:[picked.lng,picked.lat],zoom:16});}
@@ -244,7 +242,7 @@ function closeMap(){mapModal.style.display='none';}
 function confirmMap(){if(!picked)return msg('ابحث عن المكان أو دوس عليه في الخريطة الأول','🗺️');const inp=document.getElementById('f_'+mapTarget);if(mapTarget==='from')fromLoc={lat:picked.lat,lng:picked.lng};else toLoc={lat:picked.lat,lng:picked.lng};if(pickedName&&!inp.value.trim())inp.value=pickedName;if(!inp.value.trim())inp.value='مكان محدد على الخريطة';const h=document.getElementById(mapTarget+'Hint');if(h){h.textContent=mapTarget==='from'?'تم تحديد مكان الشراء':'تم تحديد عنوان التوصيل';h.className='hint hintOk';}closeMap();calcPrice();}
 async function calcPrice(){if(!fromLoc||!toLoc)return;const inp=document.getElementById('f_price');inp.value='جاري حساب السعر...';try{const r=await fetch('https://api.mapbox.com/directions/v5/mapbox/driving/'+fromLoc.lng+','+fromLoc.lat+';'+toLoc.lng+','+toLoc.lat+'?overview=false&access_token='+mapboxgl.accessToken);const j=await r.json();distanceKm=j.routes[0].distance/1000;}catch(e){const R=6371,dLat=(toLoc.lat-fromLoc.lat)*Math.PI/180,dLng=(toLoc.lng-fromLoc.lng)*Math.PI/180;const a=Math.sin(dLat/2)**2+Math.cos(fromLoc.lat*Math.PI/180)*Math.cos(toLoc.lat*Math.PI/180)*Math.sin(dLng/2)**2;distanceKm=2*R*Math.asin(Math.sqrt(a));}const p=pricingOf(currentService);price=Math.round(p[0]+distanceKm*p[1]);inp.value=price+' جنيه';}
 function collect(){const data={};for(const f of currentFields){if(f[0]==='price')continue;const v=document.getElementById('f_'+f[0]).value.trim();if(!v&&['from','to','item'].includes(f[0])){msg('املى خانة: '+f[1],'✍️');return null;}data[f[0]]=v;}if(!fromLoc){msg('حدد مكان الشراء على الخريطة عشان تعرف السعر','🗺️');return null;}if(!toLoc){msg('حدد عنوان التوصيل عشان تعرف السعر','📍');return null;}if(!price){msg('استنى السعر يتحسب الأول','⏳');return null;}data.distance=distanceKm.toFixed(1)+' كم';data.price=price+' جنيه';return data;}
-function confirmSend(){const data=collect();if(!data)return;let t='تأكد من طلبك:\n'+currentService+'\nهنجيب: '+data.item+'\nمنين: '+data.from+'\nنوصل لفين: '+data.to+'\nالسعر: '+data.price;confirmMsg(t,'✅','تأكيد الطلب',()=>sendOrder(data));}
+function confirmSend(){const data=collect();if(!data)return;let t='تأكد من طلبك:\nهنجيب: '+data.item+'\nمنين: '+data.from+'\nنوصل لفين: '+data.to+'\nالسعر: '+data.price;confirmMsg(t,'✅','تأكيد الطلب',()=>sendOrder(data));}
 async function sendOrder(data){try{await db.collection('orders').add({service:currentService,serviceType:baseOf(currentService),details:data,fromLoc:fromLoc,toLoc:toLoc,price:price,distanceKm:distanceKm,clientUid:me.uid,clientName:me.name||'',clientPhone:me.phone||'',clientAddress:me.address||'',status:'جديد',createdAt:firebase.firestore.FieldValue.serverTimestamp()});backServices();section('Orders');ordersPage('active');msg('طلبك وصلنا، تابع حالته من هنا','✅');}catch(e){msg('الطلب ما اتبعتش، جرب تاني','⚠️');}}
 function backServices(){orderBox.style.display='none';services.style.display='block';}
 async function logout(){await auth.signOut();me=null;show('home');}
