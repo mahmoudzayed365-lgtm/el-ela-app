@@ -2,5 +2,5 @@
 <body style="font-family:sans-serif;padding:20px;font-size:14px">
 <pre id="o" style="white-space:pre-wrap;word-break:break-all">بيقرأ...</pre>
 <script>
-fetch('sw.js').then(r=>r.text()).then(t=>document.getElementById('o').textContent=t);
+fetch('manifest.json').then(r=>r.text()).then(t=>document.getElementById('o').textContent=t);
 </script>
