@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8">
+<body style="font-family:sans-serif;padding:20px;font-size:18px">
+<pre id="o">بيفحص...</pre>
+<script>
+const o=document.getElementById('o');let t='';
+async function go(){
+ for(const u of ['manifest.json','icon-192.png','icon-512.png','sw.js']){
+  try{const r=await fetch(u);t+=u+': '+r.status+' '+(r.headers.get('content-type')||'')+'\n';
+  if(u=='manifest.json')t+=(await r.text())+'\n';
+  }catch(e){t+=u+': ERROR '+e+'\n'}
+ }
+ try{const r=await navigator.serviceWorker.register('sw.js');
+  t+='SW register: OK scope='+r.scope+'\n';
+ }catch(e){t+='SW register: ERROR '+e+'\n'}
+ o.textContent=t;
+}
+go();
+</script>
