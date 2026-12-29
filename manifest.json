@@ -2,20 +2,15 @@
   "name": "العيلة - El Ela",
   "short_name": "العيلة",
   "start_url": ".",
+  "scope": ".",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#b8860b",
   "icons": [
     {
-      "src": "IMG-20261229-WA9440.jpg",
+      "src": "icon.svg",
       "sizes": "any",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "IMG-20261229-WA9441.jpg",
-      "sizes": "any",
-      "type": "image/jpeg",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
