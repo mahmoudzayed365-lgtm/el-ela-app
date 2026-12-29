@@ -481,6 +481,7 @@ if ('serviceWorker' in navigator) {
 }
 </script> 
   <div id="installBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);z-index:9999;font-family:sans-serif;background:rgba(20,20,20,.88);backdrop-filter:blur(6px);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:4px 12px;box-shadow:0 4px 18px rgba(0,0,0,.45);max-width:calc(100vw - 20px);text-align:center">
+  <div id="installBox" style="display:none;position:relative;z-index:9999;width:fit-content;margin:-36px auto 8px;font-family:sans-serif;background:rgba(20,20,20,.88);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:4px 12px;box-shadow:0 4px 18px rgba(0,0,0,.45);max-width:calc(100vw - 20px);text-align:center">
   <span id="installContent"></span>
 </div>
 <script>
@@ -492,18 +493,29 @@ if ('serviceWorker' in navigator) {
   var content = document.getElementById('installContent');
   if (/iPhone|iPad|iPod/.test(ua)) {
     content.innerHTML = '<span style="color:#ffd94d;font-size:11px;font-weight:bold;display:block;max-width:250px;line-height:1.7">لاستخدام التطبيق للايفون من زرار مشاركة دوس إضافة إلي الصفحة الرئيسية</span>';
+    box.style.marginTop = '-62px';
   } else if (/Android/.test(ua)) {
     content.innerHTML = '<a href="https://www.appcreator24.com/app4280751-2wdpq5" style="color:#ffd94d;font-size:12px;font-weight:bold;text-decoration:none;white-space:nowrap">📱 ثبّت التطبيق</a>';
   } else {
     return;
   }
   function place(){
+    var els = document.querySelectorAll('h1,h2,h3,p,div,span'), target = null;
+    for (var i = 0; i < els.length; i++) {
+      var t = els[i].textContent.trim();
+      if (t.indexOf('أهلا بيك في') > -1 && t.length < 30) { target = els[i]; break; }
+    }
+    if (!target || !target.parentNode) return false;
+    target.parentNode.insertBefore(box, target);
     box.style.display = 'block';
-    box.style.top = (window.innerWidth * 0.74 - window.scrollY) + 'px';
+    return true;
   }
-  place();
-  window.addEventListener('resize', place);
-  window.addEventListener('scroll', place, {passive:true});
+  if (!place()) {
+    var tries = 0;
+    var timer = setInterval(function(){
+      if (place() || ++tries > 20) clearInterval(timer);
+    }, 300);
+  }
 })();
 </script>
 </body>
