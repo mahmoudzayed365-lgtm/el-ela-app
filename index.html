@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>العيلة</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Rakkas&display=swap" rel="stylesheet">
+<title>الْعِيلَة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:Cairo,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -19,20 +19,21 @@ button{background:#f5b301;color:#161616;border:0;font-weight:900;box-shadow:0 8p
 .hint{color:#b54708;font-size:13px;font-weight:700;margin:-2px 4px 8px}
 .hintOk{color:#067647}
 #splash{display:flex;height:100vh;align-items:center;justify-content:center;background:#161616}
-.logo{font-family:Rakkas,serif;font-size:72px;color:#f5b301;line-height:1.4}
+#splash img{width:280px;max-width:80vw;mix-blend-mode:lighten}
 .card{background:#fff;border:1px solid #ecece7;border-radius:24px;padding:24px;box-shadow:0 12px 32px #1616160d;text-align:center;margin-bottom:14px}
 .welcome{padding:0;overflow:hidden;text-align:center;margin-bottom:0}
-.welcome img{width:100%;height:265px;object-fit:cover;object-position:center;display:block}
+.welcome>img{width:100%;height:250px;object-fit:cover;object-position:center;display:block}
 .welcomeBody{padding:14px 18px 16px}
-.welcomeBody small{display:block;color:#b54708;font-weight:900;font-size:13px}
-.welcomeBody h1{font-family:Rakkas,serif;margin:0;font-size:46px;font-weight:400;line-height:1.35;color:#161616}
+.welcomeBody small{display:block;color:#b54708;font-weight:900;font-size:13px;margin-bottom:8px}
+.logoPlate{background:#161616;border-radius:18px;padding:8px 12px;margin:0 auto 12px;max-width:300px}
+.logoPlate img{height:74px;max-width:100%;mix-blend-mode:lighten;display:block;margin:auto}
 .welcomeBody h2{margin:0 0 12px;font-size:18px;font-weight:900;color:#b54708;line-height:1.6}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:14px}
 .tag{background:#fff3c4;color:#161616;font-weight:800;font-size:13.5px;border-radius:999px;padding:6px 14px}
 .welcomeBody button{padding:13px;margin:6px 0}
-.header{background:#161616;padding:8px 20px 4px;display:flex;flex-direction:column;align-items:center;position:sticky;top:0;z-index:5}
-.header b{font-family:Rakkas,serif;color:#f5b301;font-size:40px;font-weight:400;line-height:1.35}
-.header i{display:block;width:44px;height:3px;border-radius:99px;background:#f5b301;margin-top:-4px;margin-bottom:8px}
+.header{background:#161616;padding:8px 20px 10px;display:flex;flex-direction:column;align-items:center;position:sticky;top:0;z-index:5}
+.header img{height:56px;mix-blend-mode:lighten}
+.header i{display:block;width:44px;height:3px;border-radius:99px;background:#f5b301;margin-top:6px}
 .hero{background:linear-gradient(135deg,#1d1d1d,#161616);border-radius:22px;padding:16px 18px;margin-top:4px}
 .hero small{display:block;color:#f5b301;font-weight:900;font-size:13px;margin-bottom:3px}
 .hero h2{margin:0 0 3px;font-size:23px;font-weight:900;color:#fff}
@@ -85,12 +86,12 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 </style>
 </head>
 <body>
-<div id="splash"><div class="logo">العيلة</div></div>
+<div id="splash"><img src="IMG-20261229-WA7397.jpg" alt="الْعِيلَة"></div>
 <div id="home" class="page"><div class="card welcome">
-<img src="IMG-20261229-WA0002.webp" alt="العيلة">
+<img src="IMG-20261229-WA0017.webp" alt="الْعِيلَة">
 <div class="welcomeBody">
 <small>أهلًا بيك في</small>
-<h1>العيلة</h1>
+<div class="logoPlate"><img src="IMG-20261229-WA7397.jpg" alt="الْعِيلَة"></div>
 <h2>كل احتياجات بيتك توصلّك لحد باب البيت</h2>
 <div class="tags">
 <span class="tag">🍔 أكل</span>
@@ -119,12 +120,12 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 <button class="ghost" onclick="show('home')">رجوع</button>
 </div></div>
 <div id="app" style="display:none">
-<div class="header"><b>العيلة</b><i></i></div>
+<div class="header"><img src="IMG-20261229-WA7397.jpg" alt="الْعِيلَة"><i></i></div>
 <div class="page" style="display:block">
 <div id="secHome">
 <div id="services">
 <div class="hero">
-<small id="hello">أهلًا بيك في العيلة</small>
+<small id="hello">أهلًا بيك في الْعِيلَة</small>
 <h2>محتاج ايه النهاردة؟</h2>
 <p>اختار طلبك واحنا نوصله لحد باب البيت.</p>
 </div>
@@ -221,9 +222,9 @@ function closeMsg(){modal.style.display='none';}
 function show(id){document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='none';document.getElementById(id).style.display='block';}
 function email(p){return p.trim()+'@el-ela.app';}
 function pass(p){return p.trim()+'-el-ela';}
-async function register(){const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();if(!name||!phone||!address||!pin)return msg('املى كل الخانات الأول','✍️');try{const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));me={uid:c.user.uid,name,phone,address};await db.collection('users').doc(c.user.uid).set({role:'client',name,phone,address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});enter();msg('أهلًا بيك في العيلة يا '+name,'🎉');}catch(e){msg(e.code==='auth/email-already-in-use'?'الرقم ده مسجل قبل كده، سجل دخولك':'حصلت مشكلة، جرب تاني','⚠️');}}
+async function register(){const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();if(!name||!phone||!address||!pin)return msg('املى كل الخانات الأول','✍️');try{const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));me={uid:c.user.uid,name,phone,address};await db.collection('users').doc(c.user.uid).set({role:'client',name,phone,address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});enter();msg('أهلًا بيك في الْعِيلَة يا '+name,'🎉');}catch(e){msg(e.code==='auth/email-already-in-use'?'الرقم ده مسجل قبل كده، سجل دخولك':'حصلت مشكلة، جرب تاني','⚠️');}}
 async function login(){try{const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));const d=await db.collection('users').doc(c.user.uid).get();me=Object.assign({uid:c.user.uid},d.exists?d.data():{});enter();}catch(e){msg('رقم الهاتف أو الرقم السري غلط','🔐');}}
-function enter(){hello.textContent='أهلًا بيك في العيلة يا '+(me.name||'');document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<p><b>الاسم:</b> '+(me.name||'')+'</p><p><b>رقم الهاتف:</b> '+(me.phone||'')+'</p><p><b>العنوان:</b> '+(me.address||'')+'</p>';listenOrders();}
+function enter(){hello.textContent='أهلًا بيك في الْعِيلَة يا '+(me.name||'');document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<p><b>الاسم:</b> '+(me.name||'')+'</p><p><b>رقم الهاتف:</b> '+(me.phone||'')+'</p><p><b>العنوان:</b> '+(me.address||'')+'</p>';listenOrders();}
 function section(s){['Home','Orders','Account'].forEach(x=>{document.getElementById('sec'+x).style.display=x===s?'block':'none';document.getElementById('nav'+x).className=x===s?'on':'';});if(s==='Orders')ordersPage('menu');window.scrollTo(0,0);}
 function ordersPage(p){ordersMenu.style.display=p==='menu'?'block':'none';ordersActive.style.display=p==='active'?'block':'none';ordersDone.style.display=p==='done'?'block':'none';window.scrollTo(0,0);}
 function remain(o){if(!o.createdAt||!o.createdAt.seconds)return 180;return 180-(Math.floor(Date.now()/1000)-o.createdAt.seconds);}
