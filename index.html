@@ -480,14 +480,25 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 </script> 
-  <div id="installBox" style="position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9999;text-align:center;font-family:sans-serif;width:88%;max-width:340px;background:rgba(0,0,0,.78);padding:7px;border-radius:14px">
-  <a href="https://www.appcreator24.com/app4280751-2wdpq5" style="display:inline-block;background:#c9a227;color:#111;padding:6px 16px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:13px">📱 تثبيت التطبيق للأندرويد</a>
-  <div style="color:#ffd94d;font-size:12px;font-weight:bold;margin-top:5px;text-shadow:0 1px 2px #000">للآيفون: دوس زرار المشاركة في المتصفح وثبّته في الشاشة الرئيسية</div>
+  <div id="installBox" style="display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;font-family:sans-serif;background:rgba(20,20,20,.88);backdrop-filter:blur(6px);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:8px 18px;box-shadow:0 4px 18px rgba(0,0,0,.45);white-space:nowrap">
+  <span id="installContent"></span>
 </div>
 <script>
-if (/; wv\)/.test(navigator.userAgent) || navigator.standalone || matchMedia('(display-mode: standalone)').matches) {
-  document.getElementById('installBox').style.display = 'none';
-}
+(function(){
+  var ua = navigator.userAgent;
+  var inApp = /; wv\)/.test(ua) || navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (inApp) return;
+  var box = document.getElementById('installBox');
+  var content = document.getElementById('installContent');
+  if (/iPhone|iPad|iPod/.test(ua)) {
+    content.innerHTML = '<span style="color:#ffd94d;font-size:12px;font-weight:bold">للتثبيت: دوس مشاركة ⬆️ ثم «إضافة للشاشة الرئيسية»</span>';
+  } else if (/Android/.test(ua)) {
+    content.innerHTML = '<a href="https://www.appcreator24.com/app4280751-2wdpq5" style="color:#ffd94d;font-size:13px;font-weight:bold;text-decoration:none">📱 ثبّت التطبيق</a>';
+  } else {
+    return;
+  }
+  box.style.display = 'block';
+})();
 </script>
 </body>
 </html>
