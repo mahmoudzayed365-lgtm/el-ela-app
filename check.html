@@ -1,20 +1,9 @@
 <!doctype html><meta charset="utf-8">
-<body style="font-family:sans-serif;padding:20px;font-size:16px;line-height:2">
-<div id="o">بيفحص...</div>
+<body style="font-family:sans-serif;padding:20px;font-size:16px">
+<pre id="o" style="white-space:pre-wrap;word-break:break-all">بيقرأ...</pre>
 <script>
-(async()=>{
-let s='';
-let img=new Image();
-await new Promise(r=>{img.onload=r;img.onerror=r;img.src='icon-512.png'});
-s+='icon512: '+img.naturalWidth+'x'+img.naturalHeight+'<br>';
-let img2=new Image();
-await new Promise(r=>{img2.onload=r;img2.onerror=r;img2.src='icon-192.png'});
-s+='icon192: '+img2.naturalWidth+'x'+img2.naturalHeight+'<br>';
-let reg=await navigator.serviceWorker.getRegistration();
-s+='SW مسجل: '+(!!reg)+'<br>';
-s+='SW شغال: '+!!(reg&&reg.active)+'<br>';
-s+='SW متحكم: '+!!navigator.serviceWorker.controller+'<br>';
-s+='scope: '+(reg?reg.scope:'-')+'<br>';
-document.getElementById('o').innerHTML=s;
-})();
+fetch('index.html').then(r=>r.text()).then(t=>{
+let m=t.match(/<link[^>]*(apple-touch-icon|icon)[^>]*>/g);
+document.getElementById('o').textContent=m?m.join('\n\n'):'مفيش';
+});
 </script>
