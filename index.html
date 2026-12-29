@@ -458,6 +458,22 @@ pwBox.innerHTML='<div style="background:#fff;border-radius:26px;padding:28px 22p
 document.body.appendChild(pwBox);
 function starTap(){if(!me||me.phone!==ADMIN_PHONE)return;starClicks++;clearTimeout(starTimer);starTimer=setTimeout(()=>starClicks=0,1200);if(starClicks===3){starClicks=0;adminPw.value='';pwBox.style.display='flex';}}
 function checkAdminPw(){if(adminPw.value===ADMIN_PASS){pwBox.style.display='none';openAdmin();}else{msg('كلمة السر غلط','🔐');}}
+</script> 
+  <button id="installBtn" style="display:none;position:fixed;bottom:20px;left:20px;z-index:9999;background:#b8860b;color:#fff;border:none;border-radius:30px;padding:12px 22px;font-size:16px;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.4)">📲 ثبّت التطبيق</button>
+<script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'block';
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBtn').style.display = 'none';
+});
 </script>
 </body>
 </html>
