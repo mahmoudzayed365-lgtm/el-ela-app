@@ -1,8 +1,19 @@
 <!doctype html><meta charset="utf-8">
 <body style="font-family:sans-serif;padding:20px;font-size:16px">
-<pre id="o" style="white-space:pre-wrap;word-break:break-all">بيجرب...</pre>
+<pre id="o" style="white-space:pre-wrap;word-break:break-all">بيفحص...</pre>
 <script>
-navigator.serviceWorker.register('sw.js')
-.then(r=>document.getElementById('o').textContent='اتسجل تمام، النطاق: '+r.scope)
-.catch(e=>document.getElementById('o').textContent='خطأ: '+e.name+' - '+e.message);
+(async()=>{
+ const m=await (await fetch('manifest.json')).json();
+ let s='name: '+m.name+'\nshort: '+m.short_name+'\nstart: '+m.start_url+'\ndisplay: '+m.display+'\n';
+ for(const ic of m.icons){
+  s+='\n'+ic.src+' مكتوب '+ic.sizes+' نوع '+ic.type+' غرض '+ic.purpose+' => ';
+  s+=await new Promise(res=>{
+   const i=new Image();
+   i.onload=()=>res('اتحملت '+i.naturalWidth+'x'+i.naturalHeight);
+   i.onerror=()=>res('فشل تحميلها');
+   i.src=ic.src;
+  });
+ }
+ document.getElementById('o').textContent=s;
+})();
 </script>
