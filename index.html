@@ -60,6 +60,16 @@ button{background:#f5b301;color:#161616;border:0;font-weight:900;box-shadow:0 8p
 .need:last-child{grid-column:span 2}
 .need.on{background:#161616;color:#f5b301;border-color:#161616}
 .priceNote{display:none;background:#fff3c4;border:1.5px solid #f5b301;border-radius:15px;padding:11px 14px;font-size:13.5px;font-weight:900;color:#161616;margin:2px 0 8px;line-height:1.8;text-align:center}
+.vip{background:linear-gradient(145deg,#242424,#161616 60%);border:1.5px solid #f5b301;border-radius:28px;padding:28px 22px 24px;color:#fff;text-align:center;margin:14px 0 16px;box-shadow:0 16px 36px #16161633}
+.avatar{width:78px;height:78px;border-radius:50%;background:#f5b301;color:#161616;font-size:36px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;border:3px solid #fff3c4}
+.vip h2{margin:0 0 4px;font-size:25px;font-weight:900}
+.vip h2 span{color:#f5b301}
+.vip p{margin:0 0 14px;color:#d6d6d0;font-weight:700;font-size:14.5px}
+.memberBadge{display:inline-block;background:#f5b301;color:#161616;font-weight:900;font-size:13px;border-radius:999px;padding:6px 18px}
+.accRow{display:flex;gap:13px;align-items:center;background:#fff;border:1px solid #ecece7;border-radius:20px;padding:15px 17px;margin-bottom:10px;text-align:right;box-shadow:0 8px 22px #16161608}
+.accIcon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:#fff3c4;display:flex;align-items:center;justify-content:center;font-size:21px}
+.accRow small{display:block;color:#8a8a84;font-weight:700;font-size:12px;margin-bottom:1px}
+.accRow b{font-size:16px;font-weight:900}
 .nav{position:fixed;bottom:0;right:0;left:0;background:#fffffff2;backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:10px 8px 14px;border-top:1px solid #ecece7;font-weight:800;font-size:13px;z-index:5}
 .nav div{text-align:center;color:#8a8a84;cursor:pointer;min-width:76px}
 .nav .on{color:#161616}
@@ -219,8 +229,7 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 </div>
 </div>
 <div id="secAccount" style="display:none">
-<div class="banner"><h2>حسابي</h2><p>بياناتك المسجلة عندنا</p></div>
-<div class="card" style="text-align:right" id="accountInfo"></div>
+<div id="accountInfo"></div>
 <button class="ghost" onclick="logout()">تسجيل خروج</button>
 </div>
 </div>
@@ -253,7 +262,7 @@ function email(p){return p.trim()+'@el-ela.app';}
 function pass(p){return p.trim()+'-el-ela';}
 async function register(){const name=rName.value.trim(),phone=rPhone.value.trim(),address=rAddress.value.trim(),pin=rPin.value.trim();if(!name||!phone||!address||!pin)return msg('املى كل الخانات الأول','✍️');try{const c=await auth.createUserWithEmailAndPassword(email(phone),pass(pin));me={uid:c.user.uid,name,phone,address};await db.collection('users').doc(c.user.uid).set({role:'client',name,phone,address,createdAt:firebase.firestore.FieldValue.serverTimestamp()});enter();msg('أهلًا بيك في الْعِيلَة يا '+name,'🎉');}catch(e){msg(e.code==='auth/email-already-in-use'?'الرقم ده مسجل قبل كده، سجل دخولك':'حصلت مشكلة، جرب تاني','⚠️');}}
 async function login(){try{const c=await auth.signInWithEmailAndPassword(email(lPhone.value),pass(lPin.value));const d=await db.collection('users').doc(c.user.uid).get();me=Object.assign({uid:c.user.uid},d.exists?d.data():{});enter();}catch(e){msg('رقم الهاتف أو الرقم السري غلط','🔐');}}
-function enter(){hello.textContent='أهلًا بيك في الْعِيلَة يا '+(me.name||'');document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<p><b>الاسم:</b> '+(me.name||'')+'</p><p><b>رقم الهاتف:</b> '+(me.phone||'')+'</p><p><b>العنوان:</b> '+(me.address||'')+'</p>';listenOrders();}
+function enter(){hello.textContent='أهلًا بيك في الْعِيلَة يا '+(me.name||'');document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='block';accountInfo.innerHTML='<div class="vip"><div class="avatar">'+((me.name||'ع')[0])+'</div><h2>أهلًا يا <span>'+(me.name||'')+'</span></h2><p>انت واحد من العيلة، واحنا دايمًا في خدمتك</p><span class="memberBadge">⭐ عضو العيلة</span></div><div class="accRow"><div class="accIcon">🛵</div><div><small>طلباتك معانا</small><b><span id="accCount">0</span> طلب</b></div></div><div class="accRow"><div class="accIcon">📱</div><div><small>رقم الهاتف</small><b>'+(me.phone||'')+'</b></div></div><div class="accRow"><div class="accIcon">🏠</div><div><small>العنوان</small><b>'+(me.address||'')+'</b></div></div>';listenOrders();}
 function section(s){['Home','Orders','Account'].forEach(x=>{document.getElementById('sec'+x).style.display=x===s?'block':'none';document.getElementById('nav'+x).className=x===s?'on':'';});if(s==='Orders')ordersPage('menu');window.scrollTo(0,0);}
 function ordersPage(p){ordersMenu.style.display=p==='menu'?'block':'none';ordersActive.style.display=p==='active'?'block':'none';ordersDone.style.display=p==='done'?'block':'none';window.scrollTo(0,0);}
 function remain(o){if(!o.createdAt||!o.createdAt.seconds)return 180;return 180-(Math.floor(Date.now()/1000)-o.createdAt.seconds);}
@@ -262,7 +271,7 @@ function dateStr(o){if(!o.createdAt||!o.createdAt.seconds)return '';return new D
 function orderCard(o,active){let cancel='';const r=remain(o);if(active&&r>0)cancel='<div class="cancelBox" data-end="'+(Math.floor(Date.now()/1000)+r)+'"><div class="countdown">تقدر تلغي الطلب خلال <span class="cd">'+fmt(r)+'</span></div><button class="danger" onclick="cancelOrder(\''+o.id+'\')">إلغاء الطلب</button></div>';const d=dateStr(o);const keys=['needs','item','from','area','to','price'].filter(k=>o.details&&o.details[k]);return '<div class="card order"><h3>'+o.service+'</h3><span class="status">'+o.status+'</span>'+(d?'<p><b>تاريخ الطلب:</b> '+d+'</p>':'')+keys.map(k=>'<p><b>'+labels[k]+':</b> '+o.details[k]+'</p>').join('')+cancel+'</div>';}
 function cancelOrder(id){confirmMsg('متأكد إنك عايز تلغي الطلب؟','🛑','أيوه الغي',async()=>{try{await db.collection('orders').doc(id).update({status:'ملغي'});msg('الطلب اتلغى','✅');}catch(e){msg('الإلغاء ما تمش، جرب تاني','⚠️');}});}
 setInterval(()=>{document.querySelectorAll('.cancelBox').forEach(b=>{const r=+b.dataset.end-Math.floor(Date.now()/1000);if(r<=0)b.remove();else b.querySelector('.cd').textContent=fmt(r);});},1000);
-function listenOrders(){db.collection('orders').where('clientUid','==',me.uid).onSnapshot(snap=>{const list=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));const active=list.filter(o=>o.status!=='تم التنفيذ'&&o.status!=='ملغي');const done=list.filter(o=>o.status==='تم التنفيذ'||o.status==='ملغي');activeOrders.innerHTML=active.length?active.map(o=>orderCard(o,true)).join(''):'<div class="card">مفيش طلب شغال دلوقتي</div>';doneOrders.innerHTML=done.length?done.map(o=>orderCard(o,false)).join(''):'<div class="card">لسه مفيش طلبات خلصت</div>';});}
+function listenOrders(){db.collection('orders').where('clientUid','==',me.uid).onSnapshot(snap=>{const list=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));const acc=document.getElementById('accCount');if(acc)acc.textContent=list.length;const active=list.filter(o=>o.status!=='تم التنفيذ'&&o.status!=='ملغي');const done=list.filter(o=>o.status==='تم التنفيذ'||o.status==='ملغي');activeOrders.innerHTML=active.length?active.map(o=>orderCard(o,true)).join(''):'<div class="card">مفيش طلب شغال دلوقتي</div>';doneOrders.innerHTML=done.length?done.map(o=>orderCard(o,false)).join(''):'<div class="card">لسه مفيش طلبات خلصت</div>';});}
 function openService(){price=0;needs=[];document.querySelectorAll('.need').forEach(b=>b.classList.remove('on'));['f_item','f_from','f_to','f_price'].forEach(id=>document.getElementById(id).value='');f_area.value='';priceNote.textContent='';priceNote.style.display='none';services.style.display='none';orderBox.style.display='block';autoInfo.textContent='👤 '+(me.name||'')+'  •  📱 '+(me.phone||'');goStep(1,true);}
 function toggleNeed(btn,name){if(needs.includes(name)){needs=needs.filter(x=>x!==name);btn.classList.remove('on');}else{needs.push(name);btn.classList.add('on');}areaPrice();}
 function goStep(n,force){
