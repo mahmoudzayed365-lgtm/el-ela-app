@@ -27,9 +27,14 @@ button{background:#f5b301;color:#161616;border:0;font-weight:900;box-shadow:0 8p
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:11px}
 .tag{background:#fff3c4;color:#161616;font-weight:800;font-size:12px;border-radius:999px;padding:5px 11px;white-space:nowrap}
 .welcomeBody button{padding:12px;margin:5px 0;font-size:15.5px}
-.header{background:#161616;padding:8px 20px 10px;display:flex;flex-direction:column;align-items:center;position:sticky;top:0;z-index:5}
-.header img{height:56px;mix-blend-mode:lighten}
-.header i{display:block;width:44px;height:3px;border-radius:99px;background:#f5b301;margin-top:6px}
+.header{background:#161616;padding:8px 14px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.headerLogo{display:flex;flex-direction:column;align-items:center}
+.headerLogo img{height:52px;mix-blend-mode:lighten}
+.headerLogo i{display:block;width:44px;height:3px;border-radius:99px;background:#f5b301;margin-top:5px}
+.contact{width:122px;text-align:right}
+.contact small{display:block;color:#fff;font-weight:700;font-size:10.5px;line-height:1.5;margin-bottom:2px}
+.contact a{display:block;color:#f5b301;font-weight:900;font-size:13.5px;text-decoration:none;direction:ltr;text-align:right;line-height:1.55}
+.headerSpacer{width:122px}
 .hero{background:linear-gradient(135deg,#1d1d1d,#161616);border-radius:22px;padding:18px;margin-top:4px}
 .hero small{display:block;color:#f5b301;font-weight:900;font-size:13px;margin-bottom:3px}
 .hero h2{margin:0 0 4px;font-size:24px;font-weight:900;color:#fff}
@@ -54,7 +59,7 @@ button{background:#f5b301;color:#161616;border:0;font-weight:900;box-shadow:0 8p
 .need{width:100%;margin:0;padding:11px 4px;border-radius:999px;background:#fff;border:1.5px solid #e5e5e0;color:#161616;box-shadow:none;font-size:14px;white-space:nowrap}
 .need:last-child{grid-column:span 2}
 .need.on{background:#161616;color:#f5b301;border-color:#161616}
-.priceNote{font-size:12.5px;font-weight:700;color:#b54708;margin:2px 4px 8px;line-height:1.7}
+.priceNote{display:none;background:#fff3c4;border:1.5px solid #f5b301;border-radius:15px;padding:11px 14px;font-size:13.5px;font-weight:900;color:#161616;margin:2px 0 8px;line-height:1.8;text-align:center}
 .nav{position:fixed;bottom:0;right:0;left:0;background:#fffffff2;backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:10px 8px 14px;border-top:1px solid #ecece7;font-weight:800;font-size:13px;z-index:5}
 .nav div{text-align:center;color:#8a8a84;cursor:pointer;min-width:76px}
 .nav .on{color:#161616}
@@ -116,7 +121,15 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 <button class="ghost" onclick="show('home')">رجوع</button>
 </div></div>
 <div id="app" style="display:none">
-<div class="header"><img src="IMG-20261229-WA7397.jpg" alt="الْعِيلَة"><i></i></div>
+<div class="header">
+<div class="contact">
+<small>للاستفسارات والاقتراحات</small>
+<a href="tel:01032384279">01032384279</a>
+<a href="tel:01118224069">01118224069</a>
+</div>
+<div class="headerLogo"><img src="IMG-20261229-WA7397.jpg" alt="الْعِيلَة"><i></i></div>
+<div class="headerSpacer"></div>
+</div>
 <div class="page" style="display:block">
 <div id="secHome">
 <div id="services">
@@ -250,7 +263,7 @@ function orderCard(o,active){let cancel='';const r=remain(o);if(active&&r>0)canc
 function cancelOrder(id){confirmMsg('متأكد إنك عايز تلغي الطلب؟','🛑','أيوه الغي',async()=>{try{await db.collection('orders').doc(id).update({status:'ملغي'});msg('الطلب اتلغى','✅');}catch(e){msg('الإلغاء ما تمش، جرب تاني','⚠️');}});}
 setInterval(()=>{document.querySelectorAll('.cancelBox').forEach(b=>{const r=+b.dataset.end-Math.floor(Date.now()/1000);if(r<=0)b.remove();else b.querySelector('.cd').textContent=fmt(r);});},1000);
 function listenOrders(){db.collection('orders').where('clientUid','==',me.uid).onSnapshot(snap=>{const list=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));const active=list.filter(o=>o.status!=='تم التنفيذ'&&o.status!=='ملغي');const done=list.filter(o=>o.status==='تم التنفيذ'||o.status==='ملغي');activeOrders.innerHTML=active.length?active.map(o=>orderCard(o,true)).join(''):'<div class="card">مفيش طلب شغال دلوقتي</div>';doneOrders.innerHTML=done.length?done.map(o=>orderCard(o,false)).join(''):'<div class="card">لسه مفيش طلبات خلصت</div>';});}
-function openService(){price=0;needs=[];document.querySelectorAll('.need').forEach(b=>b.classList.remove('on'));['f_item','f_from','f_to','f_price'].forEach(id=>document.getElementById(id).value='');f_area.value='';priceNote.textContent='';services.style.display='none';orderBox.style.display='block';autoInfo.textContent='👤 '+(me.name||'')+'  •  📱 '+(me.phone||'');goStep(1,true);}
+function openService(){price=0;needs=[];document.querySelectorAll('.need').forEach(b=>b.classList.remove('on'));['f_item','f_from','f_to','f_price'].forEach(id=>document.getElementById(id).value='');f_area.value='';priceNote.textContent='';priceNote.style.display='none';services.style.display='none';orderBox.style.display='block';autoInfo.textContent='👤 '+(me.name||'')+'  •  📱 '+(me.phone||'');goStep(1,true);}
 function toggleNeed(btn,name){if(needs.includes(name)){needs=needs.filter(x=>x!==name);btn.classList.remove('on');}else{needs.push(name);btn.classList.add('on');}areaPrice();}
 function goStep(n,force){
 if(!force&&n===2){if(!needs.length)return msg('علّم على اللي محتاجه الأول','👆');if(!f_item.value.trim())return msg('اكتب طلبك الأول','✍️');if(!f_from.value.trim())return msg('اكتب مكان الشراء الأول','✍️');}
@@ -259,11 +272,12 @@ curStep=n;
 stepLabel.textContent='خطوة '+n+' من 2';
 window.scrollTo(0,0);
 }
-function areaPrice(){if(!f_area.value){price=0;f_price.value='';priceNote.textContent='';return;}const base=+f_area.value.split('|')[1];const extra=Math.max(0,needs.length-1)*10;price=base+extra;f_price.value=price+' جنيه';priceNote.textContent=extra?'السعر شامل '+extra+' جنيه زيادة عشان طلبك من أكتر من مكان':'';}
+function areaPrice(){if(!f_area.value){price=0;f_price.value='';priceNote.textContent='';priceNote.style.display='none';return;}const base=+f_area.value.split('|')[1];const extra=Math.max(0,needs.length-1)*10;price=base+extra;f_price.value=price+' جنيه';if(extra){priceNote.textContent='السعر شامل '+extra+' جنيه زيادة عشان طلبك من أكتر من مكان ('+base+' + '+extra+' = '+price+' جنيه)';priceNote.style.display='block';}else{priceNote.textContent='';priceNote.style.display='none';}}
 function collect(){
 if(!f_area.value){msg('اختار منطقتك الأول','📍');return null;}
 if(!f_to.value.trim()){msg('اكتب العنوان بالتفصيل الأول','✍️');return null;}
-return{needs:needs.join(' + '),item:f_item.value.trim(),from:f_from.value.trim(),area:f_area.value.split('|')[0],to:f_to.value.trim(),price:price+' جنيه'};
+const extra=Math.max(0,needs.length-1)*10;
+return{needs:needs.join(' + '),item:f_item.value.trim(),from:f_from.value.trim(),area:f_area.value.split('|')[0],to:f_to.value.trim(),price:extra?price+' جنيه (شامل '+extra+' جنيه زيادة)':price+' جنيه'};
 }
 function confirmSend(){const data=collect();if(!data)return;let t='تأكد من طلبك:\nمحتاج: '+data.needs+'\nطلبك: '+data.item+'\nمكان الشراء: '+data.from+'\nمنطقتك: '+data.area+'\nالعنوان: '+data.to+'\nسعر التوصيل: '+data.price;confirmMsg(t,'✅','تأكيد الطلب',()=>sendOrder(data));}
 async function sendOrder(data){try{await db.collection('orders').add({service:'طلب دليفري',serviceType:'طلب دليفري',details:data,needs:needs,area:data.area,price:price,clientUid:me.uid,clientName:me.name||'',clientPhone:me.phone||'',clientAddress:me.address||'',status:'جديد',createdAt:firebase.firestore.FieldValue.serverTimestamp()});backServices();section('Orders');ordersPage('active');msg('طلبك وصلنا يا '+(me.name||'')+'، تابع حالته من هنا','✅');}catch(e){msg('الطلب ما اتبعتش، جرب تاني','⚠️');}}
