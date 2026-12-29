@@ -420,6 +420,7 @@ document.querySelectorAll('input[type="file"]').forEach(function(inp){
   inp.parentNode.insertBefore(preview,inp.nextSibling);
   inp.parentNode.insertBefore(state,preview);
 });
+  function readPhoto(input){return new Promise(res=>{const f=input.files[0];if(!f)return res('');const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,450/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.45));};img.onerror=()=>res('');img.src=url;});}
 </script>
 </body>
 </html>
