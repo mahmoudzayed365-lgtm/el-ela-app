@@ -480,7 +480,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 </script> 
-  <div id="installBox" style="display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;font-family:sans-serif;background:rgba(20,20,20,.88);backdrop-filter:blur(6px);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:8px 18px;box-shadow:0 4px 18px rgba(0,0,0,.45);white-space:nowrap">
+  <div id="installBox" style="display:none;position:absolute;z-index:9999;font-family:sans-serif;background:rgba(20,20,20,.88);backdrop-filter:blur(6px);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:7px 16px;box-shadow:0 4px 18px rgba(0,0,0,.45);max-width:calc(100vw - 20px);text-align:center">
   <span id="installContent"></span>
 </div>
 <script>
@@ -493,11 +493,22 @@ if ('serviceWorker' in navigator) {
   if (/iPhone|iPad|iPod/.test(ua)) {
     content.innerHTML = '<span style="color:#ffd94d;font-size:12px;font-weight:bold">للتثبيت: دوس مشاركة ⬆️ ثم «إضافة للشاشة الرئيسية»</span>';
   } else if (/Android/.test(ua)) {
-    content.innerHTML = '<a href="https://www.appcreator24.com/app4280751-2wdpq5" style="color:#ffd94d;font-size:13px;font-weight:bold;text-decoration:none">📱 ثبّت التطبيق</a>';
+    content.innerHTML = '<a href="https://www.appcreator24.com/app4280751-2wdpq5" style="color:#ffd94d;font-size:13px;font-weight:bold;text-decoration:none;white-space:nowrap">📱 ثبّت التطبيق</a>';
   } else {
     return;
   }
-  box.style.display = 'block';
+  function place(){
+    var img = document.querySelector('img');
+    if (!img) return;
+    box.style.display = 'block';
+    var r = img.getBoundingClientRect();
+    box.style.left = (r.left + window.scrollX + 10) + 'px';
+    box.style.top = (r.bottom + window.scrollY - box.offsetHeight - 10) + 'px';
+  }
+  place();
+  window.addEventListener('load', place);
+  window.addEventListener('resize', place);
+  setTimeout(place, 600);
 })();
 </script>
 </body>
