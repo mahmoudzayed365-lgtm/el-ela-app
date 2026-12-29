@@ -391,6 +391,35 @@ async function createCaptain(){const name=kName.value.trim(),phone=kPhone.value.
 function searchCode(q){const k=allCaptains.find(x=>x.code===q.trim());codeResult.innerHTML=k?'<div class="card order"><h3>كابتن '+esc(k.name)+'</h3><p>'+esc(k.phone)+'</p><p><b>المستحق:</b> '+(k.due||0)+' جنيه</p><p>'+((k.due||0)>=500?'واقف':k.active?'نشط':'غير نشط')+'</p></div>':'';}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 setTimeout(()=>show('home'),1600);
+  /* زرار كاميرا واختيار ملف في كل خانة صورة */
+document.querySelectorAll('input[type="file"]').forEach(function(inp){
+  inp.style.display='none';
+  const cam=document.createElement('input');
+  cam.type='file';cam.accept='image/*';cam.setAttribute('capture','environment');cam.style.display='none';
+  const row=document.createElement('div');row.className='row';
+  const bCam=document.createElement('button');bCam.type='button';bCam.textContent='📷 صور بالكاميرا';
+  const bFile=document.createElement('button');bFile.type='button';bFile.className='ghost';bFile.textContent='📁 اختيار ملف';
+  const state=document.createElement('p');state.className='muted';state.textContent='لسه ما اخترتش صورة';
+  const preview=document.createElement('img');preview.className='docImg';preview.style.display='none';
+  bCam.onclick=function(){cam.click();};
+  bFile.onclick=function(){inp.click();};
+  function showPreview(file){
+    if(!file)return;
+    preview.src=URL.createObjectURL(file);preview.style.display='block';
+    state.textContent='✅ تم اختيار الصورة';
+  }
+  cam.onchange=function(){
+    if(!cam.files[0])return;
+    try{const dt=new DataTransfer();dt.items.add(cam.files[0]);inp.files=dt.files;}catch(e){}
+    showPreview(cam.files[0]);
+  };
+  inp.onchange=function(){showPreview(inp.files[0]);};
+  row.appendChild(bCam);row.appendChild(bFile);
+  inp.parentNode.insertBefore(row,inp);
+  inp.parentNode.insertBefore(cam,inp);
+  inp.parentNode.insertBefore(preview,inp.nextSibling);
+  inp.parentNode.insertBefore(state,preview);
+});
 </script>
 </body>
 </html>
