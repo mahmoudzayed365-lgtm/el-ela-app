@@ -1,9 +1,9 @@
 <!doctype html><meta charset="utf-8">
-<body style="font-family:sans-serif;padding:20px;font-size:16px">
-<pre id="o" style="white-space:pre-wrap;word-break:break-all">بيقرأ...</pre>
+<body style="font-family:sans-serif;padding:20px;font-size:20px">
+<div id="o">بيفحص...</div>
 <script>
-fetch('index.html').then(r=>r.text()).then(t=>{
-let m=t.match(/<link[^>]*(apple-touch-icon|icon)[^>]*>/g);
-document.getElementById('o').textContent=m?m.join('\n\n'):'مفيش';
-});
+let img=new Image();
+img.onload=()=>document.getElementById('o').textContent=img.naturalWidth+' x '+img.naturalHeight;
+img.onerror=()=>document.getElementById('o').textContent='مش لاقيها';
+img.src='IMG-20261229-WA5321.jpg';
 </script>
