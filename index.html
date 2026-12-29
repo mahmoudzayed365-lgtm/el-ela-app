@@ -480,7 +480,6 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 </script> 
-  <div id="installBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);z-index:9999;font-family:sans-serif;background:rgba(20,20,20,.88);backdrop-filter:blur(6px);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:4px 12px;box-shadow:0 4px 18px rgba(0,0,0,.45);max-width:calc(100vw - 20px);text-align:center">
   <div id="installBox" style="display:none;position:relative;z-index:9999;width:fit-content;margin:-36px auto 8px;font-family:sans-serif;background:rgba(20,20,20,.88);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:4px 12px;box-shadow:0 4px 18px rgba(0,0,0,.45);max-width:calc(100vw - 20px);text-align:center">
   <span id="installContent"></span>
 </div>
@@ -500,15 +499,23 @@ if ('serviceWorker' in navigator) {
     return;
   }
   function place(){
-    var els = document.querySelectorAll('h1,h2,h3,p,div,span'), target = null;
+    var els = document.querySelectorAll('h1,h2,h3,p,div,span'), target = null, best = 9999;
     for (var i = 0; i < els.length; i++) {
       var t = els[i].textContent.trim();
-      if (t.indexOf('أهلا بيك في') > -1 && t.length < 30) { target = els[i]; break; }
+      if (t.indexOf('بيك في') > -1 && t.length < best) { best = t.length; target = els[i]; }
     }
-    if (!target || !target.parentNode) return false;
-    target.parentNode.insertBefore(box, target);
-    box.style.display = 'block';
-    return true;
+    if (target && target.parentNode && best < 80) {
+      target.parentNode.insertBefore(box, target);
+      box.style.display = 'block';
+      return true;
+    }
+    var img = document.querySelector('img');
+    if (img && img.parentNode) {
+      img.parentNode.insertBefore(box, img.nextSibling);
+      box.style.display = 'block';
+      return true;
+    }
+    return false;
   }
   if (!place()) {
     var tries = 0;
