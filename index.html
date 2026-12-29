@@ -480,7 +480,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 </script> 
-  <div id="installBox" style="display:none;position:absolute;z-index:9999;font-family:sans-serif;background:rgba(20,20,20,.88);backdrop-filter:blur(6px);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:7px 16px;box-shadow:0 4px 18px rgba(0,0,0,.45);max-width:calc(100vw - 20px);text-align:center">
+  <div id="installBox" style="display:none;position:absolute;z-index:9999;font-family:sans-serif;background:rgba(20,20,20,.88);backdrop-filter:blur(6px);border:1px solid rgba(201,162,39,.6);border-radius:16px;padding:7px 16px;box-shadow:0 4px 18px rgba(0,0,0,.45);max-width:calc(100vw - 20px);text-align:center">
   <span id="installContent"></span>
 </div>
 <script>
@@ -491,7 +491,7 @@ if ('serviceWorker' in navigator) {
   var box = document.getElementById('installBox');
   var content = document.getElementById('installContent');
   if (/iPhone|iPad|iPod/.test(ua)) {
-    content.innerHTML = '<span style="color:#ffd94d;font-size:12px;font-weight:bold">للتثبيت: دوس مشاركة ⬆️ ثم «إضافة للشاشة الرئيسية»</span>';
+    content.innerHTML = '<span style="color:#ffd94d;font-size:12px;font-weight:bold;display:block;max-width:250px;line-height:1.7">لاستخدام التطبيق للايفون من زرار مشاركة دوس إضافة إلي الصفحة الرئيسية</span>';
   } else if (/Android/.test(ua)) {
     content.innerHTML = '<a href="https://www.appcreator24.com/app4280751-2wdpq5" style="color:#ffd94d;font-size:13px;font-weight:bold;text-decoration:none;white-space:nowrap">📱 ثبّت التطبيق</a>';
   } else {
