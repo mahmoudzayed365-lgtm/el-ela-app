@@ -408,7 +408,7 @@ db.collection('captains').onSnapshot(s=>{allCaptains=s.docs.map(d=>Object.assign
 db.collection('apps').onSnapshot(s=>{allApps=s.docs.map(d=>Object.assign({id:d.id},d.data()));refreshPanels();});
 db.collection('orders').onSnapshot(s=>{allOrders=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));refreshPanels();});
 }
-function refreshPanels(){if(captainApp.style.display==='block')renderCaptain();if(adminApp.style.display==='block')renderAdmin();}
+function refreshPanels(){if(captain)allOrders.filter(o=>o.captainId===captain.id).forEach(o=>watchChatOrder(o,'captain'));if(captainApp.style.display==='block')renderCaptain();if(adminApp.style.display==='block')renderAdmin();}
 function fullOrderCard(o,btn){const d=o.details||{};return '<div class="card order"><span class="status">'+esc(o.status)+'</span><div class="priceBig">'+(o.price||0)+' جنيه توصيل</div><p><b>العميل:</b> '+esc(o.clientName||'')+' '+esc(o.clientPhone||'')+'</p>'+(o.captainName?'<p><b>الكابتن:</b> كابتن '+esc(o.captainName)+'</p>':'')+'<p><b>محتاج:</b> '+esc(d.needs||'')+'</p><p><b>الطلب:</b> '+esc(d.item||'')+'</p><p><b>مكان الشراء:</b> '+esc(d.from||'')+'</p><p><b>المنطقة:</b> '+esc(d.area||o.area||'')+'</p><p><b>العنوان:</b> '+esc(d.to||o.clientAddress||'')+'</p><p><b>التاريخ:</b> '+dateStr(o)+'</p>'+(btn||'')+'</div>';}
 
 /* ===== الكابتن ===== */
