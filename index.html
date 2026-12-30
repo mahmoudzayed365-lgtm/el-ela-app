@@ -386,7 +386,7 @@ function captainLogin(){const code=capCode.value.trim(),pin=capPin.value.trim();
 const k=allCaptains.find(x=>x.code===code&&x.pin===pin&&x.phone===me.phone);
 if(!k)return msg('الكود أو الرقم السري غلط','🔐');
 captain=k;document.querySelectorAll('.page').forEach(p=>p.style.display='none');splash.style.display='none';app.style.display='none';adminApp.style.display='none';captainApp.style.display='block';capSection('Incoming');}
-function capLogout(){captain=null;enter();section('Account');}
+function capLogout(){captain=null;if(me){enter();section('Account');}else show('home');}
 function capSection(p){capPage=p;['Incoming','Pending','Done','Account'].forEach(x=>document.getElementById('capNav'+x).className=x===p?'on':'');renderCaptain();window.scrollTo(0,0);}
 function renderCaptain(){if(!captain)return;const k=allCaptains.find(x=>x.id===captain.id)||captain;captain=k;const blocked=(k.due||0)>=500;capHello.textContent='كابتن '+k.name+' • '+(blocked?'حسابك واقف':k.active?'نشط':'غير نشط');
 if(capPage==='Incoming'){let h='<div class="card"><h3>الحالة: '+(blocked?'واقف':k.active?'نشط 🟢':'غير نشط 🔴')+'</h3>'+(blocked?'<p class="muted">عليك 500 جنيه نسبة الإدارة، ادفع عشان حسابك يتفعل وتستقبل طلبات تاني</p>':'')+'<button class="'+(k.active?'danger':'green')+'" onclick="toggleActive()">'+(k.active?'إيقاف الاستقبال':'تفعيل الاستقبال')+'</button></div>';
