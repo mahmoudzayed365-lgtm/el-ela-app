@@ -316,6 +316,19 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 <script>
 firebase.initializeApp({apiKey:"AIzaSyBA4Z1FEmmJ1aU8NS1bgfau9QPPCvKPs5g",authDomain:"el-ela-app.firebaseapp.com",projectId:"el-ela-app",storageBucket:"el-ela-app.firebasestorage.app",messagingSenderId:"910963975713",appId:"1:910963975713:web:1995ef6e6b48ae5d57e560"});
 const auth=firebase.auth(),db=firebase.firestore();
+  const messaging=firebase.messaging();
+let pushReady=false;
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,250,500].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.2;o.start(a.currentTime+t/1000);o.stop(a.currentTime+t/1000+.2);});}catch(e){}}
+function acceptedAlert(){beep();if(navigator.vibrate)navigator.vibrate([200,100,200]);confirmMsg('كابتن العيلة استلم طلبك دوس تمام واتواصل معاه','🛵','تمام',()=>{section('Orders');ordersPage('active');});document.getElementById('modalNo').style.display='none';}
+async function setupPush(){if(pushReady||!me)return;pushReady=true;
+ messaging.onMessage(()=>acceptedAlert());
+ try{const perm=await Notification.requestPermission();if(perm!=='granted')return;
+ const reg=await navigator.serviceWorker.register('firebase-messaging-sw.js');
+ const token=await messaging.getToken({vapidKey:'BCCNqP0mzq7RF7xMvm4PFkmLK0MlTYioE2De-ZJFv4zQZbNv0mAKdt6Zbxr--umfOLyiNaInNA_oDl6TIIe7cgY',serviceWorkerRegistration:reg});
+ if(token)await db.collection('users').doc(me.uid).update({fcmToken:token});
+ }catch(e){console.log(e);}
+ if(new URLSearchParams(location.search).get('accepted'))acceptedAlert();
+                          }
 const ADMIN_PHONE='01032384279',ADMIN_PASS='666666';
 let me=null,captain=null,yesAction=null,price=0,curStep=1,needs=[];
 let allUsers=[],allCaptains=[],allApps=[],allOrders=[],listening=false;
