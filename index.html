@@ -236,7 +236,7 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 <label>اتفضل اكتب طلبك</label>
 <textarea id="f_item" rows="3" placeholder="مثال: كيلو لحمة، علبة دوا، 2 كيلو طماطم..."></textarea>
 <label>مكان الشراء</label>
-<input id="f_from" placeholder="مثال: محل كذا، صيدلية كذا، مطعم كذا...">
+<select id="f_from" onchange="areaPrice()"><option value="">اختر منطقة الشراء</option></select>
 <button onclick="goStep(2)">التالي</button><button class="ghost" onclick="backServices()">رجوع</button>
 </div>
 <div class="step" id="step2">
@@ -252,6 +252,7 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 <option value="الباجور|80">الباجور</option><option value="تلا|85">تلا</option>
 <option value="منوف|85">منوف</option><option value="قويسنا|90">قويسنا</option>
 </select>
+  <script>f_from.innerHTML=f_area.innerHTML;f_from.options[0].textContent='اختر منطقة الشراء';for(var i=1;i<f_from.options.length;i++)f_from.options[i].value=f_from.options[i].value.split('|')[0];</script>
 <label>العنوان بالتفصيل</label><input id="f_to" placeholder="الشارع، علامة مميزة، رقم البيت...">
 <label>سعر التوصيل</label><input id="f_price" readonly placeholder="اختار منطقتك وهيظهر السعر">
 <p class="priceNote" id="priceNote"></p>
@@ -340,7 +341,7 @@ setInterval(()=>{document.querySelectorAll('.cancelBox').forEach(b=>{const r=+b.
 function listenOrders(){db.collection('orders').where('clientUid','==',me.uid).onSnapshot(snap=>{const list=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));const acc=document.getElementById('accCount');if(acc)acc.textContent=list.filter(o=>o.status==='تم التنفيذ').length;const active=list.filter(o=>o.status!=='تم التنفيذ'&&o.status!=='ملغي');const done=list.filter(o=>o.status==='تم التنفيذ'||o.status==='ملغي');activeOrders.innerHTML=active.length?active.map(o=>orderCard(o,true)).join(''):'<div class="card">مفيش طلب شغال دلوقتي</div>';doneOrders.innerHTML=done.length?done.map(o=>orderCard(o,false)).join(''):'<div class="card">لسه مفيش طلبات خلصت</div>';});}
 function openService(){price=0;needs=[];document.querySelectorAll('.need').forEach(b=>b.classList.remove('on'));['f_item','f_from','f_to','f_price'].forEach(id=>document.getElementById(id).value='');f_area.value='';priceNote.textContent='';priceNote.style.display='none';services.style.display='none';orderBox.style.display='block';autoInfo.textContent='👤 '+(me.name||'')+'  •  📱 '+(me.phone||'');goStep(1,true);}
 function toggleNeed(btn,name){if(needs.includes(name)){needs=needs.filter(x=>x!==name);btn.classList.remove('on');}else{needs.push(name);btn.classList.add('on');}areaPrice();}
-function goStep(n,force){if(!force&&n===2){if(!needs.length)return msg('لازم تعلّم على القسم اللي محتاجه الأول','⚠️');if(!f_item.value.trim())return msg('اكتب طلبك الأول','✍️');if(!f_from.value.trim())return msg('اكتب مكان الشراء الأول','✍️');}curStep=n;[1,2].forEach(i=>{document.getElementById('step'+i).style.display=i===n?'block':'none';document.getElementById('dot'+i).className=i<=n?'on':'';});stepLabel.textContent='خطوة '+n+' من 2';window.scrollTo(0,0);}
+function areaPrice(){if(!f_area.value){price=0;f_price.value='';priceNote.textContent='';priceNote.style.display='none';return;}const base=+f_area.value.split('|')[1];const areaName=f_area.value.split('|')[0];let fromPrice=base;for(var i=1;i<f_area.options.length;i++){if(f_area.options[i].value.split('|')[0]===f_from.value)fromPrice=+f_area.options[i].value.split('|')[1];}const trip=(f_from.value&&f_from.value!==areaName)?Math.max(base,fromPrice)+10-base:0;const extra=Math.max(0,needs.length-1)*10;price=base+trip+extra;f_price.value=price+' جنيه';if(extra){priceNote.textContent='السعر شامل '+extra+' جنيه زيادة عشان طلبك من أكتر من مكان ('+(base+trip)+' + '+extra+' = '+price+' جنيه)';priceNote.style.display='block';}else{priceNote.textContent='';priceNote.style.display='none';}}
 function areaPrice(){if(!f_area.value){price=0;f_price.value='';priceNote.textContent='';priceNote.style.display='none';return;}const base=+f_area.value.split('|')[1];const extra=Math.max(0,needs.length-1)*10;price=base+extra;f_price.value=price+' جنيه';if(extra){priceNote.textContent='السعر شامل '+extra+' جنيه زيادة عشان طلبك من أكتر من مكان ('+base+' + '+extra+' = '+price+' جنيه)';priceNote.style.display='block';}else{priceNote.textContent='';priceNote.style.display='none';}}
 function collect(){if(!f_area.value){msg('اختار منطقتك الأول','📍');return null;}if(!f_to.value.trim()){msg('اكتب العنوان بالتفصيل الأول','✍️');return null;}const extra=Math.max(0,needs.length-1)*10;return{needs:needs.join(' + '),item:f_item.value.trim(),from:f_from.value.trim(),area:f_area.value.split('|')[0],to:f_to.value.trim(),price:extra?price+' جنيه (شامل '+extra+' جنيه زيادة)':price+' جنيه'};}
 function confirmSend(){const data=collect();if(!data)return;let t='تأكد من طلبك:\nمحتاج: '+data.needs+'\nطلبك: '+data.item+'\nمكان الشراء: '+data.from+'\nمنطقتك: '+data.area+'\nالعنوان: '+data.to+'\nسعر التوصيل: '+data.price;confirmMsg(t,'✅','تأكيد الطلب',()=>sendOrder(data));}
