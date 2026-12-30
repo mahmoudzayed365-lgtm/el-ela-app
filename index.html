@@ -330,7 +330,7 @@ async function setupPush(){if(pushReady||!me||!messaging||!('Notification' in wi
  if(new URLSearchParams(location.search).get('accepted'))acceptedAlert();
                           }
   let chatUnsub=null,chatOrder=null,chatRole='';
-let chatUnsub=null,chatId=null,chatRole='client';let chatWatch={};function watchChatOrder(o,role){const k=o.id+role;if(chatWatch[k])return;chatWatch[k]=1;let first=true;db.collection('orders').doc(o.id).collection('messages').orderBy('createdAt').onSnapshot(s=>{if(first){first=false;return}s.docChanges().forEach(c=>{const m=c.doc.data();if(c.type==='added'&&m.from!==role){beep();confirmMsg('💬 رسالة جديدة: '+m.text,'فتح الدردشة',()=>openChat(o.id,role))}})})}
+let chatUnsub=null,chatId=null,chatRole='client';let chatWatch={};function watchChatOrder(o,role){const k=o.id+role;if(chatWatch[k])return;chatWatch[k]=1;let first=true;db.collection('orders').doc(o.id).collection('messages').orderBy('createdAt').onSnapshot(s=>{if(first){first=false;return}s.docChanges().forEach(c=>{const m=c.doc.data();if(c.type==='added'&&m.from!==role){beep();confirmMsg('💬 رسالة جديدة: '+m.text,'فتح الدردشة',()=>openChat(o.id,role))}})})
   function openChat(id,role){chatOrder=id;chatRole=role;closeChat(true);
  const box=document.createElement('div');box.id='chatBox';
  box.style.cssText='position:fixed;inset:0;background:#16161699;z-index:1002;display:flex;align-items:center;justify-content:center;padding:18px';
