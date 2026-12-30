@@ -494,7 +494,7 @@ function checkAdminPw(){if(adminPw.value===ADMIN_PASS){pwBox.style.display='none
 </script> 
   <button id="installBtn" style="display:none;position:fixed;bottom:20px;left:20px;z-index:9999;background:#b8860b;color:#fff;border:none;border-radius:30px;padding:12px 22px;font-size:16px;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.4)">📲 ثبّت التطبيق</button>
 <script>
-let deferredPrompt;
+//let deferredPrompt;
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   deferredPrompt = e;
