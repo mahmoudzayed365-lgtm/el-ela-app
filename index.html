@@ -329,6 +329,21 @@ async function setupPush(){if(pushReady||!me)return;pushReady=true;
  }catch(e){console.log(e);}
  if(new URLSearchParams(location.search).get('accepted'))acceptedAlert();
                           }
+  let chatUnsub=null,chatOrder=null,chatRole='';
+function openChat(id,role){chatOrder=id;chatRole=role;closeChat(true);
+ const box=document.createElement('div');box.id='chatBox';
+ box.style.cssText='position:fixed;inset:0;background:#16161699;z-index:1002;display:flex;align-items:center;justify-content:center;padding:18px';
+ box.innerHTML='<div style="background:#fff;border-radius:22px;padding:18px;width:100%;max-width:420px"><h3 style="margin:0 0 10px">💬 دردشة</h3><div id="chatMsgs" style="height:300px;overflow:auto;border:1px solid #eee;border-radius:14px;padding:10px;margin-bottom:10px"></div><input id="chatInput" placeholder="اكتب رسالتك"><button onclick="sendChat()">إرسال</button><button class="ghost" onclick="closeChat()">قفل</button></div>';
+ document.body.appendChild(box);
+ chatUnsub=db.collection('orders').doc(id).collection('messages').orderBy('createdAt').onSnapshot(s=>{
+  const m=document.getElementById('chatMsgs');if(!m)return;
+  m.innerHTML=s.docs.map(d=>{const x=d.data();const mine=x.from===chatRole;return '<div style="text-align:'+(mine?'left':'right')+';margin:6px 0"><span style="display:inline-block;background:'+(mine?'#f5c542':'#eee')+';padding:8px 12px;border-radius:16px">'+esc(x.text)+'</span></div>';}).join('')||'<p>لسه مفيش رسايل، ابدأ الكلام</p>';
+  m.scrollTop=m.scrollHeight;
+ });
+}
+async function sendChat(){const inp=document.getElementById('chatInput');const t=inp.value.trim();if(!t||!chatOrder)return;inp.value='';
+ await db.collection('orders').doc(chatOrder).collection('messages').add({text:t,from:chatRole,createdAt:firebase.firestore.FieldValue.serverTimestamp()});}
+function closeChat(keep){if(chatUnsub){chatUnsub();chatUnsub=null;}const b=document.getElementById('chatBox');if(b)b.remove();if(!keep)chatOrder=null;}
 const ADMIN_PHONE='01032384279',ADMIN_PASS='666666';
 let me=null,captain=null,yesAction=null,price=0,curStep=1,needs=[];
 let allUsers=[],allCaptains=[],allApps=[],allOrders=[],listening=false;
