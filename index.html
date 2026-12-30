@@ -237,7 +237,8 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 <textarea id="f_item" rows="3" placeholder="مثال: كيلو لحمة، علبة دوا، 2 كيلو طماطم..."></textarea>
 <label>مكان الشراء</label>
 <select id="f_from" onchange="areaPrice()"><option value="">اختر منطقة الشراء</option></select>
-<button onclick="goStep(2)">التالي</button><button class="ghost" onclick="backServices()">رجوع</button>
+<input id="f_shop" placeholder="مثال: محل كذا، صيدلية كذا، مطعم كذا" style="margin-top:8px">
+  <button onclick="goStep(2)">التالي</button><button class="ghost" onclick="backServices()">رجوع</button>
 </div>
 <div class="step" id="step2">
 <p class="stepTitle">منطقتك وعنوانك</p><p class="stepSub">اختار منطقتك واكتب عنوانك بالتفصيل</p>
