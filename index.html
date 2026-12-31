@@ -548,6 +548,32 @@ document.body.appendChild(btn);
 }
 setInterval(place,700);
 })();
+  setInterval(function(){
+if(!document.body.innerText.includes('رقم الكابتن:'))return;
+document.querySelectorAll('*').forEach(function(el){
+if(el.children.length===0&&el.textContent.trim()==='معلق'){
+el.textContent='تم استلام طلبك وهنجيلك في أسرع وقت';
+el.style.fontSize='13px';
+el.style.whiteSpace='normal';
+el.style.textAlign='center';
+el.style.lineHeight='1.6';
+}
+});
+},700);
+  setInterval(function(){
+document.querySelectorAll('button').forEach(function(btn){
+if(btn.textContent.trim()!=='اكتمل')return;
+let card=btn;
+for(let i=0;i<6&&card;i++){card=card.parentElement;if(card&&/01[0-9]{9}/.test(card.innerText))break;}
+if(!card||card.querySelector('.captainContact'))return;
+const phone=card.innerText.match(/01[0-9]{9}/)[0];
+const row=document.createElement('div');
+row.className='captainContact';
+row.style.cssText='display:flex;gap:10px;margin:14px 0';
+row.innerHTML='<a href="tel:'+phone+'" style="flex:1;text-align:center;background:#f5c518;color:#111;padding:13px;border-radius:14px;font-weight:800;text-decoration:none">📞 اتصال</a><a href="https://wa.me/2'+phone+'" target="_blank" style="flex:1;text-align:center;background:#25d366;color:#fff;padding:13px;border-radius:14px;font-weight:800;text-decoration:none">💬 دردشة</a>';
+btn.parentElement.insertBefore(row,btn);
+});
+},700);
 </script>
 </body>
 </html>
