@@ -599,6 +599,19 @@ confirmMsg('💬 رسالة جديدة: '+msg.text,'💬','فتح الدردشة
 }catch(e){}
 });
 },700);
+document.addEventListener('click',function(e){
+const btn=e.target.closest('button,a');
+if(!btn||!btn.textContent.includes('دردشة'))return;
+let card=btn;
+for(let i=0;i<8&&card;i++){card=card.parentElement;if(card&&/01[0-9]{9}/.test(card.innerText))break;}
+if(!card)return;
+let phone,msg;
+const cap=card.innerText.match(/رقم الكابتن:\s*(01[0-9]{9})/);
+if(cap){phone=cap[1];msg='مرحباً، أنا عضو العيلة بخصوص طلبي';}
+else{phone=card.innerText.match(/01[0-9]{9}/)[0];msg='مرحباً، أنا كابتن العيلة وبخصوص طلبك';}
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+window.open('https://wa.me/2'+phone+'?text='+encodeURIComponent(msg),'_blank');
+},true);
 </script>
 </body>
 </html>
