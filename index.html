@@ -382,7 +382,7 @@ async function sendOrder(data){try{tg('🛵 طلب جديد\nالعميل: '+(me
 function backServices(){orderBox.style.display='none';services.style.display='block';}
 async function logout(){await auth.signOut();me=null;captain=null;show('home');}
   async function deleteMyAccount(){if(!confirm('متأكد إنك عاوز تحذف حسابك نهائي؟'))return;try{for(let c of['users','clients','customers']){try{let q=await db.collection(c).where('phone','==',me.phone).get();for(let d of q.docs)await d.ref.delete();}catch(e){}}try{await auth.currentUser.delete();}catch(e){await auth.signOut();}localStorage.clear();location.reload();}catch(e){alert(e.message);}}
-
+setTimeout(()=>{let od=delClient;delClient=async id=>{let u=allUsers.find(x=>x.id===id);if(u)await db.collection('deletedUsers').doc(u.phone).set({phone:u.phone,at:Date.now()});od(id);};let om=deleteMyAccount;deleteMyAccount=async()=>{if(!confirm('متأكد إنك عاوز تحذف حسابك نهائي؟'))return;await db.collection('deletedUsers').doc(me.phone).set({phone:me.phone,at:Date.now()});let oc=window.confirm;window.confirm=()=>true;await om();window.confirm=oc;};},500);setInterval(async()=>{if(me&&me.phone!==ADMIN_PHONE&&auth.currentUser){let d=await db.collection('deletedUsers').doc(me.phone).get();if(d.exists){if(new Date(auth.currentUser.metadata.creationTime).getTime()>d.data().at){await d.ref.delete();}else{await auth.signOut();alert('تم حذف حسابك، اعمل إنشاء حساب جديد');location.reload();}}}},3000);
 /* ===== الضغط على الاسم 5 مرات ===== */
 function nameTap(){nameClicks++;clearTimeout(nameTimer);nameTimer=setTimeout(()=>nameClicks=0,1500);if(nameClicks<5)return;nameClicks=0;
 if(allCaptains.some(k=>k.phone===me.phone)){show('captainLogin');return;}
