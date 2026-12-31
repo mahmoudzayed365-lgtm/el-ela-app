@@ -508,6 +508,7 @@ document.getElementById('installBtn').addEventListener('click', async () => {
   deferredPrompt = null;
   document.getElementById('installBtn').style.display = 'none';
 });
+  if(localStorage.getItem('adminDevice')){document.querySelectorAll('button').forEach(b=>{if(b.textContent.trim()==='إنشاء حساب')b.style.display='none';});}
 </script> 
   <script>
 if ('serviceWorker' in navigator) {
