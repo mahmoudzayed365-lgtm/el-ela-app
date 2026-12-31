@@ -526,32 +526,26 @@ if ('serviceWorker' in navigator) {
 </div>
 <script>
 (function(){
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
 function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;}
-function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent);}
 function place(){
 const home=document.getElementById('home');
 const old=document.getElementById('installBtn');
-if(!home||getComputedStyle(home).display==='none'){if(old)old.remove();return;}
-if(isStandalone()){if(old)old.remove();return;}
-if(!isIOS()&&!deferredPrompt){if(old)old.remove();return;}
+if(!home||getComputedStyle(home).display==='none'||isStandalone()){if(old)old.remove();return;}
 if(old)return;
 const imgs=[...home.querySelectorAll('img')].filter(i=>i.getBoundingClientRect().width>200);
 if(!imgs.length)return;
 imgs.sort((a,b)=>b.getBoundingClientRect().width-a.getBoundingClientRect().width);
-const img=imgs[0];const r=img.getBoundingClientRect();
+const r=imgs[0].getBoundingClientRect();
 const btn=document.createElement('button');
 btn.id='installBtn';btn.textContent='تثبيت التطبيق';
 btn.style.cssText='position:fixed;width:auto;z-index:99999;background:#f5c518;color:#111;border:0;padding:7px 14px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font-family:inherit';
 btn.style.left=(r.left+r.width/2)+'px';
 btn.style.top=(r.bottom-10)+'px';
 btn.style.transform='translate(-50%,-100%)';
-btn.onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();const {outcome}=await deferredPrompt.userChoice;if(outcome==='accepted')btn.remove();deferredPrompt=null;}else if(isIOS()){alert('للتثبيت: دوس زر المشاركة ثم اختر "إضافة إلى الشاشة الرئيسية"');}};
+btn.onclick=()=>{window.location.href='https://apk.e-droid.net/apk/app4280751-2wdpq5.apk?v=3';};
 document.body.appendChild(btn);
 }
 setInterval(place,700);
-window.addEventListener('appinstalled',()=>{const b=document.getElementById('installBtn');if(b)b.remove();});
 })();
 </script>
 </body>
