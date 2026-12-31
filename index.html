@@ -541,10 +541,10 @@ imgs.sort((a,b)=>b.getBoundingClientRect().width-a.getBoundingClientRect().width
 const img=imgs[0];const r=img.getBoundingClientRect();
 const btn=document.createElement('button');
 btn.id='installBtn';btn.textContent='تثبيت التطبيق';
-btn.style.cssText='position:fixed;z-index:99999;background:#f5c518;color:#111;border:0;padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font-family:inherit';
+btn.style.cssText='position:fixed;width:auto;z-index:99999;background:#f5c518;color:#111;border:0;padding:7px 14px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font-family:inherit';
 btn.style.left=(r.left+r.width/2)+'px';
-btn.style.top=(r.top+14)+'px';
-btn.style.transform='translateX(-50%)';
+btn.style.top=(r.bottom-10)+'px';
+btn.style.transform='translate(-50%,-100%)';
 btn.onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();const {outcome}=await deferredPrompt.userChoice;if(outcome==='accepted')btn.remove();deferredPrompt=null;}else{alert('للتثبيت: افتح قائمة المتصفح ⋮ ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"');}};
 document.body.appendChild(btn);
 }
