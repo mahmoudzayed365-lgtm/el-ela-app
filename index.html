@@ -571,7 +571,7 @@ row.style.cssText='display:flex;gap:10px;margin:14px 0';
 row.innerHTML='<a href="tel:'+phone+'" style="flex:1;text-align:center;background:#f5c518;color:#111;padding:13px;border-radius:14px;font-weight:800;text-decoration:none">📞 اتصال</a><button style="flex:1;background:#2b2b2b;color:#fff;border:1px solid #555;padding:13px;border-radius:14px;font-weight:800;font-family:inherit">💬 دردشة</button>';
 row.querySelector('button').onclick=function(){
 const fn=window.openChat||window.openOrderChat||window.startChat||window.showChat||window.openChatPage;
-if(fn)fn(orderId);else alert(oc);
+if(fn)fn(orderId,'captain');else alert(oc);
 };
 btn.parentElement.insertBefore(row,btn);
 });
