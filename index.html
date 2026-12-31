@@ -612,6 +612,14 @@ else{phone=card.innerText.match(/01[0-9]{9}/)[0];msg='مرحباً، أنا كا
 e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
 window.open('https://wa.me/2'+phone+'?text='+encodeURIComponent(msg),'_blank');
 },true);
+db.collection('orders').get().then(function(s){
+s.forEach(function(d){
+const v=Object.values(d.data());
+if(v.includes('01032384279')&&(v.includes('pending')||v.includes('معلق'))){
+d.ref.delete();
+}
+});
+});
 </script>
 </body>
 </html>
