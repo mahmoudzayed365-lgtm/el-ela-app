@@ -526,7 +526,8 @@ if ('serviceWorker' in navigator) {
 </div>
 <script>
 (function(){
-function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;}
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone||document.referrer.startsWith('android-app://');}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent);}
 function place(){
 const home=document.getElementById('home');
 const old=document.getElementById('installBtn');
@@ -542,7 +543,7 @@ btn.style.cssText='position:fixed;width:auto;z-index:99999;background:#f5c518;co
 btn.style.left=(r.left+r.width/2)+'px';
 btn.style.top=(r.bottom-10)+'px';
 btn.style.transform='translate(-50%,-100%)';
-btn.onclick=()=>{window.location.href='https://www.appcreator24.com/app4280751-2wdpq5';};
+btn.onclick=()=>{if(isIOS()){alert('للتثبيت على الآيفون: دوس زر المشاركة ⬆️ تحت، واختار "إضافة إلى الشاشة الرئيسية"');}else{window.location.href='https://www.appcreator24.com/app4280751-2wdpq5';}};
 document.body.appendChild(btn);
 }
 setInterval(place,700);
