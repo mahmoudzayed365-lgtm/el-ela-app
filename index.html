@@ -381,6 +381,7 @@ function confirmSend(){const data=collect();if(!data)return;let t='تأكد من
 async function sendOrder(data){try{tg('🛵 طلب جديد\nالعميل: '+(me.name||'')+'\nالموبايل: '+(me.phone||'')+'\nمحتاج: '+data.needs+'\nالطلب: '+data.item+'\nمن: '+data.from+' ('+data.area+')\nإلى: '+data.to+'\nالسعر: '+data.price);await db.collection('orders').add({service:'طلب دليفري',serviceType:'طلب دليفري',details:data,needs:needs,area:data.area,price:price,clientUid:me.uid,clientName:me.name||'',clientPhone:me.phone||'',clientAddress:me.address||'',captainId:null,captainName:'',status:'جديد',createdAt:firebase.firestore.FieldValue.serverTimestamp()});backServices();section('Orders');ordersPage('active');msg('طلبك وصلنا يا '+(me.name||'')+'، تابع حالته من هنا','✅');}catch(e){msg('الطلب ما اتبعتش، جرب تاني','⚠️');}}
 function backServices(){orderBox.style.display='none';services.style.display='block';}
 async function logout(){await auth.signOut();me=null;captain=null;show('home');}
+  async function deleteMyAccount(){if(!confirm('متأكد إنك عاوز تحذف حسابك نهائي؟'))return;try{for(let c of['users','clients','customers']){try{let q=await db.collection(c).where('phone','==',me.phone).get();for(let d of q.docs)await d.ref.delete();}catch(e){}}try{await auth.currentUser.delete();}catch(e){await auth.signOut();}localStorage.clear();location.reload();}catch(e){alert(e.message);}}
 
 /* ===== الضغط على الاسم 5 مرات ===== */
 function nameTap(){nameClicks++;clearTimeout(nameTimer);nameTimer=setTimeout(()=>nameClicks=0,1500);if(nameClicks<5)return;nameClicks=0;
