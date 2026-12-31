@@ -576,6 +576,29 @@ if(fn)fn(orderId,'captain');else alert(oc);
 btn.parentElement.insertBefore(row,btn);
 });
 },700);
+const watchedChats={};
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(btn){
+if(btn.textContent.trim()!=='اكتمل')return;
+const oc=btn.getAttribute('onclick')||'';
+const m=oc.match(/['"]([^'"]+)['"]/);
+if(!m||watchedChats[m[1]])return;
+watchedChats[m[1]]=1;
+let first=true;
+try{
+db.collection('orders').doc(m[1]).collection('messages').onSnapshot(function(s){
+if(first){first=false;return;}
+s.docChanges().forEach(function(c){
+const msg=c.doc.data();
+if(c.type==='added'&&msg.from!=='captain'){
+beep();
+confirmMsg('💬 رسالة جديدة: '+msg.text,'💬','فتح الدردشة',function(){openChat(m[1],'captain');});
+}
+});
+});
+}catch(e){}
+});
+},700);
 </script>
 </body>
 </html>
