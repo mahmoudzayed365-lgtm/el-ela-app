@@ -526,37 +526,30 @@ if ('serviceWorker' in navigator) {
 </div>
 <script>
 (function(){
-  var ua = navigator.userAgent;
-  var inApp = /; wv\)/.test(ua) || navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-  if (inApp) return;
-  var box = document.getElementById('installBox');
-  var content = document.getElementById('installContent');
-  if (/iPhone|iPad|iPod/.test(ua)) {
-    content.innerHTML = '<span style="color:#ffd94d;font-size:11px;font-weight:bold;display:block;max-width:250px;line-height:1.7">لاستخدام التطبيق للايفون من زرار مشاركة دوس إضافة إلي الصفحة الرئيسية</span>';
-  } else if (/Android/.test(ua)) {
-    content.innerHTML = '<a href="https://www.appcreator24.com/app4280751-2wdpq5" style="color:#ffd94d;font-size:12px;font-weight:bold;text-decoration:none;white-space:nowrap">📱 ثبّت التطبيق</a>';
-  } else {
-    return;
-  }
-  var start = Date.now();
-  function place(){
-    if (Date.now() - start < 2600) { box.style.display = 'none'; return; }
-    var imgs = document.querySelectorAll('img'), img = null, bestW = 0;
-    for (var i = 0; i < imgs.length; i++) {
-      var r = imgs[i].getBoundingClientRect();
-      if (r.width > 200 && r.width <= window.innerWidth && r.top >= 0 && r.top < 250 && r.height > 70 && r.height < 320 && r.width > bestW) {
-        bestW = r.width; img = imgs[i];
-      }
-    }
-    if (!img) { box.style.display = 'none'; return; }
-    box.style.display = 'block';
-    var rect = img.getBoundingClientRect();
-    box.style.left = (rect.left + (rect.width - box.offsetWidth) / 2) + 'px';
-    box.style.top = (rect.bottom - box.offsetHeight - 8) + 'px';
-  }
-  setInterval(place, 300);
-  window.addEventListener('scroll', place, {passive:true});
-  window.addEventListener('resize', place);
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;}
+function place(){
+const home=document.getElementById('home');
+const old=document.getElementById('installBtn');
+if(!home||getComputedStyle(home).display==='none'){if(old)old.remove();return;}
+if(isStandalone())return;
+if(old)return;
+const imgs=[...home.querySelectorAll('img')].filter(i=>i.getBoundingClientRect().width>200);
+if(!imgs.length)return;
+imgs.sort((a,b)=>b.getBoundingClientRect().width-a.getBoundingClientRect().width);
+const img=imgs[0];const r=img.getBoundingClientRect();
+const btn=document.createElement('button');
+btn.id='installBtn';btn.textContent='تثبيت التطبيق';
+btn.style.cssText='position:fixed;z-index:99999;background:#f5c518;color:#111;border:0;padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font-family:inherit';
+btn.style.left=(r.left+r.width/2)+'px';
+btn.style.top=(r.top+14)+'px';
+btn.style.transform='translateX(-50%)';
+btn.onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();const {outcome}=await deferredPrompt.userChoice;if(outcome==='accepted')btn.remove();deferredPrompt=null;}else{alert('للتثبيت: افتح قائمة المتصفح ⋮ ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"');}};
+document.body.appendChild(btn);
+}
+setInterval(place,700);
+window.addEventListener('appinstalled',()=>{const b=document.getElementById('installBtn');if(b)b.remove();});
 })();
 </script>
 </body>
