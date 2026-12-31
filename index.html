@@ -526,7 +526,7 @@ if ('serviceWorker' in navigator) {
 </div>
 <script>
 (function(){
-function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone||document.referrer.startsWith('android-app://')||/; wv\)/.test(navigator.userAgent);}
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone||document.referrer.startsWith('android-app://')||/; wv\)/.test(navigator.userAgent)||(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/webview/i.test(b.brand)));}
 function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent);}
 function place(){
 const home=document.getElementById('home');
