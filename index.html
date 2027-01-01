@@ -873,5 +873,39 @@ setInterval(function(){
   };
 })();
 </script>
+<style>
+*{transition:none!important;animation:none!important}
+</style>
+<script>
+document.addEventListener('click',function(e){
+  var btn=e.target.closest('button');
+  if(!btn || btn.textContent.indexOf('حذف')===-1) return;
+  var card=btn.closest('.card');
+  if(!card) return;
+  var m=card.innerHTML.match(/'([A-Za-z0-9_-]{15,})'/);
+  if(!m) return;
+  var id=m[1];
+  var tries=0;
+  var iv=setInterval(function(){
+    tries++;
+    var still=allOrders.some(function(o){return o.id===id;});
+    if(!still){
+      clearInterval(iv);
+      db.collection('orders').doc(id).delete();
+    }
+    if(tries>10) clearInterval(iv);
+  },500);
+},true);
+
+(function(){
+  if(typeof window.renderAdmin!=='function') return;
+  var orig=window.renderAdmin;
+  window.renderAdmin=function(){
+    adminContent.innerHTML='';
+    orig();
+    window.scrollTo(0,0);
+  };
+})();
+</script>
 </body>
 </html>
