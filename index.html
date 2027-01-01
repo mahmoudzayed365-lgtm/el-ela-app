@@ -904,7 +904,9 @@ setInterval(function(){
     fresh.sort(function(a,b){
       return ((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0);
     });
-    var changed=fresh.length!==allOrders.length;
+        var sig=function(a){return a.map(function(o){return o.id+o.status+(o.edited?'1':'');}).join('|');};
+    var changed=sig(fresh)!==sig(allOrders);
+    if(!changed) return;
     allOrders.length=0;
     fresh.forEach(function(o){ allOrders.push(o); });
     if(changed && adminVisible()){
