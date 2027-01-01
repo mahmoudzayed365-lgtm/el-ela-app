@@ -758,22 +758,19 @@ setInterval(function(){
     adminPage='clients'; renderAdmin();
     msg('اتعدل الطلب واتبعت للكباتن','✅');
   };
-
-  /* الملغية بدل المكتملة في الأدمن بس */
-  setInterval(function(){
-    document.querySelectorAll('#adminTabs button').forEach(function(b){
-      if(b.textContent.trim()==='المكتملة') b.textContent='الملغية';
-    });
-    if(typeof adminPage!=='undefined' && adminPage==='done'){
-      var list=allOrders.filter(function(o){return /ملغ|إلغاء/.test(o.status||'');});
-      var sig=list.map(function(o){return o.id;}).join(',');
-      if(adminContent.dataset.cancelSig===sig) return;
-      adminContent.dataset.cancelSig=sig;
-      adminContent.innerHTML=list.length?list.map(function(o){return card(o,false);}).join(''):'<p style="text-align:center">مفيش طلبات ملغية</p>';
-    }else if(typeof adminContent!=='undefined'){
-      delete adminContent.dataset.cancelSig;
-    }
-  },600);
+/* الملغية بدل المكتملة في الأدمن بس */
+var origRenderAdmin=window.renderAdmin;
+window.renderAdmin=function(){
+  if(typeof adminPage!=='undefined' && adminPage==='done'){
+    var list=allOrders.filter(function(o){return /ملغ|إلغاء/.test(o.status||'');});
+    adminContent.innerHTML=list.length?list.map(function(o){return card(o,false);}).join(''):'<div class="card">مفيش طلبات ملغية</div>';
+  }else{
+    origRenderAdmin();
+  }
+  document.querySelectorAll('#adminTabs button').forEach(function(b){
+    if(b.textContent.trim()==='المكتملة') b.textContent='الملغية';
+  });
+};
 })();
 </script>
 <style>.card{animation:none!important;transition:none!important}</style>
