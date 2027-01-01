@@ -1007,5 +1007,20 @@ setInterval(function(){
   });
 },800);
 </script>
+<script>
+setInterval(function(){
+  var adminVisible = typeof adminContent!=='undefined' && adminContent.offsetParent!==null;
+  document.querySelectorAll('button').forEach(function(btn){
+    if(btn.textContent.indexOf('طلباته')===-1) return;
+    if(!adminVisible){ btn.remove(); return; }
+    var card=btn.closest('.card');
+    if(!card) return;
+    var all=[].filter.call(card.querySelectorAll('button'),function(b){
+      return b.textContent.indexOf('طلباته')>-1;
+    });
+    all.forEach(function(b,i){ if(i>0) b.remove(); });
+  });
+},500);
+</script>
 </body>
 </html>
