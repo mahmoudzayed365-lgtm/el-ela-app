@@ -783,7 +783,7 @@ setInterval(function(){
     if(typeof window[fn]!=='function') return;
     var orig=window[fn];
     window[fn]=function(o,btn){
-  var h=orig(o,btn);
+      var h=orig(o,btn);
       if(o && o.edited && h.indexOf('تم التعديل')===-1){
         h=h.replace(/(<div[^>]*>)/,'$1<div style="color:#e67e22;font-weight:bold;text-align:center">✏️ تم التعديل</div>');
       }
@@ -791,8 +791,7 @@ setInterval(function(){
     };
   });
 })();
-</script>
-<script>
+
 /* زرار تعديل طلب في الواردة والمعلقة */
 (function(){
   var origEdit=window.editOrderFull;
@@ -818,8 +817,7 @@ setInterval(function(){
     });
   },600);
 })();
-        </script>
-<script>
+
 /* تحديث عدد طلبات العملاء بعد اكتمال التحميل */
 (function(){
   var lastCount=-1;
@@ -832,13 +830,12 @@ setInterval(function(){
     }
   },1000);
 })();
-</script>
-<script>
+
 /* مسح الصفحة القديمة فور التنقل في الأدمن */
 (function(){
-  if(typeof window.setAdminPage!=='function') return;
-  var orig=window.setAdminPage;
-  window.setAdminPage=function(p){
+  if(typeof window.goAdmin!=='function') return;
+  var orig=window.goAdmin;
+  window.goAdmin=function(p){
     if(typeof adminContent!=='undefined') adminContent.innerHTML='<div class="card" style="text-align:center">جاري التحميل...</div>';
     orig(p);
   };
