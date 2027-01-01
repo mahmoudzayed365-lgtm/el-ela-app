@@ -706,13 +706,16 @@ setInterval(function(){
     ov.innerHTML=h; ov.style.display='block'; ov.scrollTop=0;
   };
 
-    function showSectionOf(el){
-    if(el===orderBox) section('Home');
+      function topOf(el){
     var p=el;
-    while(p && !(p.classList && p.classList.contains('page'))) p=p.parentElement;
-    document.querySelectorAll('.page').forEach(function(x){
-      x.style.display=(x===p)?'block':'none';
-    });
+    while(p.parentElement && p.parentElement!==document.body) p=p.parentElement;
+    return p;
+  }
+  function showSectionOf(el){
+    topOf(adminContent).style.display='none';
+    topOf(orderBox).style.display='none';
+    topOf(el).style.display='block';
+    if(el===orderBox) section('Home');
     window.scrollTo(0,0);
   }
 
