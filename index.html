@@ -907,5 +907,105 @@ document.addEventListener('click',function(e){
   };
 })();
 </script>
+<script>
+/* ===== إصلاحات أخيرة ===== */
+
+/* ١- منع الشاشة تطلع فوق لوحدها */
+(function(){
+  var realScroll=window.scrollTo.bind(window);
+  window.scrollTo=function(x,y){ if(x===0&&y===0) return; realScroll(x,y); };
+  var lastY=0,lastPage='';
+  window.addEventListener('scroll',function(){ if(window.scrollY>0) lastY=window.scrollY; },{passive:true});
+  setInterval(function(){
+    var page=(typeof adminPage!=='undefined')?adminPage:'';
+    if(page!==lastPage){ lastPage=page; lastY=0; realScroll(0,0); return; }
+    if(window.scrollY===0 && lastY>150) realScroll(0,lastY);
+  },400);
+})();
+
+/* ٢- منع صفحة المكتملة تظهر فوق أي خانة */
+(function(){
+  if(typeof window.goAdmin!=='function') return;
+  var orig=window.goAdmin;
+  window.goAdmin=function(p){
+    adminContent.innerHTML='';
+    orig(p);
+    setTimeout(function(){
+      if(adminPage===p){ adminContent.innerHTML=''; renderAdmin(); }
+    },80);
+  };
+})();
+
+/* ٣- زرار حذف طلب في الواردة والمعلقة عند الأدمن */
+function deleteOrderEverywhere(id){
+  if(!confirm('متأكد؟ الطلب هيتحذف من عند الكل')) return;
+  db.collection('orders').doc(id).delete().then(function(){
+    var i=allOrders.findIndex(function(o){return o.id===id;});
+    if(i>-1) allOrders.splice(i,1);
+    renderAdmin();
+    alert('اتحذف من عند الكل ✅');
+  }).catch(function(e){ alert('حصلت مشكلة: '+e.message); });
+}
+setInterval(function(){
+  if(typeof adminPage==='undefined') return;
+  if(adminPage!=='incoming' && adminPage!=='pending') return;
+  var list=allOrders.filter(function(o){
+    return o.status===(adminPage==='incoming'?'جديد':'معلق');
+  });
+  adminContent.querySelectorAll('.card').forEach(function(card,i){
+    if(card.dataset.delBtn) return;
+    var m=card.innerHTML.match(/'([A-Za-z0-9_-]{15,})'/);
+    var o=(m && allOrders.find(function(x){return x.id===m[1];})) || list[i];
+    if(!o) return;
+    card.dataset.delBtn='1';
+    var b=document.createElement('button');
+    b.textContent='🗑 حذف طلب';
+    b.style.cssText='width:100%;margin-top:8px;background:#c0392b;color:#fff';
+    b.onclick=function(){ deleteOrderEverywhere(o.id); };
+    card.appendChild(b);
+  });
+},600);
+
+/* ٤- زرار طلباته جنب كل كابتن + تعديل وحذف لكل طلب */
+function showCaptainOrders(name,phone){
+  var orders=allOrders.filter(function(o){
+    return (phone && (o.captainPhone===phone)) ||
+           (name && (o.captainName===name || o.captain===name));
+  });
+  var old=document.getElementById('capOrdersBox');
+  if(old) old.remove();
+  var box=document.createElement('div');
+  box.id='capOrdersBox';
+  box.style.cssText='position:fixed;inset:0;background:#fff;z-index:9999;overflow:auto;padding:15px';
+  var html='<button onclick="document.getElementById(\'capOrdersBox\').remove()" style="width:100%;margin-bottom:10px">✖ إغلاق</button>';
+  html+='<h3 style="text-align:center">طلبات '+name+' ('+orders.length+')</h3>';
+  if(!orders.length) html+='<div class="card">مفيش طلبات للكابتن ده</div>';
+  orders.forEach(function(o){
+    html+='<div class="card"><b>'+(o.code||o.orderCode||'')+'</b> - '+(o.status||'')+
+      '<br>'+(o.clientName||o.name||'')+' '+(o.clientPhone||o.phone||'')+
+      '<br>'+(o.address||'')+'<br>المبلغ: '+(o.amount||o.price||o.total||'')+
+      '<button style="width:100%;margin-top:8px" onclick="editOrderFull(\''+o.id+'\')">تعديل طلب</button>'+
+      '<button style="width:100%;margin-top:8px;background:#c0392b;color:#fff" onclick="deleteOrderEverywhere(\''+o.id+'\');setTimeout(function(){showCaptainOrders(\''+name+'\',\''+phone+'\')},800)">🗑 حذف طلب</button></div>';
+  });
+  box.innerHTML=html;
+  document.body.appendChild(box);
+}
+setInterval(function(){
+  document.querySelectorAll('.card').forEach(function(card){
+    if(card.dataset.capBtn) return;
+    var t=card.textContent;
+    if(t.indexOf('مستحق')===-1 && t.indexOf('نشط')===-1) return;
+    if(t.indexOf('طلباته')>-1) return;
+    var phone=(t.match(/01[0-9]{9}/)||[''])[0];
+    var name=t.split('\n').map(function(s){return s.trim();}).filter(Boolean)[0]||'';
+    card.dataset.capBtn='1';
+    var b=document.createElement('button');
+    b.textContent='📋 طلباته';
+    b.style.cssText='width:100%;margin-top:8px';
+    b.onclick=function(){ showCaptainOrders(name,phone); };
+    card.appendChild(b);
+  });
+},800);
+</script>
 </body>
 </html>
