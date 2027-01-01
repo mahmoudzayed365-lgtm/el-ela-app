@@ -776,5 +776,21 @@ setInterval(function(){
   },600);
 })();
 </script>
+<script>
+/* علامة تم التعديل عند العميل والكابتن */
+(function(){
+  ['orderCard','fullOrderCard'].forEach(function(fn){
+    if(typeof window[fn]!=='function') return;
+    var orig=window[fn];
+    window[fn]=function(o){
+      var h=orig(o);
+      if(o && o.edited && h.indexOf('تم التعديل')===-1){
+        h=h.replace(/(<div[^>]*>)/,'$1<div style="color:#e67e22;font-weight:bold;text-align:center">✏️ تم التعديل</div>');
+      }
+      return h;
+    };
+  });
+})();
+</script>
 </body>
 </html>
