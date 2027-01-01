@@ -898,7 +898,7 @@ setInterval(function(){
 
 /* تحديث الطلبات كل ٥ ثواني من غير ما الشاشة تتحرك */
 setInterval(function(){
-  if(typeof db==='undefined' || typeof allOrders==='undefined') return;
+    if(typeof db==='undefined' || typeof allOrders==='undefined' || !adminVisible()) return;
   db.collection('orders').get().then(function(snap){
     var fresh=snap.docs.map(function(d){ var o=d.data(); o.id=d.id; return o; });
     fresh.sort(function(a,b){
