@@ -777,7 +777,9 @@ setInterval(function(){
 })();
 </script>
 <script>
-/* علامة تم التعديل عند العميل والكابتن */
+/* ===== إصلاحات مجمعة ===== */
+
+/* ١- علامة تم التعديل عند العميل والكابتن والأدمن */
 (function(){
   ['orderCard','fullOrderCard'].forEach(function(fn){
     if(typeof window[fn]!=='function') return;
@@ -792,13 +794,15 @@ setInterval(function(){
   });
 })();
 
-/* زرار تعديل طلب في الواردة والمعلقة */
+/* ٢- زرار تعديل طلب في الواردة والمعلقة + الرجوع لنفس الصفحة */
 (function(){
   var origEdit=window.editOrderFull;
-  window.editOrderFull=function(id){
-    window._returnPage=(typeof adminPage!=='undefined')?adminPage:'clients';
-    origEdit(id);
-  };
+  if(typeof origEdit==='function'){
+    window.editOrderFull=function(id){
+      window._returnPage=(typeof adminPage!=='undefined')?adminPage:'clients';
+      origEdit(id);
+    };
+  }
   setInterval(function(){
     if(typeof adminPage==='undefined') return;
     if(adminPage!=='incoming' && adminPage!=='pending') return;
@@ -818,26 +822,54 @@ setInterval(function(){
   },600);
 })();
 
-/* تحديث عدد طلبات العملاء بعد اكتمال التحميل */
+/* ٣- تحديث الطلبات من قاعدة البيانات كل ٥ ثواني
+      (يصلح عدد طلبات العميل، ويشيل المحذوف من الواردة) */
 (function(){
-  var lastCount=-1;
-  setInterval(function(){
+  function refreshOrders(){
+    if(typeof db==='undefined' || typeof allOrders==='undefined') return;
+    db.collection('orders').get().then(function(snap){
+      var fresh=snap.docs.map(function(d){
+        var o=d.data(); o.id=d.id; return o;
+      });
+      fresh.sort(function(a,b){
+        var ta=(a.createdAt&&a.createdAt.seconds)||0;
+        var tb=(b.createdAt&&b.createdAt.seconds)||0;
+        return tb-ta;
+      });
+      var changed=fresh.length!==allOrders.length;
+      allOrders.length=0;
+      fresh.forEach(function(o){allOrders.push(o);});
+      if(changed && typeof adminPage!=='undefined' && typeof renderAdmin==='function'){
+        renderAdmin();
+      }
+      fixClientCounts();
+    }).catch(function(e){console.log(e);});
+  }
+  function fixClientCounts(){
     if(typeof adminPage==='undefined' || adminPage!=='clients') return;
-    if(typeof allOrders==='undefined') return;
-    if(allOrders.length!==lastCount){
-      lastCount=allOrders.length;
-      renderAdmin();
-    }
-  },1000);
+    adminContent.querySelectorAll('.card').forEach(function(card){
+      var m=card.textContent.match(/01[0-9]{9}/);
+      if(!m) return;
+      var phone=m[0];
+      var count=allOrders.filter(function(o){
+        return o.clientPhone===phone || o.phone===phone;
+      }).length;
+      card.innerHTML=card.innerHTML.replace(/طلباته:\s*[0-9]+/,'طلباته: '+count);
+    });
+  }
+  setInterval(refreshOrders,5000);
+  setTimeout(refreshOrders,1500);
 })();
 
-/* مسح الصفحة القديمة فور التنقل في الأدمن */
+/* ٤- منع ظهور الصفحة القديمة وانت بتتنقل في الأدمن */
 (function(){
   if(typeof window.goAdmin!=='function') return;
   var orig=window.goAdmin;
   window.goAdmin=function(p){
-    if(typeof adminContent!=='undefined') adminContent.innerHTML='<div class="card" style="text-align:center">جاري التحميل...</div>';
-    orig(p);
+    if(typeof adminContent!=='undefined'){
+      adminContent.innerHTML='<div class="card" style="text-align:center">جاري التحميل...</div>';
+    }
+    requestAnimationFrame(function(){ orig(p); });
   };
 })();
 </script>
