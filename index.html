@@ -782,8 +782,8 @@ setInterval(function(){
   ['orderCard','fullOrderCard'].forEach(function(fn){
     if(typeof window[fn]!=='function') return;
     var orig=window[fn];
-    window[fn]=function(o){
-      var h=orig(o);
+    window[fn]=function(o,btn){
+  var h=orig(o,btn);
       if(o && o.edited && h.indexOf('تم التعديل')===-1){
         h=h.replace(/(<div[^>]*>)/,'$1<div style="color:#e67e22;font-weight:bold;text-align:center">✏️ تم التعديل</div>');
       }
@@ -803,7 +803,7 @@ setInterval(function(){
   setInterval(function(){
     if(typeof adminPage==='undefined') return;
     if(adminPage!=='incoming' && adminPage!=='pending') return;
-    var list=allOrders.filter(function(o){return o.status===statusMap[adminPage];});
+    var list=allOrders.filter(function(o){return o.status===(adminPage==='incoming'?'جديد':'معلق');});
     adminContent.querySelectorAll('.card').forEach(function(card,i){
       if(card.dataset.editBtn) return;
       var m=card.innerHTML.match(/'([A-Za-z0-9_-]{15,})'/);
