@@ -706,10 +706,14 @@ setInterval(function(){
     ov.innerHTML=h; ov.style.display='block'; ov.scrollTop=0;
   };
 
-  function showSectionOf(el){
+    function showSectionOf(el){
+    if(el===orderBox) section('Home');
     var p=el;
-    while(p && !/^sec/i.test(p.id||'')) p=p.parentElement;
-    if(p){var n=p.id.replace(/^sec/i,''); section(n.charAt(0).toUpperCase()+n.slice(1));}
+    while(p && !(p.classList && p.classList.contains('page'))) p=p.parentElement;
+    document.querySelectorAll('.page').forEach(function(x){
+      x.style.display=(x===p)?'block':'none';
+    });
+    window.scrollTo(0,0);
   }
 
   /* تعديل طلب: يفتح صفحة طلب العميل مليانة */
