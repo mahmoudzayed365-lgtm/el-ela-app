@@ -1061,5 +1061,27 @@ window.goAdmin=function(p){
   clean();
 })();
 </script>
+<script>
+window.goAdmin=function(p){
+  var map={
+    'الواردة':['incoming'],'incoming':['incoming'],
+    'المعلقة':['pending'],'pending':['pending'],
+    'المكتملة':['completed','done','مكتملة','المكتملة'],
+    'completed':['completed','done','مكتملة','المكتملة'],
+    'الملغية':['cancelled','canceled','ملغية','الملغية','cancel'],
+    'cancelled':['cancelled','canceled','ملغية','الملغية','cancel'],
+    'كل العملاء':['clients'],'clients':['clients']
+  };
+  var tries=map[p]||[p];
+  for(var i=0;i<tries.length;i++){
+    adminPage=tries[i];
+    adminContent.innerHTML='';
+    renderAdmin();
+    var t=adminContent.textContent;
+    if((p==='الملغية'||p==='cancelled') && t.indexOf('تم التنفيذ')>-1) continue;
+    break;
+  }
+};
+</script>
 </body>
 </html>
