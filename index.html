@@ -777,119 +777,51 @@ setInterval(function(){
 })();
 </script>
 <script>
-/* ===== إصلاحات مجمعة ===== */
+/* ===== الكود الموحد النضيف ===== */
+function adminVisible(){
+  return typeof adminContent!=='undefined' &&
+         adminContent.getClientRects().length>0 &&
+         getComputedStyle(adminContent).display!=='none';
+}
 
-/* ١- علامة تم التعديل عند العميل والكابتن والأدمن */
-(function(){
-  ['orderCard','fullOrderCard'].forEach(function(fn){
-    if(typeof window[fn]!=='function') return;
-    var orig=window[fn];
-    window[fn]=function(o,btn){
-      var h=orig(o,btn);
-      if(o && o.edited && h.indexOf('تم التعديل')===-1){
-        h=h.replace(/(<div[^>]*>)/,'$1<div style="color:#e67e22;font-weight:bold;text-align:center">✏️ تم التعديل</div>');
-      }
-      return h;
-    };
-  });
-})();
-
-/* ٢- زرار تعديل طلب في الواردة والمعلقة + الرجوع لنفس الصفحة */
-(function(){
-  var origEdit=window.editOrderFull;
-  if(typeof origEdit==='function'){
-    window.editOrderFull=function(id){
-      window._returnPage=(typeof adminPage!=='undefined')?adminPage:'clients';
-      origEdit(id);
-    };
-  }
-  setInterval(function(){
-    if(typeof adminPage==='undefined') return;
-    if(adminPage!=='incoming' && adminPage!=='pending') return;
-    var list=allOrders.filter(function(o){return o.status===(adminPage==='incoming'?'جديد':'معلق');});
-    adminContent.querySelectorAll('.card').forEach(function(card,i){
-      if(card.dataset.editBtn) return;
-      var m=card.innerHTML.match(/'([A-Za-z0-9_-]{15,})'/);
-      var o=(m && allOrders.find(function(x){return x.id===m[1];})) || list[i];
-      if(!o) return;
-      card.dataset.editBtn='1';
-      var b=document.createElement('button');
-      b.textContent='تعديل طلب';
-      b.style.cssText='width:100%;margin-top:8px';
-      b.onclick=function(){editOrderFull(o.id);};
-      card.appendChild(b);
-    });
-  },600);
-})();
-
-/* ٣- تحديث الطلبات من قاعدة البيانات كل ٥ ثواني
-      (يصلح عدد طلبات العميل، ويشيل المحذوف من الواردة) */
-(function(){
-  function refreshOrders(){
-    if(typeof db==='undefined' || typeof allOrders==='undefined') return;
-    db.collection('orders').get().then(function(snap){
-      var fresh=snap.docs.map(function(d){
-        var o=d.data(); o.id=d.id; return o;
-      });
-      fresh.sort(function(a,b){
-        var ta=(a.createdAt&&a.createdAt.seconds)||0;
-        var tb=(b.createdAt&&b.createdAt.seconds)||0;
-        return tb-ta;
-      });
-      var changed=fresh.length!==allOrders.length;
-      allOrders.length=0;
-      fresh.forEach(function(o){allOrders.push(o);});
-      if(changed && typeof adminPage!=='undefined' && typeof renderAdmin==='function'){
-        renderAdmin();
-      }
-      fixClientCounts();
-    }).catch(function(e){console.log(e);});
-  }
-  function fixClientCounts(){
-    if(typeof adminPage==='undefined' || adminPage!=='clients') return;
-    adminContent.querySelectorAll('.card').forEach(function(card){
-      var m=card.textContent.match(/01[0-9]{9}/);
-      if(!m) return;
-      var phone=m[0];
-      var count=allOrders.filter(function(o){
-        return o.clientPhone===phone || o.phone===phone;
-      }).length;
-      card.innerHTML=card.innerHTML.replace(/طلباته:\s*[0-9]+/,'طلباته: '+count);
-    });
-  }
-  setInterval(refreshOrders,5000);
-  setTimeout(refreshOrders,1500);
-})();
-
-/* ٤- منع ظهور الصفحة القديمة وانت بتتنقل في الأدمن */
-(function(){
-  if(typeof window.goAdmin!=='function') return;
-  var orig=window.goAdmin;
-  window.goAdmin=function(p){
-    if(typeof adminContent!=='undefined'){
-      adminContent.innerHTML='<div class="card" style="text-align:center">جاري التحميل...</div>';
+/* علامة تم التعديل */
+['orderCard','fullOrderCard'].forEach(function(fn){
+  if(typeof window[fn]!=='function') return;
+  var orig=window[fn];
+  window[fn]=function(o,btn){
+    var h=orig(o,btn);
+    if(o && o.edited && h.indexOf('تم التعديل')===-1){
+      h=h.replace(/(<div[^>]*>)/,'$1<div style="color:#e67e22;font-weight:bold;text-align:center">✏️ تم التعديل</div>');
     }
-    requestAnimationFrame(function(){ orig(p); });
+    return h;
   };
-})();
-</script>
-<style>
-*{transition:none!important;animation:none!important}
-</style>
-<script>
+});
+
+/* حذف طلب من عند الكل */
+function deleteOrderEverywhere(id){
+  if(!confirm('متأكد؟ الطلب هيتحذف من عند الكل')) return;
+  db.collection('orders').doc(id).delete().then(function(){
+    var i=allOrders.findIndex(function(o){return o.id===id;});
+    if(i>-1) allOrders.splice(i,1);
+    var box=document.getElementById('capOrdersBox');
+    if(box) box.remove();
+    if(adminVisible() && typeof renderAdmin==='function') renderAdmin();
+    alert('اتحذف من عند الكل ✅');
+  }).catch(function(e){ alert('حصلت مشكلة: '+e.message); });
+}
+
+/* تأكيد حذف بتاع كروت العميل يمسح من قاعدة البيانات */
 document.addEventListener('click',function(e){
   var btn=e.target.closest('button');
-  if(!btn || btn.textContent.indexOf('حذف')===-1) return;
+  if(!btn || btn.textContent.indexOf('تأكيد حذف')===-1) return;
   var card=btn.closest('.card');
   if(!card) return;
   var m=card.innerHTML.match(/'([A-Za-z0-9_-]{15,})'/);
   if(!m) return;
-  var id=m[1];
-  var tries=0;
+  var id=m[1], tries=0;
   var iv=setInterval(function(){
     tries++;
-    var still=allOrders.some(function(o){return o.id===id;});
-    if(!still){
+    if(!allOrders.some(function(o){return o.id===id;})){
       clearInterval(iv);
       db.collection('orders').doc(id).delete();
     }
@@ -897,79 +829,10 @@ document.addEventListener('click',function(e){
   },500);
 },true);
 
-(function(){
-  if(typeof window.renderAdmin!=='function') return;
-  var orig=window.renderAdmin;
-  window.renderAdmin=function(){
-    adminContent.innerHTML='';
-    orig();
-    window.scrollTo(0,0);
-  };
-})();
-</script>
-<script>
-/* ===== إصلاحات أخيرة ===== */
-
-/* ١- منع الشاشة تطلع فوق لوحدها */
-(function(){
-  var realScroll=window.scrollTo.bind(window);
-  window.scrollTo=function(x,y){ if(x===0&&y===0) return; realScroll(x,y); };
-  var lastY=0,lastPage='';
-  window.addEventListener('scroll',function(){ if(window.scrollY>0) lastY=window.scrollY; },{passive:true});
-  setInterval(function(){
-    var page=(typeof adminPage!=='undefined')?adminPage:'';
-    if(page!==lastPage){ lastPage=page; lastY=0; realScroll(0,0); return; }
-    if(window.scrollY===0 && lastY>150) realScroll(0,lastY);
-  },400);
-})();
-
-/* ٢- منع صفحة المكتملة تظهر فوق أي خانة */
-(function(){
-  if(typeof window.goAdmin!=='function') return;
-  var orig=window.goAdmin;
-  window.goAdmin=function(p){
-    adminContent.innerHTML='';
-    orig(p);
-    setTimeout(function(){
-      if(adminPage===p){ adminContent.innerHTML=''; renderAdmin(); }
-    },80);
-  };
-})();
-
-/* ٣- زرار حذف طلب في الواردة والمعلقة عند الأدمن */
-function deleteOrderEverywhere(id){
-  if(!confirm('متأكد؟ الطلب هيتحذف من عند الكل')) return;
-  db.collection('orders').doc(id).delete().then(function(){
-    var i=allOrders.findIndex(function(o){return o.id===id;});
-    if(i>-1) allOrders.splice(i,1);
-    renderAdmin();
-    alert('اتحذف من عند الكل ✅');
-  }).catch(function(e){ alert('حصلت مشكلة: '+e.message); });
-}
-setInterval(function(){
-  if(typeof adminPage==='undefined') return;
-  if(adminPage!=='incoming' && adminPage!=='pending') return;
-  var list=allOrders.filter(function(o){
-    return o.status===(adminPage==='incoming'?'جديد':'معلق');
-  });
-  adminContent.querySelectorAll('.card').forEach(function(card,i){
-    if(card.dataset.delBtn) return;
-    var m=card.innerHTML.match(/'([A-Za-z0-9_-]{15,})'/);
-    var o=(m && allOrders.find(function(x){return x.id===m[1];})) || list[i];
-    if(!o) return;
-    card.dataset.delBtn='1';
-    var b=document.createElement('button');
-    b.textContent='🗑 حذف طلب';
-    b.style.cssText='width:100%;margin-top:8px;background:#c0392b;color:#fff';
-    b.onclick=function(){ deleteOrderEverywhere(o.id); };
-    card.appendChild(b);
-  });
-},600);
-
-/* ٤- زرار طلباته جنب كل كابتن + تعديل وحذف لكل طلب */
+/* طلبات كابتن معين */
 function showCaptainOrders(name,phone){
   var orders=allOrders.filter(function(o){
-    return (phone && (o.captainPhone===phone)) ||
+    return (phone && o.captainPhone===phone) ||
            (name && (o.captainName===name || o.captain===name));
   });
   var old=document.getElementById('capOrdersBox');
@@ -985,19 +848,45 @@ function showCaptainOrders(name,phone){
       '<br>'+(o.clientName||o.name||'')+' '+(o.clientPhone||o.phone||'')+
       '<br>'+(o.address||'')+'<br>المبلغ: '+(o.amount||o.price||o.total||'')+
       '<button style="width:100%;margin-top:8px" onclick="editOrderFull(\''+o.id+'\')">تعديل طلب</button>'+
-      '<button style="width:100%;margin-top:8px;background:#c0392b;color:#fff" onclick="deleteOrderEverywhere(\''+o.id+'\');setTimeout(function(){showCaptainOrders(\''+name+'\',\''+phone+'\')},800)">🗑 حذف طلب</button></div>';
+      '<button style="width:100%;margin-top:8px;background:#c0392b;color:#fff" onclick="deleteOrderEverywhere(\''+o.id+'\')">🗑 حذف طلب</button></div>';
   });
   box.innerHTML=html;
   document.body.appendChild(box);
 }
+
+/* زراري تعديل وحذف في الواردة والمعلقة + زرار طلباته عند الأدمن بس */
 setInterval(function(){
+  if(typeof adminPage==='undefined' || !adminVisible()) return;
+  if(adminPage==='incoming' || adminPage==='pending'){
+    var list=allOrders.filter(function(o){
+      return o.status===(adminPage==='incoming'?'جديد':'معلق');
+    });
+    adminContent.querySelectorAll('.card').forEach(function(card,i){
+      if(card.dataset.btns) return;
+      var m=card.innerHTML.match(/'([A-Za-z0-9_-]{15,})'/);
+      var o=(m && allOrders.find(function(x){return x.id===m[1];})) || list[i];
+      if(!o) return;
+      card.dataset.btns='1';
+      var e=document.createElement('button');
+      e.textContent='تعديل طلب';
+      e.style.cssText='width:100%;margin-top:8px';
+      e.onclick=function(){ editOrderFull(o.id); };
+      card.appendChild(e);
+      var d=document.createElement('button');
+      d.textContent='🗑 حذف طلب';
+      d.style.cssText='width:100%;margin-top:8px;background:#c0392b;color:#fff';
+      d.onclick=function(){ deleteOrderEverywhere(o.id); };
+      card.appendChild(d);
+    });
+  }
   document.querySelectorAll('.card').forEach(function(card){
     if(card.dataset.capBtn) return;
     var t=card.textContent;
-    if(t.indexOf('مستحق')===-1 && t.indexOf('نشط')===-1) return;
-    if(t.indexOf('طلباته')>-1) return;
+    if(t.indexOf('مستحق')===-1) return;
+    if(t.indexOf('الاستقبال')>-1 || t.indexOf('طلباته')>-1) return;
     var phone=(t.match(/01[0-9]{9}/)||[''])[0];
-    var name=t.split('\n').map(function(s){return s.trim();}).filter(Boolean)[0]||'';
+    var name=t.split('\n').map(function(s){return s.trim();})
+      .filter(function(s){return s && !/^[0-9]+$/.test(s);})[0]||'';
     card.dataset.capBtn='1';
     var b=document.createElement('button');
     b.textContent='📋 طلباته';
@@ -1005,83 +894,39 @@ setInterval(function(){
     b.onclick=function(){ showCaptainOrders(name,phone); };
     card.appendChild(b);
   });
-},800);
-</script>
-<script>
-setInterval(function(){
-  var adminVisible = typeof adminContent!=='undefined' && adminContent.offsetParent!==null;
-  document.querySelectorAll('button').forEach(function(btn){
-    if(btn.textContent.indexOf('طلباته')===-1) return;
-    if(!adminVisible){ btn.remove(); return; }
-    var card=btn.closest('.card');
-    if(!card) return;
-    var all=[].filter.call(card.querySelectorAll('button'),function(b){
-      return b.textContent.indexOf('طلباته')>-1;
-    });
-    all.forEach(function(b,i){ if(i>0) b.remove(); });
-  });
-},500);
-</script>
-<script>
-/* شيل زرار طلباته من عند الكابتن فورًا من غير ما يظهر ويختفي */
-(function(){
-  function clean(){
-    var isCaptain=[].some.call(document.querySelectorAll('button'),function(b){
-      return b.textContent.indexOf('قبول الطلب')>-1 && b.offsetParent!==null;
-    });
-    if(!isCaptain) return;
-    document.querySelectorAll('button').forEach(function(b){
-      if(b.textContent.indexOf('طلباته')>-1) b.remove();
-    });
-  }
-  new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
-  clean();
-})();
+},700);
 
-/* رسم صفحة الأدمن مرة واحدة بس عشان الملغية والمكتملة ميتبدلوش */
-window.goAdmin=function(p){
-  adminPage=p;
-  adminContent.innerHTML='';
-  renderAdmin();
-};
-</script>
-<script>
-(function(){
-  function clean(){
-    document.querySelectorAll('button').forEach(function(b){
-      if(b.textContent.indexOf('طلباته')===-1) return;
-      var card=b.closest('.card');
-      if(card && (card.textContent.indexOf('الاستقبال')>-1 || card.textContent.indexOf('الحالة')>-1)){
-        b.remove();
-      }
+/* تحديث الطلبات كل ٥ ثواني من غير ما الشاشة تتحرك */
+setInterval(function(){
+  if(typeof db==='undefined' || typeof allOrders==='undefined') return;
+  db.collection('orders').get().then(function(snap){
+    var fresh=snap.docs.map(function(d){ var o=d.data(); o.id=d.id; return o; });
+    fresh.sort(function(a,b){
+      return ((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0);
     });
-  }
-  new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
-  setInterval(clean,200);
-  clean();
-})();
-</script>
-<script>
-window.goAdmin=function(p){
-  var map={
-    'الواردة':['incoming'],'incoming':['incoming'],
-    'المعلقة':['pending'],'pending':['pending'],
-    'المكتملة':['completed','done','مكتملة','المكتملة'],
-    'completed':['completed','done','مكتملة','المكتملة'],
-    'الملغية':['cancelled','canceled','ملغية','الملغية','cancel'],
-    'cancelled':['cancelled','canceled','ملغية','الملغية','cancel'],
-    'كل العملاء':['clients'],'clients':['clients']
-  };
-  var tries=map[p]||[p];
-  for(var i=0;i<tries.length;i++){
-    adminPage=tries[i];
-    adminContent.innerHTML='';
-    renderAdmin();
-    var t=adminContent.textContent;
-    if((p==='الملغية'||p==='cancelled') && t.indexOf('تم التنفيذ')>-1) continue;
-    break;
-  }
-};
+    var changed=fresh.length!==allOrders.length;
+    allOrders.length=0;
+    fresh.forEach(function(o){ allOrders.push(o); });
+    if(changed && adminVisible()){
+      var y=window.scrollY;
+      renderAdmin();
+      window.scrollTo(0,y);
+    }
+    if(typeof adminPage!=='undefined' && adminPage==='clients' && adminVisible()){
+      adminContent.querySelectorAll('.card').forEach(function(card){
+        var m=card.textContent.match(/01[0-9]{9}/);
+        if(!m) return;
+        var count=allOrders.filter(function(o){
+          return o.clientPhone===m[0] || o.phone===m[0];
+        }).length;
+        var cur=card.textContent.match(/طلباته:\s*([0-9]+)/);
+        if(cur && parseInt(cur[1])!==count){
+          card.innerHTML=card.innerHTML.replace(/طلباته:\s*[0-9]+/,'طلباته: '+count);
+        }
+      });
+    }
+  }).catch(function(e){ console.log(e); });
+},5000);
 </script>
 </body>
 </html>
