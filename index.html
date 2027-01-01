@@ -659,5 +659,115 @@ setInterval(function(){
   }
 },1000);
 </script>
+<script>
+/* الملغية بدل المكتملة في الأدمن + طلبات العميل + حذف وتعديل */
+(function(){
+  var editing=null;
+  var ov=document.createElement('div');
+  ov.id='custOv';
+  ov.style.cssText='display:none;position:fixed;inset:0;background:#f5f5f5;z-index:9999;overflow-y:auto;padding:16px';
+  document.body.appendChild(ov);
+
+  function card(o,withEdit){
+    var d=o.details||{};
+    var h='<div class="card" id="oc-'+o.id+'">'
+      +(o.edited?'<div style="color:#e67e22;font-weight:bold">✏️ تم التعديل</div>':'')
+      +'<div><b>'+(d.price||o.price||'')+'</b></div>'
+      +'<div>العميل: '+(o.clientName||'')+' - '+(o.clientPhone||'')+'</div>'
+      +(o.captainName?'<div>الكابتن: '+o.captainName+'</div>':'')
+      +'<div>محتاج: '+(d.needs||'')+'</div>'
+      +'<div>الطلب: '+(d.item||'')+'</div>'
+      +'<div>من: '+(d.from||'')+' ('+(d.area||o.area||'')+')</div>'
+      +'<div>إلى: '+(d.to||'')+'</div>'
+      +'<div>الحالة: '+o.status+'</div>'
+      +'<div style="display:flex;gap:8px;margin-top:10px">'
+      +'<button style="flex:1" onclick="var c=document.getElementById(\'cf-'+o.id+'\');c.disabled=false;c.style.opacity=1">حذف طلب</button>'
+      +'<button id="cf-'+o.id+'" disabled style="flex:1;opacity:.4;background:#c0392b;color:#fff" onclick="delOrderFull(\''+o.id+'\')">تأكيد حذف</button>'
+      +(withEdit?'<button style="flex:1" onclick="editOrderFull(\''+o.id+'\')">تعديل طلب</button>':'')
+      +'</div></div>';
+    return h;
+  }
+
+  window.delOrderFull=async function(id){
+    await db.collection('orders').doc(id).delete();
+    var el=document.getElementById('oc-'+id);
+    if(el) el.remove();
+    msg('اتحذف الطلب','🗑️');
+  };
+
+  /* طلبات العميل المكتملة من كل العملاء */
+  window.clientDetails=function(uid){
+    var list=allOrders.filter(function(o){return o.clientUid===uid && o.status==='تم التنفيذ';});
+    var name=list.length?list[0].clientName:'العميل';
+    var h='<button onclick="document.getElementById(\'custOv\').style.display=\'none\'" style="margin-bottom:12px">⬅ رجوع</button>';
+    h+='<h3 style="text-align:center">طلبات '+name+' المكتملة ('+list.length+')</h3>';
+    if(!list.length) h+='<p style="text-align:center">مفيش طلبات مكتملة</p>';
+    list.forEach(function(o){h+=card(o,true);});
+    ov.innerHTML=h; ov.style.display='block'; ov.scrollTop=0;
+  };
+
+  function showSectionOf(el){
+    var p=el;
+    while(p && !/^sec/i.test(p.id||'')) p=p.parentElement;
+    if(p){var n=p.id.replace(/^sec/i,''); section(n.charAt(0).toUpperCase()+n.slice(1));}
+  }
+
+  /* تعديل طلب: يفتح صفحة طلب العميل مليانة */
+  window.editOrderFull=function(id){
+    var o=allOrders.find(function(x){return x.id===id;});
+    if(!o) return;
+    editing=o;
+    ov.style.display='none';
+    showSectionOf(orderBox);
+    openService();
+    var d=o.details||{};
+    needs=Array.isArray(o.needs)?o.needs.slice():(d.needs?d.needs.split(' + '):[]);
+    document.querySelectorAll('.need').forEach(function(b){
+      if(needs.some(function(n){return b.textContent.indexOf(n)>-1;})) b.classList.add('on');
+    });
+    f_item.value=d.item||''; f_from.value=d.from||''; f_to.value=d.to||'';
+    for(var i=0;i<f_area.options.length;i++){
+      if(f_area.options[i].value.split('|')[0]===(d.area||o.area)){f_area.value=f_area.options[i].value;break;}
+    }
+    price=o.price||0;
+    f_price.value=(d.price||price+' جنيه');
+    autoInfo.textContent='👤 '+(o.clientName||'')+'  •  📱 '+(o.clientPhone||'');
+    msg('عدّل الطلب ودوس تأكيد','✏️');
+  };
+
+  /* تأكيد التعديل بدل الإرسال العادي */
+  var origConfirm=window.confirmSend;
+  window.confirmSend=async function(){
+    if(!editing) return origConfirm();
+    var data=collect();
+    if(!data) return;
+    var o=editing; editing=null;
+    await db.collection('orders').doc(o.id).update({
+      details:data, needs:needs, area:data.area, price:price, edited:true
+    });
+    tg('✏️ طلب معدّل\nالعميل: '+(o.clientName||'')+'\nالموبايل: '+(o.clientPhone||'')+'\nمحتاج: '+data.needs+'\nالطلب: '+data.item+'\nمن: '+data.from+' ('+data.area+')\nإلى: '+data.to+'\nالسعر: '+data.price);
+    backServices();
+    showSectionOf(adminContent);
+    adminPage='clients'; renderAdmin();
+    msg('اتعدل الطلب واتبعت للكباتن','✅');
+  };
+
+  /* الملغية بدل المكتملة في الأدمن بس */
+  setInterval(function(){
+    document.querySelectorAll('#adminTabs button').forEach(function(b){
+      if(b.textContent.trim()==='المكتملة') b.textContent='الملغية';
+    });
+    if(typeof adminPage!=='undefined' && adminPage==='done'){
+      var list=allOrders.filter(function(o){return /ملغ|إلغاء/.test(o.status||'');});
+      var sig=list.map(function(o){return o.id;}).join(',');
+      if(adminContent.dataset.cancelSig===sig) return;
+      adminContent.dataset.cancelSig=sig;
+      adminContent.innerHTML=list.length?list.map(function(o){return card(o,false);}).join(''):'<p style="text-align:center">مفيش طلبات ملغية</p>';
+    }else if(typeof adminContent!=='undefined'){
+      delete adminContent.dataset.cancelSig;
+    }
+  },600);
+})();
+</script>
 </body>
 </html>
