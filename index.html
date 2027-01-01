@@ -613,5 +613,51 @@ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
 window.open('https://wa.me/2'+phone+'?text='+encodeURIComponent(msg),'_blank');
 },true);
 </script>
+<script>
+/* تفعيل الكابتن بعد سداد المديونية */
+setInterval(function(){
+  /* زرار الأدمن تحت واقف في بحث الكود */
+  var cr=document.getElementById('codeResult');
+  if(cr && cr.textContent.indexOf('واقف')>-1 && !document.getElementById('allowBtn') && typeof allCaptains!=='undefined'){
+    var k=allCaptains.find(function(x){return x.phone && cr.textContent.indexOf(x.phone)>-1;});
+    if(k){
+      var b=document.createElement('button');
+      b.id='allowBtn'; b.className='green'; b.textContent='تفعيل استقبال';
+      b.style.cssText='width:100%;margin-top:10px';
+      b.onclick=async function(){
+        await db.collection('captains').doc(k.id).update({allowActivate:true});
+        b.textContent='اتفتح للكابتن ✅'; b.disabled=true;
+      };
+      cr.appendChild(b);
+    }
+  }
+  /* إخفاء الطلبات المصفرة من عند الكابتن بس */
+  if(typeof captain!=='undefined' && captain && typeof allOrders!=='undefined'){
+    var before=allOrders.length;
+    allOrders=allOrders.filter(function(o){return !(o.captainId===captain.id && o.capCleared);});
+    if(allOrders.length!==before && typeof renderCaptain==='function') renderCaptain();
+    /* زرار التفعيل عند الكابتن بعد ما الأدمن يفتحه */
+    var hello=document.getElementById('capHello');
+    if(hello && captain.allowActivate && (captain.due||0)>=500 && !document.getElementById('capActBtn')){
+      var cb=document.createElement('button');
+      cb.id='capActBtn'; cb.className='green'; cb.textContent='تفعيل الاستقبال';
+      cb.style.cssText='width:100%;margin:10px 0';
+      cb.onclick=function(){
+        confirmMsg('إذا قمت بسداد المديونية دوس تأكيد','💰','تأكيد',async function(){
+          var snap=await db.collection('orders').where('captainId','==',captain.id).get();
+          var batch=db.batch();
+          snap.forEach(function(d){ if(d.data().status==='تم التنفيذ') batch.update(d.ref,{capCleared:true}); });
+          batch.update(db.collection('captains').doc(captain.id),{due:0,active:true,allowActivate:false});
+          await batch.commit();
+          msg('حسابك اتفعل والعداد بدأ من الأول','✅');
+        });
+      };
+      hello.parentNode.insertBefore(cb,hello.nextSibling);
+    }
+    if(document.getElementById('capActBtn') && (!captain.allowActivate || (captain.due||0)<500))
+      document.getElementById('capActBtn').remove();
+  }
+},1000);
+                                            </script>
 </body>
 </html>
