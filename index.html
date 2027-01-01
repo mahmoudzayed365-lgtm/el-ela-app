@@ -631,33 +631,33 @@ setInterval(function(){
       cr.appendChild(b);
     }
   }
-  /* إخفاء الطلبات المصفرة من عند الكابتن بس */
   if(typeof captain!=='undefined' && captain && typeof allOrders!=='undefined'){
+    /* إخفاء الطلبات المصفرة من عند الكابتن بس */
     var before=allOrders.length;
     allOrders=allOrders.filter(function(o){return !(o.captainId===captain.id && o.capCleared);});
     if(allOrders.length!==before && typeof renderCaptain==='function') renderCaptain();
-    /* زرار التفعيل عند الكابتن بعد ما الأدمن يفتحه */
-    var hello=document.getElementById('capHello');
-    if(hello && captain.allowActivate && (captain.due||0)>=500 && !document.getElementById('capActBtn')){
-      var cb=document.createElement('button');
-      cb.id='capActBtn'; cb.className='green'; cb.textContent='تفعيل الاستقبال';
-      cb.style.cssText='width:100%;margin:10px 0';
-      cb.onclick=function(){
-        confirmMsg('إذا قمت بسداد المديونية دوس تأكيد','💰','تأكيد',async function(){
-          var snap=await db.collection('orders').where('captainId','==',captain.id).get();
-          var batch=db.batch();
-          snap.forEach(function(d){ if(d.data().status==='تم التنفيذ') batch.update(d.ref,{capCleared:true}); });
-          batch.update(db.collection('captains').doc(captain.id),{due:0,active:true,allowActivate:false});
-          await batch.commit();
-          msg('حسابك اتفعل والعداد بدأ من الأول','✅');
-        });
-      };
-      hello.parentNode.insertBefore(cb,hello.nextSibling);
+    /* تشغيل الزرار الأساسي نفسه بعد ما الأدمن يفتحه */
+    if(captain.allowActivate && (captain.due||0)>=500){
+      document.querySelectorAll('button').forEach(function(btn){
+        if(btn.textContent.indexOf('تفعيل الاستقبال')>-1 && btn.id!=='allowBtn'){
+          btn.disabled=false;
+          btn.style.opacity='1';
+          btn.style.pointerEvents='auto';
+          btn.onclick=function(){
+            confirmMsg('إذا قمت بسداد المديونية دوس تأكيد','💰','تأكيد',async function(){
+              var snap=await db.collection('orders').where('captainId','==',captain.id).get();
+              var batch=db.batch();
+              snap.forEach(function(d){ if(d.data().status==='تم التنفيذ') batch.update(d.ref,{capCleared:true}); });
+              batch.update(db.collection('captains').doc(captain.id),{due:0,active:true,allowActivate:false});
+              await batch.commit();
+              msg('حسابك اتفعل والعداد بدأ من الأول','✅');
+            });
+          };
+        }
+      });
     }
-    if(document.getElementById('capActBtn') && (!captain.allowActivate || (captain.due||0)<500))
-      document.getElementById('capActBtn').remove();
   }
 },1000);
-                                            </script>
+</script>
 </body>
 </html>
