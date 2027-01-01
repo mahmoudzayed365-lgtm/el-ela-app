@@ -776,6 +776,7 @@ setInterval(function(){
   },600);
 })();
 </script>
+<style>.card{animation:none!important;transition:none!important}</style>
 <script>
 /* ===== الكود الموحد النضيف ===== */
 function adminVisible(){
@@ -884,6 +885,8 @@ setInterval(function(){
     var t=card.textContent;
     if(t.indexOf('مستحق')===-1) return;
     if(t.indexOf('الاستقبال')>-1 || t.indexOf('طلباته')>-1) return;
+    if(card.querySelector('.card')) return;
+    if(card.querySelector('input')) return;
     var phone=(t.match(/01[0-9]{9}/)||[''])[0];
     var name=t.split('\n').map(function(s){return s.trim();})
       .filter(function(s){return s && !/^[0-9]+$/.test(s);})[0]||'';
