@@ -1045,5 +1045,21 @@ window.goAdmin=function(p){
   renderAdmin();
 };
 </script>
+<script>
+(function(){
+  function clean(){
+    document.querySelectorAll('button').forEach(function(b){
+      if(b.textContent.indexOf('طلباته')===-1) return;
+      var card=b.closest('.card');
+      if(card && (card.textContent.indexOf('الاستقبال')>-1 || card.textContent.indexOf('الحالة')>-1)){
+        b.remove();
+      }
+    });
+  }
+  new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
+  setInterval(clean,200);
+  clean();
+})();
+</script>
 </body>
 </html>
