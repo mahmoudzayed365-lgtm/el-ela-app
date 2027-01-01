@@ -819,5 +819,19 @@ setInterval(function(){
   },600);
 })();
         </script>
+<script>
+/* تحديث عدد طلبات العملاء بعد اكتمال التحميل */
+(function(){
+  var lastCount=-1;
+  setInterval(function(){
+    if(typeof adminPage==='undefined' || adminPage!=='clients') return;
+    if(typeof allOrders==='undefined') return;
+    if(allOrders.length!==lastCount){
+      lastCount=allOrders.length;
+      renderAdmin();
+    }
+  },1000);
+})();
+</script>
 </body>
 </html>
