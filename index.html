@@ -833,5 +833,16 @@ setInterval(function(){
   },1000);
 })();
 </script>
+<script>
+/* مسح الصفحة القديمة فور التنقل في الأدمن */
+(function(){
+  if(typeof window.setAdminPage!=='function') return;
+  var orig=window.setAdminPage;
+  window.setAdminPage=function(p){
+    if(typeof adminContent!=='undefined') adminContent.innerHTML='<div class="card" style="text-align:center">جاري التحميل...</div>';
+    orig(p);
+  };
+})();
+</script>
 </body>
 </html>
