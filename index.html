@@ -702,7 +702,7 @@ setInterval(function(){
     var h='<button onclick="document.getElementById(\'custOv\').style.display=\'none\'" style="margin-bottom:12px">⬅ رجوع</button>';
     h+='<h3 style="text-align:center">طلبات '+name+' المكتملة ('+list.length+')</h3>';
     if(!list.length) h+='<p style="text-align:center">مفيش طلبات مكتملة</p>';
-    list.forEach(function(o){h+=card(o,true);});
+    list.forEach(function(o){h+=card(o,false);});
     ov.innerHTML=h; ov.style.display='block'; ov.scrollTop=0;
   };
 
@@ -792,5 +792,32 @@ setInterval(function(){
   });
 })();
 </script>
+<script>
+/* زرار تعديل طلب في الواردة والمعلقة */
+(function(){
+  var origEdit=window.editOrderFull;
+  window.editOrderFull=function(id){
+    window._returnPage=(typeof adminPage!=='undefined')?adminPage:'clients';
+    origEdit(id);
+  };
+  setInterval(function(){
+    if(typeof adminPage==='undefined') return;
+    if(adminPage!=='incoming' && adminPage!=='pending') return;
+    var list=allOrders.filter(function(o){return o.status===statusMap[adminPage];});
+    adminContent.querySelectorAll('.card').forEach(function(card,i){
+      if(card.dataset.editBtn) return;
+      var m=card.innerHTML.match(/'([A-Za-z0-9_-]{15,})'/);
+      var o=(m && allOrders.find(function(x){return x.id===m[1];})) || list[i];
+      if(!o) return;
+      card.dataset.editBtn='1';
+      var b=document.createElement('button');
+      b.textContent='تعديل طلب';
+      b.style.cssText='width:100%;margin-top:8px';
+      b.onclick=function(){editOrderFull(o.id);};
+      card.appendChild(b);
+    });
+  },600);
+})();
+        </script>
 </body>
 </html>
