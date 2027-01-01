@@ -1022,5 +1022,28 @@ setInterval(function(){
   });
 },500);
 </script>
+<script>
+/* شيل زرار طلباته من عند الكابتن فورًا من غير ما يظهر ويختفي */
+(function(){
+  function clean(){
+    var isCaptain=[].some.call(document.querySelectorAll('button'),function(b){
+      return b.textContent.indexOf('قبول الطلب')>-1 && b.offsetParent!==null;
+    });
+    if(!isCaptain) return;
+    document.querySelectorAll('button').forEach(function(b){
+      if(b.textContent.indexOf('طلباته')>-1) b.remove();
+    });
+  }
+  new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
+  clean();
+})();
+
+/* رسم صفحة الأدمن مرة واحدة بس عشان الملغية والمكتملة ميتبدلوش */
+window.goAdmin=function(p){
+  adminPage=p;
+  adminContent.innerHTML='';
+  renderAdmin();
+};
+</script>
 </body>
 </html>
