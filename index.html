@@ -793,11 +793,20 @@ function adminVisible(){
     return h;
   };
 });
-
+function niceConfirm(text){
+return new Promise(function(res){
+var ov=document.createElement('div');
+ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px';
+ov.innerHTML='<div style="background:#fff;border-radius:16px;padding:22px;width:100%;max-width:340px;text-align:center;font-family:inherit"><p style="font-size:17px;font-weight:bold;margin:0 0 18px">'+text+'</p><div style="display:flex;gap:10px"><button id="ncYes" style="flex:1;background:#e74c3c;color:#fff;border:0;border-radius:10px;padding:12px;font-size:16px;font-weight:bold">حذف</button><button id="ncNo" style="flex:1;background:#eee;color:#222;border:0;border-radius:10px;padding:12px;font-size:16px;font-weight:bold">إلغاء</button></div></div>';
+document.body.appendChild(ov);
+ov.querySelector('#ncYes').onclick=function(){ov.remove();res(true)};
+ov.querySelector('#ncNo').onclick=function(){ov.remove();res(false)};
+ov.onclick=function(e){if(e.target===ov){ov.remove();res(false)}};
+});
+  }
 /* حذف طلب من عند الكل */
-function deleteOrderEverywhere(id){
-  if(!confirm('متأكد؟ الطلب هيتحذف من عند الكل')) return;
-  db.collection('orders').doc(id).delete().then(function(){
+async function deleteOrderEverywhere(id){
+if(!await niceConfirm('متأكد؟ الطلب هيتحذف من عند الكل')) return;  db.collection('orders').doc(id).delete().then(function(){
     var i=allOrders.findIndex(function(o){return o.id===id;});
     if(i>-1) allOrders.splice(i,1);
     var box=document.getElementById('capOrdersBox');
