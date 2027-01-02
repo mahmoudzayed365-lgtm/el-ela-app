@@ -224,15 +224,17 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 <div class="dots"><i id="dot1" class="on"></i><i id="dot2"></i></div>
 <div class="autoInfo" id="autoInfo"></div>
 <div class="step" id="step1" style="display:block">
-<p class="stepTitle">هتحتاج ايه؟</p>
-<p class="mustPick">⚠️ لازم تعلّم على القسم اللي محتاجه الأول<br>ممكن تعلّم على أكتر من قسم</p>
+<p class="stepTitle">طلبك هيتجاب من كام مكان؟</p>
+<p class="mustPick">⚠️ لازم تدوس على رقم، طلبك هيتجاب من كام مكان</p>
 <div class="needs">
-<button class="need" onclick="toggleNeed(this,'أكل')">🍔 أكل</button>
-<button class="need" onclick="toggleNeed(this,'دوا')">💊 دوا</button>
-<button class="need" onclick="toggleNeed(this,'خضار وبقالة')">🥦 خضار وبقالة</button>
-<button class="need" onclick="toggleNeed(this,'توصيل مستندات')">📄 توصيل مستندات</button>
-<button class="need" onclick="toggleNeed(this,'طلبات أخرى')">✨ طلبات أخرى</button>
+<button class="need" onclick="pickPlaces(this,1)">1</button>
+<button class="need" onclick="pickPlaces(this,2)">2</button>
+<button class="need" onclick="pickPlaces(this,3)">3</button>
+<button class="need" onclick="pickPlaces(this,4)">4</button>
+<button class="need" onclick="pickPlaces(this,5)">5</button>
 </div>
+<label>من كام مكان</label>
+<input id="placesCount" readonly placeholder="دوس على رقم فوق">
 <label>اتفضل اكتب طلبك</label>
 <textarea id="f_item" rows="3" placeholder="مثال: كيلو لحمة، علبة دوا، 2 كيلو طماطم..."></textarea>
 <label>مكان الشراء</label>
