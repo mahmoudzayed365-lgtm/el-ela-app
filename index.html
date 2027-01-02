@@ -224,23 +224,15 @@ label{display:block;text-align:right;font-weight:900;margin-top:12px;font-size:1
 <div class="dots"><i id="dot1" class="on"></i><i id="dot2"></i></div>
 <div class="autoInfo" id="autoInfo"></div>
 <div class="step" id="step1" style="display:block">
-<p class="stepTitle">طلبك هيتجاب من كام مكان؟</p>
-<p class="mustPick">⚠️ لازم تدوس على رقم، طلبك هيتجاب من كام مكان</p>
-<div class="needs">
-<button class="need" onclick="pickPlaces(this,1)">1</button>
-<button class="need" onclick="pickPlaces(this,2)">2</button>
-<button class="need" onclick="pickPlaces(this,3)">3</button>
-<button class="need" onclick="pickPlaces(this,4)">4</button>
-<button class="need" onclick="pickPlaces(this,5)">5</button>
-</div>
+<p class="stepTitle">طلبك من كام مكان؟</p>
 <label>من كام مكان</label>
-<input id="placesCount" readonly placeholder="دوس على رقم فوق">
-<label>اتفضل اكتب طلبك</label>
-<textarea id="f_item" rows="3" placeholder="مثال: كيلو لحمة، علبة دوا، 2 كيلو طماطم..."></textarea>
+<select id="placesCount" onchange="pickPlaces(this,+this.value)"><option value="">اختار عدد الأماكن</option><option value="1">1 مكان</option><option value="2">2 مكان</option><option value="3">3 أماكن</option><option value="4">4 أماكن</option><option value="5">5 أماكن</option></select>
 <label>مكان الشراء</label>
 <select id="f_from" onchange="areaPrice()"><option value="">اختر منطقة الشراء</option></select>
 <input id="f_shop" placeholder="مثال: محل كذا، صيدلية كذا، مطعم كذا" style="margin-top:8px">
-  <button onclick="goStep(2)">التالي</button><button class="ghost" onclick="backServices()">رجوع</button>
+<label>اتفضل اكتب طلبك</label>
+<textarea id="f_item" rows="3" placeholder="مثال: كيلو لحمة، علبة دوا، 2 كيلو طماطم..."></textarea>
+<button onclick="goStep(2)">التالي</button><button class="ghost" onclick="backServices()">رجوع</button>
 </div>
 <div class="step" id="step2">
 <p class="stepTitle">منطقتك وعنوانك</p><p class="stepSub">اختار منطقتك واكتب عنوانك بالتفصيل</p>
