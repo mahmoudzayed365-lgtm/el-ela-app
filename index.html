@@ -345,7 +345,7 @@ let capPage='Incoming',adminPage='clients',starClicks=0,starTimer=null,nameClick
 const labels={needs:'محتاج',from:'مكان الشراء',area:'المنطقة',to:'العنوان',item:'الطلب',price:'سعر التوصيل'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function msg(t,i){modalIcon.textContent=i||'💬';modalText.textContent=t;modalOk.style.display='block';modalYes.style.display='none';modalNo.style.display='none';modal.style.display='flex';}
-function confirmMsg(t,i,yesText,action){modalIcon.textContent=i||'❓';modalText.textContent=t;modalOk.style.display='none';modalYes.style.display='block';modalYes.textContent=yesText;modalNo.style.display='block';yesAction=action;modal.style.display='flex';}
+function confirmMsg(t,i,yesText,action){modalIcon.textContent=i||'❓';modalText.innerHTML=t;modalOk.style.display='none';modalYes.style.display='block';modalYes.textContent=yesText;modalNo.style.display='block';yesAction=action;modal.style.display='flex';}
 function yesMsg(){modal.style.display='none';if(yesAction)yesAction();}
 function closeMsg(){modal.style.display='none';}
 function show(id){document.querySelectorAll('.page').forEach(p=>{if(p.parentElement.id!=='app')p.style.display='none'});splash.style.display='none';app.style.display='none';captainApp.style.display='none';adminApp.style.display='none';document.getElementById(id).style.display='block';window.scrollTo(0,0);}
